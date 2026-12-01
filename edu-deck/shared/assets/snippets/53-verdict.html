@@ -1,5 +1,5 @@
 <!-- 체크
-  아키타입 verdict (변형: rejected · approved · hold)
+  아키타입 verdict (변형: rejected · approved · hold · settle)
   판정의 시각화 — 기계가 낸 산출물을 인용 카드로 보여주고 기울어진 아웃라인 스탬프로 채점한다.
   ✓/✗ 두 축 쌍 카드로 "맞은 것"과 "틀린 것"을 한 장에 나란히 둔다(부분 승인 서사).
   쓰는 법: 겹꺾쇠 자리표시를 모두 실제 내용으로 바꾼다. 스탬프 문구는 반려·승인·보류 중 하나.
@@ -76,6 +76,42 @@
   </div>
   <p class="fact fact--quiet" data-src="«F01»">«심사 근거 ≤45자»</p>
   <aside class="notes">«발표자 노트 110~450자»</aside>
+</section>
+
+<!-- settle: 쟁점 소결 — 쟁점 문장 위에 논거 줄 2~4개(줄마다 사실 칩)을 쌓고
+     기울인 판정 스탬프를 마지막 단계에 놓아 쟁점을 닫는다.
+     부정 판정이면 스탬프 색을 var(--danger)로 바꾼다(✓ 라벨 색은 유지). -->
+<section class="slide" data-archetype="verdict" data-variant="settle" style="gap:22px">
+  <div class="head"><p class="eyebrow">«파트 표시 ≤21자»</p><h2 class="title">«제목: 쟁점 한 문장 ≤26자»</h2></div>
+  <div class="row" style="flex:1;min-height:0;align-items:stretch">
+    <div class="card card--quiet f1" data-step="1" style="gap:16px;justify-content:center;position:relative">
+      <p class="label">«쟁점 구분 ≤14자»</p>
+      <p class="body" style="font-size:36px;font-weight:600;color:var(--ink);line-height:1.45">“«쟁점 문장 ≤44자»”</p>
+      <div class="ed-stamp" data-step="5" style="position:absolute;right:36px;top:36px;transform:rotate(-8deg);border:4px solid var(--success);border-radius:12px;padding:12px 24px;color:var(--success);font-size:36px;font-weight:800;letter-spacing:3px">«판정 ≤6자»</div>
+    </div>
+  </div>
+  <div class="row" data-step="2" style="gap:24px;align-items:stretch">
+    <div class="card card--quiet f1" style="gap:8px;border-left:4px solid var(--blue);padding:16px 24px">
+      <p class="label" style="color:var(--blue)">✓ «논거 축 ≤10자»</p>
+      <p class="body" style="font-size:26px">«논거 한 줄 ≤44자»</p>
+      <p class="fact fact--quiet" data-src="«F01»">«출처 ≤18자»</p>
+    </div>
+  </div>
+  <div class="row" data-step="3" style="gap:24px;align-items:stretch">
+    <div class="card card--quiet f1" style="gap:8px;border-left:4px solid var(--blue);padding:16px 24px">
+      <p class="label" style="color:var(--blue)">✓ «논거 축 ≤10자»</p>
+      <p class="body" style="font-size:26px">«논거 한 줄 ≤44자»</p>
+      <p class="fact fact--quiet" data-src="«F02»">«출처 ≤18자»</p>
+    </div>
+  </div>
+  <div class="row" data-step="4" style="gap:24px;align-items:stretch">
+    <div class="card card--quiet f1" style="gap:8px;border-left:4px solid var(--blue);padding:16px 24px">
+      <p class="label" style="color:var(--blue)">✓ «논거 축 ≤10자»</p>
+      <p class="body" style="font-size:26px">«논거 한 줄 ≤44자»</p>
+      <p class="fact fact--quiet" data-src="«F03»">«출처 ≤18자»</p>
+    </div>
+  </div>
+  <aside class="notes">«발표자 노트 110~450자: 화면 설명 → 진행 지시(→ 누를 때마다…) → 화면에 없는 보충 사실과 출처 → 다음 장 연결»</aside>
 </section>
 
 <!-- banner: 마무리 선언 '한 방' — 단색 색면(그라디언트 금지) + 대형 타이포.

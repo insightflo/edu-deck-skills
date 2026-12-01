@@ -82,12 +82,12 @@ class CatalogShapeTest(unittest.TestCase):
     def test_router_covers_match_catalog(self):
         self.assertEqual(set(tone_router.COVERS), set(ALL_SEVENTEEN))
 
-    def test_total_variant_count_260(self):
+    def test_total_variant_count_268(self):
         n = 0
         for f in SNIPPETS.glob('*.html'):
             n += len(BeautifulSoup(
                 f.read_text(encoding='utf-8'), 'html.parser').select('section.slide'))
-        self.assertEqual(n, 265)
+        self.assertEqual(n, 268)
 
 
 class CoverContractTest(unittest.TestCase):

@@ -1,5 +1,5 @@
 <!--
-  아키타입 sequence (변형: 기본 · branch · loopback · self · group)
+  아키타입 sequence (변형: 기본 · branch · loopback · self · group · gap)
   언제: 주체(사람·부서·시스템) 사이 주고받는 순서. 세로 레인 + 번호 + 반복 상자.
   단계: 주고받기 한 번에 1단계
   쓰는 법: 필요한 section 하나만 복사해 덱 src/NN-이름.html 로 저장하고 겹꺾쇠 자리표시를 모두 실제 내용으로 바꾼다.
@@ -111,6 +111,31 @@
     <g data-step="2"><path d="M605 280H953" stroke="var(--accent)" stroke-width="3" marker-end="url(#ah)"/><text class="t-q" x="780" y="266" text-anchor="middle">«≤14자»</text></g>
     <g data-step="3"><path d="M965 350H1313" stroke="var(--blue)" stroke-width="3" marker-end="url(#ahb)"/><text class="t-q" x="1140" y="336" text-anchor="middle">«≤14자»</text></g>
     <g data-step="4"><path d="M1325 450H617" stroke="var(--ink)" stroke-width="3" stroke-dasharray="12 8" marker-end="url(#ahk)"/><text class="t-q" x="970" y="436" text-anchor="middle">«≤18자»</text></g>
+  </svg>
+  <aside class="notes">«발표자 노트 110~450자: 화면 설명 → 진행 지시(→ 누를 때마다…) → 화면에 없는 보충 사실과 출처 → 다음 장 연결»</aside>
+</section>
+<!-- gap: 인과 사슬의 끊긴 단계 지목 — 근거 있는 화살은 실선+✓ 근거 라벨,
+     근거 없는 화살은 점선+✗ 사유 라벨로 쓰고 위험색 점선 상자로 그 단계를 감싸 지목한다.
+     점선·프래그먼트 상자 표현은 loopback 문법을 따른다. 라벨의 ✓/✗ 는 각각 근거 있음·없음 뜻이다. -->
+<section class="slide" data-archetype="sequence" data-variant="gap" style="gap:16px">
+  <div class="head"><p class="eyebrow">«파트 표시 ≤18자»</p><h2 class="title">«제목: 한 문장 ≤17자»</h2></div>
+  <svg class="dg" viewBox="0 0 1600 620" aria-label="«그림 설명»">
+    <g class="lane"><rect x="100" y="8" width="190" height="70" rx="18"/><use href="#i-sheet" x="114" y="22" width="44" height="44" style="color:var(--ink)"/><text x="170" y="52" class="t-l">«≤3자»</text></g>
+    <g class="lane"><rect x="530" y="8" width="190" height="70" rx="18" style="stroke:var(--accent)"/><use href="#i-gear" x="544" y="22" width="44" height="44" style="color:var(--accent)"/><text x="600" y="52" class="t-l">«≤3자»</text></g>
+    <g class="lane"><rect x="960" y="8" width="190" height="70" rx="18" style="stroke:var(--blue)"/><use href="#i-check" x="974" y="22" width="44" height="44" style="color:var(--blue)"/><text x="1030" y="52" class="t-l">«≤3자»</text></g>
+    <g class="lane"><rect x="1390" y="8" width="190" height="70" rx="18"/><use href="#i-person" x="1404" y="22" width="44" height="44" style="color:var(--ink)"/><text x="1460" y="52" class="t-l">«≤3자»</text></g>
+    <path d="M195 84V600M625 84V600M1055 84V600M1485 84V600" stroke="var(--muted)" stroke-width="2" stroke-dasharray="2 10"/>
+    <g data-step="1"><path d="M195 150H613" stroke="var(--accent)" stroke-width="3" marker-end="url(#ah)"/><text x="404" y="136" text-anchor="middle" class="t-q">«✓ 근거 라벨 ≤18자»</text></g>
+    <g data-step="2"><path d="M625 225H1043" stroke="var(--blue)" stroke-width="3" marker-end="url(#ahb)"/><text x="834" y="211" text-anchor="middle" class="t-q">«✓ 근거 라벨 ≤20자»</text></g>
+    <g data-step="3">
+      <rect x="1000" y="296" width="540" height="116" rx="20" fill="var(--paper)" fill-opacity=".75" stroke="var(--danger)" stroke-width="2.5" stroke-dasharray="12 8"/>
+      <rect x="1000" y="296" width="190" height="52" rx="14" fill="var(--danger)"/>
+      <text x="1095" y="330" text-anchor="middle" style="font-size:26px;font-weight:800;fill:var(--paper)">«지목 ≤6자»</text>
+      <path d="M1055 372H1473" stroke="var(--soft)" stroke-width="2" stroke-dasharray="8 8" marker-end="url(#ahg)"/>
+      <text x="1264" y="402" text-anchor="middle" class="t-q" style="fill:var(--danger)">«✗ 사유 라벨 ≤16자»</text>
+    </g>
+    <g data-step="4"><path d="M1485 470H637" stroke="var(--ink)" stroke-width="3" marker-end="url(#ahk)"/><text x="1061" y="456" text-anchor="middle" class="t-q">«✓ 근거 라벨 ≤20자»</text></g>
+    <g data-step="5"><path d="M625 545H207" stroke="var(--accent)" stroke-width="3" marker-end="url(#ah)"/><text x="415" y="531" text-anchor="middle" class="t-q">«✓ 근거 라벨 ≤20자»</text></g>
   </svg>
   <aside class="notes">«발표자 노트 110~450자: 화면 설명 → 진행 지시(→ 누를 때마다…) → 화면에 없는 보충 사실과 출처 → 다음 장 연결»</aside>
 </section>
