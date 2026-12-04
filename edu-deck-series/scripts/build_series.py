@@ -100,19 +100,19 @@ def prefix_ids(html, ep):
     return html
 
 
-def inject_sr(html, label, title):
-    """각 슬라이드 머리에 목차 복귀 칩(.sr)을 넣는다. 칩은 단추라서 발표 엔진이 슬라이드를 넘기지 않는다."""
-    chip = (
-        '<button class="sr" type="button">'
+def sr_chip(label, title):
+    """목차 복귀 칩(.sr-chip) HTML — 편 포장(.deck)의 첫 자식으로 한 개만 넣는다.
+
+    슬라이드 안에 넣지 않는다: 칩은 포털의 이동 크롬(탐색 UI)이라 슬라이드 콘텐츠가 아니며,
+    슬라이드 안에 있으면 전폭 헤더 요소 위에 겹쳐 렌더 검사(대비 픽셀 샘플)가 배경을 오측정한다.
+    단일 덱 셸의 진행 막대·내비가 슬라이드 밖에 있는 것과 같은 구조다. 칩은 단추라서 눌러도
+    발표 엔진이 슬라이드를 넘기지 않는다.
+    """
+    return (
+        '<button class="sr-chip" type="button">'
         f'<span class="sr-ep">{escape(label)}</span><span class="sr-t">{escape(title)}</span>'
         '<span class="sr-hint">· 목차 (Esc)</span></button>'
     )
-    def rep(m):
-        tag = m.group(1)
-        if re.search(r'class="[^"]*\bslide\b', tag):
-            return tag + chip
-        return tag
-    return re.sub(r'(<section\b[^>]*>)', rep, html)
 
 
 def load_episode(base, spec, idx, series_family="classic"):
@@ -161,7 +161,7 @@ def load_episode(base, spec, idx, series_family="classic"):
         if "<script" in t.lower():
             raise BuildError(f"{p.name}: 슬라이드 조각에 <script> 가 있으면 안 됩니다")
         t = prefix_ids(t, ep)
-        parts.append(inject_sr(t, label, title))
+        parts.append(t)
     ep_css = collect_css([folder / "src"])
     # 프리셋/계열 불일치 방어(P1): classic 프리셋 생성물(preset-css 표식, 계열 표식 없음)이
     # 계열 편의 src/ 에 있으면 거부한다 — 편 덱을 단독 조립할 때와 같은 규칙.
@@ -357,7 +357,11 @@ def load_assets(eps, series_family="classic"):
         comp = '@scope (:root) to (.deck[data-resource-pack]) {\n' + (assets / "css" / "components.css").read_text(encoding="utf-8") + '\n}'
         icons = "\n".join((assets / "icons" / f).read_text(encoding="utf-8") for f in ("base.svg", "extra.svg"))
     else:
-        css, comp, icons = runtime, "", ""
+        css, comp = runtime, ""
+        # 팩 모드에서도 공용 아이콘 꾸러미는 싣는다 — 편 도식이 쓰는 화살촉 marker(ah-o·ah-b·ah-n)와
+        # #i-… 아이콘이 extra.svg·base.svg 에 정의돼 있기 때문이다(solo build_deck 도 팩 모드에서
+        # icon_dirs 로 항상 포함한다). 빼먹으면 url(#ah-…) 참조가 전부 끊긴다.
+        icons = "\n".join((assets / "icons" / f).read_text(encoding="utf-8") for f in ("base.svg", "extra.svg"))
     for index, e in enumerate(eps):
         pack = e["cfg"].get("resource_pack")
         local = e["css"]
@@ -412,7 +416,7 @@ def assemble(base, hub_override=None, out_override=None):
         f'<div class="deck" id="series-episode-{index}"{e["pack_attr"]}{e["theme_attr"]} data-ep="{e["ep"]}"'
         f'{e["family_attr"]} data-label="{escape(e["label"])}" '
         f'data-title="{escape(e["title"])}" data-tag="{escape(e["tag"])}" data-met="{escape(e["met"])}" '
-        f'data-sub="{escape(e["sub"])}" data-color="{e["color"]}">\n{e["html"]}\n</div>'
+        f'data-sub="{escape(e["sub"])}" data-color="{e["color"]}">\n{sr_chip(e["label"], e["title"])}\n{e["html"]}\n</div>'
         for index, e in enumerate(eps)
     )
 

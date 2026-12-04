@@ -24,6 +24,7 @@
   check_deck.py 의 함수·RENDER_JS 를 가져다 쓴다(복사하지 않는다). shared 가 이동하면 경로를 함께 고친다.
 """
 import argparse
+import io
 import json
 import re
 import sys
@@ -104,9 +105,9 @@ def static_checks(html_text, soup, rep):
         slides = [s for s in d.find_all("section", class_="slide", recursive=False)]
         if not slides:
             rep.add("ERROR", None, "구조", f'편 {d.get("data-ep")} 에 슬라이드가 없습니다')
-        for i, s in enumerate(slides, 1):
-            if not s.find(class_="sr", recursive=False) and "sr" not in (s.get("class") or []):
-                rep.add("WARN", i, "목차 칩", f"편 {d.get('data-ep')} {i}번째 슬라이드에 목차 칩(.sr)이 없습니다")
+        # 칩은 포털 크롬이라 편 포장의 첫 자식으로 한 개만 온다(슬라이드 안이 아님 — build_series.sr_chip)
+        if not d.find(class_="sr-chip", recursive=False):
+            rep.add("WARN", None, "목차 칩", f"편 {d.get('data-ep')} 에 목차 칩(.sr-chip)이 없습니다")
 
     # 3단 검증 ② 결과물 재확인: <html data-family> 와 편 래퍼 data-ep-family 가 한 계열을 가리키는지 본다.
     # 빌드가 거부한 조합을 완성 HTML 에서 다시 확인해, 손으로 고친 결과물의 변조를 잡는다.
@@ -148,6 +149,27 @@ def static_checks(html_text, soup, rep):
         except json.JSONDecodeError as e:
             rep.add("ERROR", None, "자습 데이터", f"EDU_STUDY JSON 파싱 실패: {e}")
 
+    # 키 바인딩 계약: 포털 엔진이 단일 덱 런타임의 G(끝까지 재생)·M(자동 완주)을 제공하는지,
+    # 그리고 #help 안내가 실제 동작과 일치하는지 본다. 소스 문자열 기준 — 렌더 없이도 잡힌다.
+    if "motionFinishKey" not in html_text or "finishSteps" not in html_text:
+        rep.add("ERROR", None, "키 바인딩", "포털에 끝까지 재생(finishSteps·motionFinishKey) 구현이 없습니다 — G 키가 동작하지 않습니다")
+    if "k==='g'||k==='G'||k==='ㅎ'" not in html_text:
+        rep.add("ERROR", None, "키 바인딩", "포털 키 핸들러에 G/ㅎ 분기가 없습니다")
+    if "motionModeSet" not in html_text or "edeck-motion-auto" not in html_text:
+        rep.add("ERROR", None, "키 바인딩", "포털에 모션 자동 완주(motionModeSet·edeck-motion-auto) 구현이 없습니다 — M 키가 동작하지 않습니다")
+    if "k==='m'||k==='M'||k==='ㅡ'" not in html_text:
+        rep.add("ERROR", None, "키 바인딩", "포털 키 핸들러에 M/ㅡ 분기가 없습니다")
+    help_el = soup.select_one("#help")
+    help_tx = help_el.get_text() if help_el else ""
+    if not help_tx:
+        rep.add("WARN", None, "키 바인딩", "#help 안내가 없습니다")
+    else:
+        for need in ("G 끝까지 재생", "M 자동 완주", "D 용어집"):
+            if need not in help_tx:
+                rep.add("ERROR", None, "키 바인딩", f"#help 안내에 '{need}' 가 없습니다 — 실제 키 동작과 불일치", target=help_tx[:80])
+        if "G 용어집" in help_tx:
+            rep.add("ERROR", None, "키 바인딩", "#help 가 'G 용어집' 이라 안내하지만 용어집은 D 키입니다", target=help_tx[:80])
+
 
 def per_ep_static(html_text, soup, rep):
     """편마다 check_deck.static_checks 를 재사용해 solo 와 같은 규칙으로 검사한다."""
@@ -160,7 +182,7 @@ def per_ep_static(html_text, soup, rep):
             continue
         # .sr 칩은 포털이 심은 것이라 편 검사에서는 뗀다(solo 원고 규칙과 같은 상태로 본다)
         for s in slides:
-            sr = s.find(class_="sr", recursive=False)
+            sr = s.find(class_="sr-chip", recursive=False)
             if sr:
                 sr = sr.extract()
         ep = d.get("data-ep")
@@ -189,6 +211,60 @@ RENDER_JS_SERIES = check_deck.RENDER_JS.replace(
     "document.querySelectorAll('#stage > .slide')[idx]",
     "document.querySelectorAll('#stage > .deck[data-ep=\"' + ep + '\"] > .slide')[idx]"
 )
+
+# 배경 이미지·그라데이션 위 글자(SAMPLE 항목) 숨김 JS 의 시리즈 판 — 장 선택자만 편(.deck[data-ep]) 안으로 바꾼다.
+# check_deck._HIDE_TEXT_JS 는 #stage > .slide 만 알아서 시리즈 포털에서는 요소를 찾지 못한다.
+HIDE_TEXT_JS_SERIES = check_deck._HIDE_TEXT_JS.replace(
+    "([si, i, on]) => {", "([ep, si, i, on]) => {"
+).replace(
+    "document.querySelectorAll('#stage > .slide')[si]",
+    "document.querySelectorAll('#stage > .deck[data-ep=\"' + ep + '\"] > .slide')[si]"
+)
+
+
+def measure_img_contrast_series(page, ep, slide_idx, item):
+    """check_deck.measure_img_contrast 의 시리즈 판 — 숨김 선택자만 다르고 픽셀 채점은 같은 절차다.
+
+    SAMPLE 항목(msg 이 비고 rect·fg·need 를 싣는다)은 solo 처럼 ERROR/WARN/INFO 어느 등급도 아닌
+    측정 요청이라 rep 에 그대로 넣으면 안 된다(Report.lines 의 등급표에 없어 KeyError 가 난다).
+    """
+    try:
+        from PIL import Image
+    except ImportError:
+        return None
+    r = item["rect"]
+    x, y = max(0.0, float(r["x"])), max(0.0, float(r["y"]))
+    w, h = min(float(r["w"]), 1920.0 - x), min(float(r["h"]), 1080.0 - y)
+    if w < 1 or h < 1:
+        return None
+    try:
+        page.evaluate(HIDE_TEXT_JS_SERIES, [ep, slide_idx, item["i"], True])
+        png = page.screenshot(clip={"x": x, "y": y, "width": w, "height": h})
+    except Exception:
+        return None
+    finally:
+        try:
+            page.evaluate(HIDE_TEXT_JS_SERIES, [ep, slide_idx, item["i"], False])
+        except Exception:
+            pass
+    try:
+        img = Image.open(io.BytesIO(png)).convert("RGB")
+    except Exception:
+        return None
+    iw, ih = img.size
+    gx, gy = min(24, iw), min(24, ih)
+    fg = item["fg"]
+    fa = fg[3] * float(item.get("op", 1))
+    worst = None
+    for iy in range(gy):
+        for ix in range(gx):
+            px = img.getpixel((ix * (iw - 1) // max(gx - 1, 1), iy * (ih - 1) // max(gy - 1, 1)))
+            f = (fg[0] * fa + px[0] * (1 - fa), fg[1] * fa + px[1] * (1 - fa), fg[2] * fa + px[2] * (1 - fa))
+            l1, l2 = check_deck._lum(f), check_deck._lum(px)
+            ratio = (max(l1, l2) + 0.05) / (min(l1, l2) + 0.05)
+            if worst is None or ratio < worst:
+                worst = ratio
+    return worst
 
 
 # 허브(map·shelf·list 어떤 유형이든) 글자 쌍 대비 ≥4.5:1 측정 — 계열 스킨(data-family)이 있는
@@ -291,6 +367,7 @@ def render_checks(path, rep, sheets_dir, shots_dir):
                             target=f["sel"])
             except Exception as e:
                 rep.add("ERROR", None, "검사기 오류", f"허브 대비 측정 중 멈췄습니다: {str(e).splitlines()[0][:160]}")
+            img_skipped = 0
             for ep in eps:
                 total = page.evaluate(f"(window.deckGo({ep!r},0), window.deckInfo().count)")
                 if not total:
@@ -304,11 +381,23 @@ def render_checks(path, rep, sheets_dir, shots_dir):
                         page.evaluate(f"window.deckGo({ep!r},{n - 1},{s})")
                         for f in page.evaluate(RENDER_JS_SERIES, [ep, n - 1]):
                             where = f"[{ep}편 {n}번째 장]"
+                            if f["sev"] == "SAMPLE":
+                                # 배경 이미지·그라데이션 위 글자 — 등급이 아니라 픽셀 샘플링 측정 요청이다
+                                ratio = measure_img_contrast_series(page, ep, n - 1, f)
+                                if ratio is None:
+                                    img_skipped += 1
+                                elif ratio < f["need"]:
+                                    rep.add("ERROR", None, "대비",
+                                            f"{where} {f['target']} 대비 {ratio:.2f} (기준 {f['need']}, 이미지 배경 픽셀 샘플)",
+                                            target=f.get("target"), step=s)
+                                continue
                             rep.add(f["sev"], None, f["kind"], f"{where} {f['msg']}", target=f.get("target"), step=s)
                 if shots_dir:
                     Path(shots_dir).mkdir(parents=True, exist_ok=True)
                     page.evaluate(f"window.deckGo({ep!r},{total - 1})")
                     (Path(shots_dir) / f"ep{ep}-last.png").write_bytes(page.screenshot())
+            if img_skipped:
+                rep.add("INFO", None, "대비", f"배경 이미지 위 글자 {img_skipped}개는 측정하지 못함 (스크린샷 불가 환경)")
             browser.close()
     except Exception as e:
         if stage == "start":

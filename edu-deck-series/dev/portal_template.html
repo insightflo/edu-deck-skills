@@ -137,10 +137,12 @@ tr.fin .lt-tx{color:var(--success);font-weight:700}
 /* ---------- 편 포장과 목차 복귀 칩 ---------- */
 #stage > .deck{display:none}
 #stage > .deck.on{display:block}
-.sr{position:absolute;top:26px;right:30px;z-index:6;font:inherit;font-size:20px;font-weight:700;color:var(--blue-soft);background:var(--ink);border:1px solid color-mix(in srgb,var(--paper) 25%,transparent);border-radius:var(--r3);padding:8px 16px;cursor:pointer;letter-spacing:.5px}
-.sr:hover,.sr:focus-visible{background:color-mix(in srgb,var(--ink) 90%,transparent)}
+.sr-chip{position:fixed;top:6px;left:50%;transform:translateX(-50%);z-index:30;font:inherit;font-size:15px;font-weight:700;color:var(--blue-soft);background:var(--ink);border:1px solid color-mix(in srgb,var(--paper) 25%,transparent);border-radius:var(--r3);padding:4px 12px;cursor:pointer;letter-spacing:.5px;white-space:nowrap}
+.sr-chip:hover,.sr-chip:focus-visible{background:color-mix(in srgb,var(--ink) 90%,transparent)}
 .sr-ep{color:var(--accent-light);margin-right:8px}
 .sr-hint{color:var(--blue-soft);font-weight:400;margin-left:8px}
+body.in-hub .sr-chip{display:none}
+@media print{.sr-chip{display:none}}
 #homebtn{position:fixed;top:18px;right:24px;z-index:7;font:inherit;font-size:16px;font-weight:700;color:var(--blue-soft);background:color-mix(in srgb,var(--ink) 72%,transparent);border:1px solid color-mix(in srgb,var(--paper) 25%,transparent);border-radius:var(--r3);padding:8px 16px;cursor:pointer;display:none}
 body:not(.in-hub) #homebtn{display:block}
 #homebtn:hover,#homebtn:focus-visible{background:color-mix(in srgb,var(--ink) 90%,transparent)}
@@ -374,7 +376,7 @@ body:not(.in-hub) #homebtn{display:block}
 <div id="progress"></div>
 <div id="dots"></div>
 <div id="counter"></div>
-<div id="help">→ 다음 (한 단계씩) · ← 이전 · F 전체화면 · N 발표자 노트 · S 자습 · P 인쇄 · G 용어집 · Esc 목차</div>
+<div id="help">→ 다음 (한 단계씩) · ← 이전 · G 끝까지 재생 · M 자동 완주 · F 전체화면 · N 발표자 노트 · S 자습 · P 인쇄 · D 용어집 · Esc 목차</div>
 <div id="notes"><div class="h">발표자 노트 (N으로 닫기)</div><div id="notesText"></div></div>
 <button id="homebtn" type="button">목차 <span class="sr-hint">(Esc)</span></button>
 
@@ -516,6 +518,7 @@ body:not(.in-hub) #homebtn{display:block}
 
   /* ---------- 편 열기·목차 ---------- */
   function jumpTo(idx,toEnd,instant){
+    cancelFinish();
     deckEl.dataset.dir=(idx>pos)?'fwd':'back';
     pos=Math.max(0,Math.min(pages.length-1,idx));
     mark=toEnd?topMark(pages[pos]):0;
@@ -531,6 +534,8 @@ body:not(.in-hub) #homebtn{display:block}
       cardProgress(ep);
       if(location.hash!=='#'+ep+'-'+(pos+1)) history.replaceState(null,'','#'+ep+'-'+(pos+1));
       document.dispatchEvent(new CustomEvent('deckslide',{detail:{ep:ep,index:pos,slide:pages[pos]}}));
+      /* 자동 완주(M): instant 아님 = 사용자 넘김·첫 로드 — 도착한 장의 남은 단계를 순차 재생한다 */
+      if(motionAuto&&!instant) autoFinish();
     }
     /* 이미 켜진 장이 있을 때만 전환 연출을 태운다 — 첫 표시는 즉시 그린다 */
     if(window.eduMotion&&!instant&&deckEl.querySelector('.deck.on>.slide.active')) window.eduMotion.navigate(commit,deckEl.dataset.dir);
@@ -559,8 +564,68 @@ body:not(.in-hub) #homebtn{display:block}
     if(location.hash!=='#') history.replaceState(null,'','#');
     document.dispatchEvent(new CustomEvent('deckslide',{detail:{ep:null,index:null,slide:null}}));
   }
-  function advance(){ if(!pages.length) return; if(mark<topMark(pages[pos])){ mark++; emitStep(true); } else if(pos<pages.length-1){ jumpTo(pos+1,false); } }
-  function retreat(){ if(!pages.length) return; if(mark>0){ mark--; emitStep(false); } else if(pos>0){ jumpTo(pos-1,true); } }
+  function advance(){ if(!pages.length) return; cancelFinish(); if(mark<topMark(pages[pos])){ mark++; emitStep(true); } else if(pos<pages.length-1){ jumpTo(pos+1,false); } }
+  function retreat(){ if(!pages.length) return; cancelFinish(); if(mark>0){ mark--; emitStep(false); } else if(pos>0){ jumpTo(pos-1,true); } }
+  /* ---------- 끝까지 재생(G)·모션 자동 완주(M) — 단일 덱 엔진과 같은 계약 ----------
+     G 키는 현재 장의 남은 단계를 순차 재생해 끝까지 공개한다(장 이동 없음).
+     M 키는 자동 완주를 켜고 끈다 — localStorage 'edeck-motion-auto' 에 남겨 편을 넘겨도,
+     다음 열람에서도 유지한다. 자동 완주는 instant 아님(사용자 넘김·첫 로드)에서만 —
+     deckGo·검사기는 영향 없다. */
+  var finishTimer=null;
+  function cancelFinish(){ if(finishTimer!==null){ clearTimeout(finishTimer); finishTimer=null; } }
+  function staticNow(){
+    var mq=window.matchMedia?window.matchMedia.bind(window):function(){return{matches:false};};
+    return mq('(prefers-reduced-motion: reduce)').matches||mq('print').matches
+      ||/st-(self|printing|presenter|sheet)/.test(document.body.className);
+  }
+  /* 스킵 점프가 아니라 단계 공개 경로를 재생 간격으로 연달아 호출한다 —
+     남은 단계의 모션이 다 보인다. 전체 3초 상한 안에서 남은 수로 균등 분할. */
+  function finishSteps(){
+    cancelFinish();
+    if(!pages.length) return;
+    var top=topMark(pages[pos]);
+    if(mark>=top) return;
+    if(staticNow()){ mark=top; emitStep(false); return; }
+    var gap=Math.min(600,3000/(top-mark));
+    var tick=function(){
+      finishTimer=null;
+      if(!pages.length||mark>=topMark(pages[pos])) return;
+      mark++; emitStep(true);
+      if(mark<topMark(pages[pos])) finishTimer=setTimeout(tick,gap);
+    };
+    finishTimer=setTimeout(tick,gap);
+  }
+  /* 확인 문제가 있는 장은 자동 완주가 멈춘다 — 정답·판정 단계가 스스로 열리면 안 된다.
+     최종 상태 표면(staticNow)은 전부 펼치고, G 키는 사용자가 직접 부르는 수동 완주라 그대로 둔다. */
+  function isQuizSlide(s){
+    if(!s) return false;
+    var a=(s.dataset&&s.dataset.archetype)||'';
+    return a==='check'||a.indexOf('quiz')===0||!!s.querySelector('.chk,.qrow,.ox,.opt,.ans');
+  }
+  function autoFinish(){
+    if(isQuizSlide(pages[pos])&&!staticNow()){
+      if(window.edToast) window.edToast('확인 문제 장 — 자동 완주가 멈췄습니다. 단계는 직접 넘겨 주세요');
+      return;
+    }
+    finishSteps();
+  }
+  var MODE_KEY='edeck-motion-auto';
+  var motionAuto=false;
+  try{ motionAuto=localStorage.getItem(MODE_KEY)==='1'; }catch(eM){}
+  function motionGuard(){
+    /* 편 보기 화면에서만 — 목차(허브)에서는 장·단계가 없으므로 무시 */
+    return view==='deck'&&pages.length>0;
+  }
+  function motionFinishKey(){ if(motionGuard()) finishSteps(); }
+  function motionModeSet(on){
+    if(!motionGuard()) return;
+    motionAuto=on;
+    try{ localStorage.setItem(MODE_KEY,on?'1':'0'); }catch(eM){}
+    if(window.edToast) window.edToast(on?'모션 자동 완주 켬 — 장이 바뀌면 그 장의 끝까지 재생합니다 (M 끄기)'
+                                        :'모션 자동 완주 끔 — 클릭·키마다 한 단계씩 재생합니다 (M 켜기)');
+    if(on) autoFinish(); else cancelFinish();
+  }
+
   /* 검사기·읽기 계층이 부르는 동기 점프: 전환 연출 없이 편·장·단계를 곧바로 맞춘다 */
   window.deckGo=function(e,i,st){
     if(!enterEp(e,i,true)) return;
@@ -600,6 +665,8 @@ body:not(.in-hub) #homebtn{display:block}
     else if(k==='Escape'){ toHub(); }
     else if(k==='f'||k==='F'||k==='ㄹ'){ bigScreen(); }
     else if(k==='n'||k==='N'||k==='ㅜ'){ swapMemo(); }
+    else if(k==='g'||k==='G'||k==='ㅎ'){ e.preventDefault(); motionFinishKey(); }
+    else if(k==='m'||k==='M'||k==='ㅡ'){ e.preventDefault(); motionModeSet(!motionAuto); }
   });
   var CLICK_GUARD='a,button,.todo,.chk,.st-panel,.st-modal,.st-print';
   document.addEventListener('click',function(e){
@@ -660,7 +727,7 @@ body:not(.in-hub) #homebtn{display:block}
   });
   if(homeBtn) homeBtn.addEventListener('click',toHub);
   /* 목차 복귀 칩(.sr): build_series 가 각 편 슬라이드 머리에 심는다. 누르면 목차로 */
-  [].slice.call(document.querySelectorAll('.sr')).forEach(function(b){
+  [].slice.call(document.querySelectorAll('.sr-chip')).forEach(function(b){
     b.addEventListener('click',function(e){ e.stopPropagation(); toHub(); });
   });
 
