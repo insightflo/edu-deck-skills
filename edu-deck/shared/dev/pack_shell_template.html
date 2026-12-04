@@ -53,7 +53,7 @@ body.ed-edit .slide [data-ed]:focus{outline:2px solid var(--accent);outline-offs
 .dsheet-open:hover{border-color:var(--accent)}
 .dsheet-dim{position:fixed;inset:0;z-index:6;display:none;background:color-mix(in srgb,var(--ink) 55%,transparent)}
 .dsheet-dim.on{display:block}
-.dsheet-panel{position:fixed;left:50%;bottom:0;z-index:7;width:min(1560px,88%);max-height:64%;overflow:auto;background:var(--paper);border-radius:var(--r2) var(--r2) 0 0;border-top:6px solid var(--accent);box-shadow:var(--shadow-2);padding:28px 36px;display:flex;flex-direction:column;gap:14px;transform:translate(-50%,110%);visibility:hidden;transition:transform var(--m3) var(--e-out),visibility 0s var(--m3)}
+.dsheet-panel{position:fixed;left:50%;bottom:0;z-index:7;width:min(1560px,88%);max-height:64%;overflow:auto;overscroll-behavior:contain;background:var(--paper);border-radius:var(--r2) var(--r2) 0 0;border-top:4px solid var(--accent);box-shadow:var(--shadow-surface-lg);padding:28px 36px;display:flex;flex-direction:column;gap:14px;transform:translate(-50%,110%);visibility:hidden;transition:transform var(--m3) var(--e-out),visibility 0s var(--m3)}
 .dsheet-panel.on{transform:translate(-50%,0);visibility:visible;transition:transform var(--m3) var(--e-out)}
 .dsheet-panel .dsheet-h{display:flex;align-items:center;gap:16px}
 .dsheet-panel .dsheet-h h3{margin:0;font-size:26px;font-weight:800;color:var(--ink)}

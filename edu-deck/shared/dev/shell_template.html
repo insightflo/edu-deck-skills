@@ -266,12 +266,13 @@ body.st-fold .st-ph{padding-bottom:0}
 /* 확인 문제(.chk): 보기 단추로 답하고, 틀리면 해설과 복습 단추가 열린다.
    .chk·.chk-q·.chk-n·.chk-opts·.chk-o·.chk-why 는 원고 마크업,
    .chk-fb·.chk-msg·.chk-go·.chk-again·.chk-back 과 chk-done/ok/ng/right/picked 는 셸 스크립트가 단다 */
-.chk{display:flex;flex-direction:column;gap:18px;background:var(--paper);border:2px solid var(--accent-light);border-left:8px solid var(--accent-light);border-radius:var(--r2);padding:30px 36px;box-shadow:var(--shadow-2)}
-.chk-q{font-size:34px;font-weight:700;line-height:1.4;color:var(--ink)}
-.chk-q .chk-n{display:inline-block;min-width:44px;margin-right:16px;padding:2px 14px;border-radius:var(--r2);background:var(--accent-deep);color:var(--paper);font-size:24px;text-align:center;vertical-align:4px}
-.chk-opts{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.chk-o{font-family:inherit;font-size:27px;line-height:1.35;text-align:left;color:var(--ink);background:var(--paper);border:2px solid var(--accent-light);border-radius:var(--r2);padding:18px 20px;cursor:pointer}
-.chk-o:hover:not(:disabled){border-color:var(--accent);background:var(--paper)}
+.chk{display:flex;flex-direction:column;gap:20px;background:var(--paper);border:1px solid transparent;border-radius:var(--r2);padding:34px 40px;box-shadow:var(--shadow-surface-lg)}
+.chk-q{font-size:34px;font-weight:700;line-height:1.4;letter-spacing:-.02em;color:var(--ink)}
+.chk-q .chk-n{display:inline-flex;align-items:center;justify-content:center;min-width:44px;margin-right:16px;padding:4px 14px;border-radius:999px;background:var(--accent-soft);color:var(--accent-text);border:1px solid color-mix(in srgb,var(--accent) 28%,transparent);font-size:22px;font-weight:800;vertical-align:3px;font-variant-numeric:tabular-nums}
+.chk-opts{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.chk-o{font-family:inherit;font-size:27px;line-height:1.38;text-align:left;color:var(--ink);background:var(--light);border:1.5px solid color-mix(in srgb,var(--ink) 12%,transparent);border-radius:12px;padding:20px 24px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition-property:background-color,border-color,box-shadow,scale;transition-duration:150ms;transition-timing-function:ease-out}
+@media (hover:hover){.chk-o:hover:not(:disabled){border-color:var(--accent);background:var(--paper);box-shadow:var(--shadow-surface)}}
+@media (prefers-reduced-motion:no-preference){.chk-o:not(:disabled):active,.chk-go:not(:disabled):active,.chk-again:not(:disabled):active{scale:.96}}
 .chk-o:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .chk-o:disabled{cursor:default}
 .chk-done .chk-o:not(.chk-right):not(.chk-picked){opacity:.45}
@@ -400,7 +401,7 @@ body.ed-edit .slide [data-ed]:focus{outline:2px solid var(--accent);outline-offs
 .dsheet-open:hover{border-color:var(--accent)}
 .dsheet-dim{position:fixed;inset:0;z-index:6;display:none;background:color-mix(in srgb,var(--ink) 55%,transparent)}
 .dsheet-dim.on{display:block}
-.dsheet-panel{position:fixed;left:50%;bottom:0;z-index:7;width:min(1560px,88%);max-height:64%;overflow:auto;background:var(--paper);border-radius:var(--r2) var(--r2) 0 0;border-top:6px solid var(--accent);box-shadow:var(--shadow-2);padding:28px 36px;display:flex;flex-direction:column;gap:14px;transform:translate(-50%,110%);visibility:hidden;transition:transform var(--m3) var(--e-out),visibility 0s var(--m3)}
+.dsheet-panel{position:fixed;left:50%;bottom:0;z-index:7;width:min(1560px,88%);max-height:64%;overflow:auto;overscroll-behavior:contain;background:var(--paper);border-radius:var(--r2) var(--r2) 0 0;border-top:4px solid var(--accent);box-shadow:var(--shadow-surface-lg);padding:28px 36px;display:flex;flex-direction:column;gap:14px;transform:translate(-50%,110%);visibility:hidden;transition:transform var(--m3) var(--e-out),visibility 0s var(--m3)}
 .dsheet-panel.on{transform:translate(-50%,0);visibility:visible;transition:transform var(--m3) var(--e-out)}
 .dsheet-panel .dsheet-h{display:flex;align-items:center;gap:16px}
 .dsheet-panel .dsheet-h h3{margin:0;font-size:26px;font-weight:800;color:var(--ink)}

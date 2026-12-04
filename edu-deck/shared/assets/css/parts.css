@@ -94,13 +94,13 @@
    흰 카드 r20+soft shadow·테두리 없음, 알약=tint 바탕+색 글자+왼쪽 점,
    타일 88 r18 tint, 창틀 r22+48px 상단바+교통등 3점, 노드 r16 2px 색 테두리. */
 [data-family="studio"] .pt-card{
-  border:none;border-top:none;
+  border:1px solid transparent;border-top:1px solid transparent;
   border-radius:var(--card-r);box-shadow:var(--card-sh);
 }
 [data-family="studio"] .pt-pill{
   background:var(--pill-bg,var(--tint-blue));
   color:var(--pill-fg,var(--blue-text));
-  font-size:22px;font-weight:600;padding:10px 22px;gap:11px;
+  font-size:22px;font-weight:600;padding:10px 22px 10px 19px;gap:10px;
 }
 [data-family="studio"] .pt-pill::before{
   width:8px;height:8px;background:var(--pill-dot,var(--blue));
@@ -178,7 +178,8 @@
 [data-family="vivid"] .pt-pill.p-v{--pill-bg:#EFEBF7;--pill-fg:#5E4297;--pill-dot:#7C5CBF}
 [data-family="vivid"] .pt-pill.p-solid{background:var(--accent-text);color:#fff}
 [data-family="vivid"] .pt-pill.p-solid::before{background:#fff}
-/* 어두운 면의 알약은 유리 면(시안 dark 슬라이드 chip). */
+/* 어두운 면의 카드·알약은 다크 모드 1px 흰 링(better-ui) + 유리 면. */
+[data-family="vivid"] .slide.dark .pt-card{border:1px solid transparent;box-shadow:0 0 0 1px rgba(255,255,255,.10),0 12px 32px rgba(0,0,0,.32)}
 [data-family="vivid"] .slide.dark .pt-pill{background:rgba(246,244,239,.10);color:var(--ink)}
 [data-family="vivid"] .slide.dark .pt-pill::before{background:var(--accent)}
 [data-family="vivid"] .pt-tile{

@@ -152,8 +152,12 @@
       b.classList.toggle('on',on);
       b.setAttribute('aria-pressed',on?'true':'false');});
   }
-  /* <html> 속성 실제 반영 — 상호배제와 빌드 복원을 한 곳에서 강제한다 */
+  /* <html> 속성 실제 반영 — 상호배제와 빌드 복원을 한 곳에서 강제한다.
+     전환 순간 1프레임 transition 억제(better-ui)로 색상 번짐을 막는다. */
   function paint(){
+    var s=doc.createElement('style');
+    s.textContent='*,*::before,*::after{transition:none!important}';
+    doc.head.appendChild(s);
     if(pvFamily!==null){                        /* 계열 미리보기: 테마 속성 제거 */
       root.removeAttribute('data-theme');
       if(pvFamily==='classic')root.removeAttribute('data-family');
@@ -168,6 +172,8 @@
       if(origFamily===null)root.removeAttribute('data-family');
       else root.setAttribute('data-family',origFamily);
     }
+    void body.offsetHeight;
+    requestAnimationFrame(function(){requestAnimationFrame(function(){if(s.parentNode)s.parentNode.removeChild(s);});});
     mark();
   }
   function apply(id,save){

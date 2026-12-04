@@ -487,3 +487,11 @@
   box-shadow:0 16px 40px rgba(0,0,0,.42);
 }
 [data-theme="midnight"] .callout b{color:var(--accent-text)}
+
+/* 라이트 기반 테마 안의 .dark 슬라이드: 테마별 어두운 .eyebrow 색이 .dark 대비를 깨지 않게 복원 */
+[data-theme]:not([data-theme="midnight"]):not([data-theme="espresso"]) .dark .eyebrow{
+  color:var(--accent-light);background:none;border:none;box-shadow:none;padding:0;
+}
+[data-theme]:not([data-theme="midnight"]):not([data-theme="espresso"]) .dark .eyebrow::before{
+  background:var(--accent-light);
+}

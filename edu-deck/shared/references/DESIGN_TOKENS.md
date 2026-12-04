@@ -61,7 +61,9 @@
   - **알약(캡슐)은 높이 ÷ 2**: `border-radius: 999px` 를 쓰지 않는다 — 높이의 절반 값으로 쓰면 인쇄·확대에서 일그러지지 않는다.
   - **포커스 링·테두리 겹침은 더한다**: 바깥으로 두르는 링(focus ring·외곽 강조선)은 바깥 반경에 링 오프셋을 **더한** 값으로 쓴다(빼지 않는다).
   - **바닥값**: 감산 결과가 0 이하로 내려가면(안쪽 여백이 바깥 반경보다 큼) 바닥값(권장 4px)으로 클램프하고, 바깥이 각진(r=0) 면은 안쪽도 0으로 전파한다. 바닥에 걸렸으면 수학값 대신 광학 판단 — 아주 작은 안쪽 요소는 아예 각지게(0) 두는 게 더 깔끔할 수 있다.
-- 그림자: `shadow-1`(국소 강조), `shadow-2`(겹치는 큰 면). 추가 그림자 금지.
+- **표면 높이와 링 그림자 (`better-ui` 표면 규범)**: 중립 카드·목록·확인 문제는 굵은 색띠 대신 `border: 1px solid transparent`(forced-colors 안전) + 3층 링 그림자 `--shadow-surface`(기본 카드) / `--shadow-surface-lg`(창·모달·강조 콜아웃)로 띄운다. 어두운 배경 위 카드는 깊이 그림자가 묻히므로 `--shadow-ring-dark`(`0 0 0 1px rgba(255,255,255,.10)`)로 경계를 세운다. `--shadow-1`/`--shadow-2`는 호환용 공용 단계다.
+- **콘텐츠 이미지 중립 외곽선**: 스크린샷·사진(`<img>`)은 색조가 번지지 않는 순수 무채색 `--img-outline`(`oklch(0 0 0 / .10)`) / `--img-outline-dark`(`oklch(1 0 0 / .10)`)을 `outline: 1px solid ...; outline-offset: -1px`로 두른다(투명 로고·일러스트는 제외).
+- **인터랙션 마감**: 전환 곡선은 `--e-ui`(`cubic-bezier(.2,0,0,1)`)·`--e-out`을 쓰고 `transition: all`을 금지한다(바뀌는 속성만 나열). 호버는 `@media (hover: hover)` 안에 가두고, 클릭·탭 버튼은 `prefers-reduced-motion: no-preference` 아래 `:not(:disabled):active { scale: .96 }` (`150ms ease-out`)과 `-webkit-tap-highlight-color: transparent`를 적용한다. 스크롤 가능한 패널·모달은 `overscroll-behavior: contain`을 지정한다.
 - 선: 1px 또는 2px. SVG도 같은 굵기를 사용합니다. 선 굵기 층위는 3단계 — 의미 경계 2px(인식 필수)·장식선 1px·헤어라인 0.5~1px(구분 보조). 아이콘은 본문 행 높이(.body 32px~제목 72px) 안에서 끝내고, 아이콘 상자가 아이콘보다 먼저 보이면 상자를 없앤다(glm-vs-ours §4-8).
 - 본문·일반 제목 굵기는 800 이하. 표지 제목·대형 숫자만 900 허용.
 - Pretendard Variable v1.3.9 원본 WOFF2를 HTML의 `@font-face`에 base64로 넣습니다. 외부 로딩·설치가 없습니다. 글꼴 2,057,688 bytes, base64 2,743,584 bytes이며 라스터 이미지 예산과 별개입니다.

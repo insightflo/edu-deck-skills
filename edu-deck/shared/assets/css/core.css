@@ -20,7 +20,7 @@ body{
 }
 .slide::before{
   content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background:linear-gradient(180deg,color-mix(in srgb,var(--paper) 30%,transparent) 0%,color-mix(in srgb,var(--ink) 4%,transparent) 100%);
+  background:linear-gradient(180deg,color-mix(in srgb,var(--paper) 45%,transparent) 0%,transparent 100%);
 }
 .dark::before,.orange::before,.cx::before{content:none}
 .slide.active{display:flex}
@@ -31,8 +31,8 @@ body{
 
 /* ── 제목·본문 규모 ─────────────────────────────────────── */
 .head{display:flex;flex-direction:column;gap:16px}
-.eyebrow{font-size:28px;font-weight:700;color:var(--part-tone,var(--soft));letter-spacing:.12em;display:inline-flex;align-items:center}
-.eyebrow::before{content:"";display:inline-block;flex:none;width:24px;height:3px;border-radius:999px;background:var(--part-tone,currentColor);margin-right:16px}
+.eyebrow{font-size:24px;font-weight:700;color:var(--part-tone,var(--soft));letter-spacing:.10em;display:inline-flex;align-items:center}
+.eyebrow::before{content:"";display:inline-block;flex:none;width:18px;height:2.5px;border-radius:999px;background:var(--part-tone,currentColor);margin-right:14px}
 .dark .eyebrow,.dark .num{color:var(--accent-light)}
 .dark.center{--accent:var(--accent-light)}
 .orange .eyebrow{color:var(--ink)}
@@ -47,21 +47,21 @@ body{
 .f1{flex:1}.f2{flex:2}.f3{flex:3}
 .card{
   color:var(--ink);background:var(--paper);
-  border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);border-top:5px solid var(--accent);
+  border:1px solid transparent;
   border-radius:var(--r2);padding:40px;
   display:flex;flex-direction:column;gap:16px;
-  box-shadow:0 14px 34px color-mix(in srgb,var(--ink) 8%,transparent),0 2px 8px color-mix(in srgb,var(--ink) 4%,transparent);
+  box-shadow:var(--shadow-surface);
 }
-.card h3{font-size:44px;font-weight:700;line-height:1.2}
+.card h3{font-size:44px;font-weight:700;line-height:1.2;letter-spacing:-.02em}
 /* 강도 분리(glm-vs-ours §4-1): 시끄러운 것은 장에 하나. 조용한 상자는 헤어라인 하나로. */
-.card--quiet{border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);border-top:1px solid color-mix(in srgb,var(--ink) 12%,transparent);box-shadow:none}
-.body{font-size:32px;color:var(--soft);line-height:1.45}
+.card--quiet{border:1px solid color-mix(in srgb,var(--ink) 10%,transparent);box-shadow:none}
+.body{font-size:32px;color:var(--soft);line-height:1.48;text-wrap:pretty}
 .dark .body,.dark .small{color:var(--muted)}
 .small{font-size:28px;color:var(--soft);line-height:1.5}
-.label{font-size:28px;font-weight:700;color:var(--accent-text);letter-spacing:1px}
+.label{font-size:26px;font-weight:700;color:var(--accent-text);letter-spacing:.04em}
 ul.list{font-size:32px;line-height:1.65;padding-left:1.2em}
 ul.list li::marker{color:var(--accent)}
-.bar{width:240px;height:8px;background:linear-gradient(90deg,var(--accent) 0 62%,var(--line) 62% 100%)}
+.bar{width:220px;height:6px;border-radius:999px;background:linear-gradient(90deg,var(--accent) 0 62%,color-mix(in srgb,var(--line) 42%,transparent) 62% 100%)}
 .notes{display:none}
 .num{font-size:96px;font-weight:800;color:var(--accent);line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.04em}
 .flow{display:flex;align-items:center;gap:24px}
@@ -70,9 +70,9 @@ ul.list li::marker{color:var(--accent)}
 /* ── 인용 블록·알약·아이콘 ───────────────────────────────── */
 .callout{
   background:var(--ink);color:var(--light);
-  border-left:6px solid var(--accent);border-radius:var(--r2);
-  padding:32px 48px;font-size:36px;font-weight:700;line-height:1.4;
-  box-shadow:0 14px 32px color-mix(in srgb,var(--ink) 20%,transparent);
+  border:1px solid transparent;border-left:4px solid var(--accent-light);border-radius:var(--r2);
+  padding:30px 44px;font-size:34px;font-weight:700;line-height:1.42;letter-spacing:-.015em;
+  box-shadow:var(--shadow-ring-dark),var(--shadow-surface-lg);
 }
 .callout b{color:var(--accent-light)}
 /* 결론 띠를 카드 밖 한 줄로 내리는 조용한 변형 — 인라인 텍스트, 면·띠 없음 */
@@ -90,10 +90,10 @@ ul.list li::marker{color:var(--accent)}
 .mock-tag{font-size:24px;color:var(--soft)}
 
 /* ── 모의 창 .win : 짙은 크롬 + 밝은 본문 ─────────────────── */
-.win{background:var(--paper);border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);border-radius:var(--r2);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 20px 52px color-mix(in srgb,var(--ink) 13%,transparent),0 3px 10px color-mix(in srgb,var(--ink) 6%,transparent)}
-.win-bar{height:52px;flex:none;display:flex;align-items:center;gap:10px;padding:0 20px;background:var(--ink)}
-.win-bar i{display:block;width:12px;height:12px;border-radius:50%;background:color-mix(in srgb,var(--paper) 42%,transparent)}
-.win-bar .wt{margin-left:12px;font-size:20px;font-weight:500;color:var(--muted);background:color-mix(in srgb,var(--paper) 10%,transparent);border-radius:var(--r1);padding:6px 20px}
+.win{background:var(--paper);border:1px solid transparent;border-radius:var(--r2);overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow-surface-lg)}
+.win-bar{height:48px;flex:none;display:flex;align-items:center;gap:10px;padding:0 18px;background:var(--ink)}
+.win-bar i{display:block;width:11px;height:11px;border-radius:50%;background:color-mix(in srgb,var(--paper) 38%,transparent)}
+.win-bar .wt{margin-left:10px;font-size:19px;font-weight:500;color:var(--muted);background:color-mix(in srgb,var(--paper) 10%,transparent);border-radius:var(--r1);padding:5px 16px}
 .win-body{flex:1;display:flex;min-height:0}
 
 .side{width:300px;flex:none;background:var(--ink);padding:24px;display:flex;flex-direction:column;gap:16px}
@@ -149,8 +149,8 @@ ul.list li::marker{color:var(--accent)}
 }
 .add.new{background:var(--blue-soft);color:var(--ink);border-radius:var(--r1);box-shadow:var(--shadow-1)}
 .add.new b{color:var(--accent-text)}
-.qtag{display:inline-block;font-size:26px;font-weight:800;color:var(--paper);background:var(--blue);border-radius:999px;padding:8px 22px;box-shadow:0 5px 14px color-mix(in srgb,var(--blue) 18%,transparent)}
-.badge{align-self:flex-start;font-size:26px;font-weight:800;color:var(--paper);background:var(--blue);border-radius:999px;padding:8px 22px;box-shadow:0 5px 14px color-mix(in srgb,var(--blue) 18%,transparent)}
+.qtag{display:inline-block;font-size:24px;font-weight:700;color:var(--blue-text);background:var(--blue-soft);border:1px solid color-mix(in srgb,var(--blue) 22%,transparent);border-radius:999px;padding:7px 20px}
+.badge{align-self:flex-start;font-size:24px;font-weight:700;color:var(--blue-text);background:var(--blue-soft);border:1px solid color-mix(in srgb,var(--blue) 22%,transparent);border-radius:999px;padding:7px 20px}
 .en{display:inline;font-size:24px;font-weight:500;vertical-align:4px;margin-left:6px;color:var(--soft)}
 .ex{font-size:26px;line-height:1.5;color:var(--ink);background:var(--light);border-left:4px solid color-mix(in srgb,var(--ink) 18%,transparent);border-radius:0 var(--r1) var(--r1) 0;padding:16px 20px}
 
@@ -206,11 +206,11 @@ ul.list li::marker{color:var(--accent)}
 .fact--quiet{font-size:23px;font-weight:400;color:var(--soft);background:none;border:none;
   border-radius:0;padding:0;align-self:flex-start;margin-top:auto}
 .dark .fact--quiet{color:var(--light)}
-.todo{display:flex;align-items:center;gap:32px;background:var(--paper);border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);border-left:5px solid color-mix(in srgb,var(--ink) 18%,transparent);border-radius:var(--r2);padding:24px 32px;cursor:pointer;box-shadow:0 8px 24px color-mix(in srgb,var(--ink) 7%,transparent),0 1px 4px color-mix(in srgb,var(--ink) 4%,transparent)}
-.todo h4{font-size:36px;font-weight:800}
+.todo{display:flex;align-items:center;gap:28px;background:var(--paper);border:1px solid transparent;border-radius:var(--r2);padding:24px 32px;cursor:pointer;box-shadow:var(--shadow-surface);transition-property:background-color,border-color,box-shadow;transition-duration:150ms;transition-timing-function:ease-out}
+.todo h4{font-size:36px;font-weight:800;letter-spacing:-.015em}
 .todo p{font-size:28px;color:var(--soft)}
-.tbox{width:52px;height:52px;flex:none;border:1.5px solid color-mix(in srgb,var(--soft) 70%,transparent);border-radius:14px;display:flex;align-items:center;justify-content:center}
-.todo.done{border-color:var(--accent);background:var(--accent-soft)}
+.tbox{width:48px;height:48px;flex:none;border:1.5px solid color-mix(in srgb,var(--soft) 55%,transparent);border-radius:12px;display:flex;align-items:center;justify-content:center;transition-property:background-color,border-color;transition-duration:150ms;transition-timing-function:ease-out}
+.todo.done{border-color:color-mix(in srgb,var(--accent) 40%,transparent);border-left:4px solid var(--accent);background:var(--accent-soft)}
 .todo.done .tbox{background:var(--accent);border-color:var(--accent)}
 .todo.done .tbox::after{content:"✓";color:var(--paper);font-size:34px;font-weight:800}
 .todo.done h4{color:var(--accent-text)}
@@ -222,5 +222,5 @@ ul.list li::marker{color:var(--accent)}
 #dots i.on{opacity:1;background:var(--accent);border-color:var(--accent)}
 #progress{position:fixed;left:0;bottom:0;height:4px;background:var(--accent);z-index:5}
 #help{position:fixed;right:20px;bottom:40px;background:var(--ink);color:var(--light);font-size:16px;border-radius:var(--r2);padding:16px 20px;opacity:.96;z-index:45;display:none;max-width:calc(100vw - 40px)}
-#notes{position:fixed;left:0;right:0;bottom:0;max-height:38vh;overflow:auto;background:var(--ink);color:var(--light);font-size:20px;line-height:1.5;padding:20px 28px;border-top:4px solid var(--accent-light);display:none;z-index:7}
+#notes{position:fixed;left:0;right:0;bottom:0;max-height:38vh;overflow:auto;overscroll-behavior:contain;background:color-mix(in srgb,var(--ink) 94%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--light);font-size:20px;line-height:1.5;padding:20px 28px;border-top:2px solid var(--accent-light);display:none;z-index:7}
 #notes .h{font-size:16px;color:var(--muted);margin-bottom:8px}
