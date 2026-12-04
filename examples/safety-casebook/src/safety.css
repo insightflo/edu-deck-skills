@@ -1,27 +1,48 @@
-/* safety-casebook 팩 덱 전용 변형 (casebook 문법 안의 자유 변형) */
-.pack-casebook .stat-band{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:24px}
-.pack-casebook .stat-cell{border:2px solid var(--line);border-radius:8px;padding:16px 22px;text-align:center}
-.pack-casebook .stat-cell .n{display:block;font-size:48px;font-weight:900;color:var(--accent);line-height:1.1}
-.pack-casebook .stat-cell .l{display:block;font-size:24px;color:var(--soft);margin-top:6px}
-.pack-casebook .cause-list{display:grid;gap:16px;margin-top:20px}
-.pack-casebook .cause-row{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start;font-size:27px;line-height:1.5}
-.pack-casebook .cause-row .x{width:40px;height:40px;border-radius:50%;background:var(--danger);color:var(--paper);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:24px;flex:none}
-.pack-casebook .rule-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:22px}
-.pack-casebook .rule-card{border:2px solid var(--accent);border-radius:10px;padding:24px}
-.pack-casebook .rule-card h3{font-size:28px;margin:0 0 12px;color:var(--accent-text)}
-.pack-casebook .rule-card p{font-size:25px;line-height:1.55;margin:0}
-.pack-casebook .rule-card .tag{display:inline-block;font-size:21px;font-weight:800;background:var(--accent);color:var(--paper);border-radius:20px;padding:4px 14px;margin-bottom:12px}
-.pack-casebook .step-flow{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:20px;counter-reset:sf}
-.pack-casebook .step-flow li{list-style:none;border:1.5px solid var(--line);border-radius:8px;padding:14px 12px;font-size:21px;line-height:1.4;position:relative;padding-top:38px}
-.pack-casebook .step-flow li::before{counter-increment:sf;content:counter(sf);position:absolute;top:8px;left:12px;width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--paper);font-size:15px;font-weight:800;display:flex;align-items:center;justify-content:center}
-.pack-casebook .type-rank{display:grid;gap:12px;font-size:27px;margin-top:18px}
-.pack-casebook .type-rank .bar{display:grid;grid-template-columns:130px 1fr auto;gap:16px;align-items:center}
-.pack-casebook .type-rank .bar .fill{height:30px;border-radius:6px;background:var(--blue)}
+/* safety-casebook 팩 덱 전용 변형 (casebook 문법 + better-ui 표면 마감) */
+.slide.pack-casebook:not(:has(.casebook-stage)){padding:48px 72px 48px;gap:20px;background:var(--paper);color:var(--ink)}
+.slide.pack-casebook:not(:has(.casebook-stage)) .casebook-tab{display:flex;align-items:center;gap:20px;padding-bottom:14px;border-bottom:1px solid color-mix(in srgb,var(--ink) 14%,transparent)}
+.slide.pack-casebook:not(:has(.casebook-stage)) .casebook-tab .pack-mark{background:var(--ink);color:var(--paper);padding:5px 14px;border-radius:6px;font-size:18px;font-weight:800}
+.slide.pack-casebook:not(:has(.casebook-stage)) .casebook-tab .pack-topic{font-size:22px;font-weight:700;color:var(--ink)}
+.slide.pack-casebook:not(:has(.casebook-stage)) .casebook-tab .pack-kicker{margin-left:auto;font-size:20px;font-weight:700;color:var(--accent-text)}
+.slide.pack-casebook:not(:has(.casebook-stage)) .casebook-question{margin:0;max-width:none;font-family:var(--pack-sans);font-size:48px;line-height:1.22;font-weight:800;letter-spacing:-.03em;color:var(--ink);text-wrap:pretty}
+.slide.pack-casebook:not(:has(.casebook-stage)) .casebook-question em.t2{color:var(--accent-text);position:static}
+.slide.pack-casebook:not(:has(.casebook-stage)) .casebook-question em.t2::after{content:none}
+.slide.pack-casebook:not(:has(.casebook-stage)) .casebook-file{position:static;left:auto;top:auto;width:auto;height:auto;flex:1;min-height:0;transform:none;background:none;box-shadow:none;display:grid;grid-template-columns:1.45fr 1fr;gap:32px;align-items:stretch}
+.slide.pack-casebook:not(:has(.casebook-stage)) .casebook-file::before,
+.slide.pack-casebook:not(:has(.casebook-stage)) .casebook-file::after{content:none}
+.slide.pack-casebook:not(:has(.casebook-stage)) .casebook-narrative{display:flex;flex-direction:column;gap:12px;padding:30px 36px;border-radius:16px;background:#fff;border:1px solid transparent;box-shadow:var(--shadow-surface)}
+.slide.pack-casebook:not(:has(.casebook-stage)) .casebook-exhibit{display:flex;flex-direction:column;gap:16px;padding:30px 34px;border-radius:16px;background:var(--light);border:1px solid color-mix(in srgb,var(--accent) 22%,transparent)}
+.slide.pack-casebook:not(:has(.casebook-stage)) .casebook-stamp{display:inline-flex;align-self:flex-start;padding:5px 14px;border:1.5px solid var(--accent-text);border-radius:6px;font-size:19px;font-weight:800;letter-spacing:.06em;color:var(--accent-text);background:transparent}
+.slide.pack-casebook:not(:has(.casebook-stage)) .casebook-caution{margin-top:auto;display:block;font-family:var(--pack-sans);font-size:23px;line-height:1.48;font-weight:700;letter-spacing:-.01em;color:var(--ink);padding-top:14px;border-top:1px solid color-mix(in srgb,var(--ink) 14%,transparent)}
+.slide.pack-casebook:not(:has(.casebook-stage)) .casebook-caution::before{content:none}
+.slide.pack-casebook:not(:has(.casebook-stage)) .casebook-decision{display:flex;align-items:center;gap:18px;padding:18px 26px;border-radius:14px;background:var(--ink);color:var(--paper)}
+.slide.pack-casebook:not(:has(.casebook-stage)) .casebook-decision .casebook-bracket{font-size:32px;color:var(--accent-light);font-weight:800}
+.slide.pack-casebook:not(:has(.casebook-stage)) .casebook-decision .pack-label{color:var(--accent-light);margin-bottom:4px;font-size:19px}
+.slide.pack-casebook:not(:has(.casebook-stage)) .casebook-decision .pack-action{color:var(--paper);font-size:25px;font-weight:600}
+
+.pack-casebook .stat-band{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:10px}
+.pack-casebook .stat-cell{border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);border-radius:12px;padding:14px 18px;text-align:center;background:var(--light)}
+.pack-casebook .stat-cell .n{display:block;font-size:44px;font-weight:900;color:var(--accent-text);line-height:1.1;font-variant-numeric:tabular-nums}
+.pack-casebook .stat-cell .l{display:block;font-size:22px;color:var(--soft);margin-top:4px}
+.pack-casebook .cause-list{display:grid;gap:12px;margin-top:8px}
+.pack-casebook .cause-row{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;font-size:24px;line-height:1.45}
+.pack-casebook .cause-row .x{width:34px;height:34px;border-radius:50%;background:var(--danger);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;flex:none}
+.pack-casebook .rule-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:14px}
+.pack-casebook .rule-card{border:1px solid transparent;border-radius:14px;padding:20px 22px;background:#fff;box-shadow:var(--shadow-surface)}
+.pack-casebook .rule-card h3{font-size:25px;margin:0 0 8px;color:var(--accent-text)}
+.pack-casebook .rule-card p{font-size:23px;line-height:1.48;margin:0}
+.pack-casebook .rule-card .tag{display:inline-block;font-size:19px;font-weight:800;background:var(--accent-soft);color:var(--accent-text);border:1px solid color-mix(in srgb,var(--accent) 26%,transparent);border-radius:999px;padding:4px 14px;margin-bottom:10px}
+.pack-casebook .step-flow{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:12px;counter-reset:sf}
+.pack-casebook .step-flow li{list-style:none;border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);border-radius:10px;padding:36px 12px 12px;font-size:20px;line-height:1.38;position:relative;background:var(--light)}
+.pack-casebook .step-flow li::before{counter-increment:sf;content:counter(sf);position:absolute;top:8px;left:12px;width:24px;height:24px;border-radius:50%;background:var(--accent-text);color:#fff;font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.pack-casebook .type-rank{display:grid;gap:10px;font-size:24px;margin-top:12px;font-variant-numeric:tabular-nums}
+.pack-casebook .type-rank .bar{display:grid;grid-template-columns:120px 1fr auto;gap:14px;align-items:center;width:auto;height:auto;background:none}
+.pack-casebook .type-rank .bar .fill{height:26px;border-radius:999px;background:var(--blue)}
 .pack-casebook .type-rank .bar.hot .fill{background:var(--danger)}
-.pack-casebook .verdict{display:flex;gap:18px;align-items:center;margin-top:22px;padding:18px 24px;border:2px dashed var(--accent);border-radius:10px;font-size:27px}
+.pack-casebook .verdict{display:flex;gap:16px;align-items:center;margin-top:14px;padding:16px 22px;border:1.5px dashed var(--accent);border-radius:12px;font-size:24px}
 .pack-casebook .verdict b{color:var(--accent-text)}
 .pack-casebook .chk .chk-o{text-align:left}
-.pack-casebook .three-rules{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:22px}
-.pack-casebook .three-rules .r{border-top:5px solid var(--accent);padding:20px 8px;text-align:center}
-.pack-casebook .three-rules .r b{display:block;font-size:32px;margin-bottom:10px}
-.pack-casebook .three-rules .r span{font-size:24px;line-height:1.5;color:var(--soft)}
+.pack-casebook .three-rules{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:14px}
+.pack-casebook .three-rules .r{border-top:3px solid var(--accent);padding:16px 10px;text-align:center}
+.pack-casebook .three-rules .r b{display:block;font-size:28px;margin-bottom:8px}
+.pack-casebook .three-rules .r span{font-size:22px;line-height:1.45;color:var(--soft)}
