@@ -11,64 +11,67 @@
 
 <svg aria-hidden="true" style="position:absolute;inset:0" viewBox="0 0 1920 1080">
 <defs>
-<pattern id="cvdg-grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="var(--line)" stroke-width="1" opacity=".18"/></pattern>
-<linearGradient id="cvdg-flow" x1="0" x2="1" y1="0" y2="1"><stop stop-color="var(--blue)"/><stop offset=".55" stop-color="var(--accent)"/><stop offset="1" stop-color="var(--blue-text)"/></linearGradient>
-<radialGradient id="cvdg-core" cx=".5" cy=".42" r=".62"><stop stop-color="var(--accent-light)"/><stop offset=".58" stop-color="var(--accent)"/><stop offset="1" stop-color="var(--accent-text)"/></radialGradient>
+<pattern id="cvdg-grid" width="44" height="44" patternUnits="userSpaceOnUse"><circle cx="22" cy="22" r="1.4" fill="var(--line)" opacity=".45"/></pattern>
+<linearGradient id="cvdg-flow" x1="0" x2="1" y1="0" y2="1"><stop stop-color="var(--blue)"/><stop offset="1" stop-color="var(--accent)"/></linearGradient>
+<filter id="cvdg-sh" x="-15%" y="-15%" width="130%" height="140%"><feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#0f172a" flood-opacity=".08"/></filter>
 </defs>
 <rect x="0" y="0" width="1920" height="1080" fill="var(--paper)"/>
-<rect x="1040" y="104" width="784" height="872" rx="38" fill="var(--light)"/>
-<rect x="1040" y="104" width="784" height="872" rx="38" fill="url(#cvdg-grid)"/>
-<rect x="1040" y="104" width="784" height="872" rx="38" fill="none" stroke="color-mix(in srgb,var(--ink) 18%,transparent)" stroke-width="2"/>
-<path d="M1076 180h712M1076 904h712" stroke="var(--line)" stroke-width="1.5" opacity=".55"/>
-<path d="M1096 180v724M1788 180v724" stroke="var(--line)" stroke-width="1" opacity=".32"/>
-<g font-size="21" font-weight="700" fill="var(--soft)" letter-spacing="2">
-<text x="1098" y="158">SYSTEM / SIGNAL</text><text x="1698" y="158">01—04</text><text x="1098" y="890">INPUT</text><text x="1698" y="890">OUTPUT</text>
+<rect x="1040" y="96" width="784" height="888" rx="28" fill="var(--light)"/>
+<rect x="1040" y="96" width="784" height="888" rx="28" fill="url(#cvdg-grid)"/>
+<rect x="1040" y="96" width="784" height="888" rx="28" fill="none" stroke="color-mix(in srgb,var(--ink) 12%,transparent)" stroke-width="1.5"/>
+<path d="M1080 174h704M1080 906h704" stroke="color-mix(in srgb,var(--ink) 12%,transparent)" stroke-width="1.2"/>
+<g font-size="18" font-weight="700" fill="var(--soft)" letter-spacing="2.2">
+<text x="1096" y="150">SYSTEM / SIGNAL</text><text x="1768" y="150" text-anchor="end">01—04</text><text x="1096" y="948">INPUT</text><text x="1768" y="948" text-anchor="end">OUTPUT</text>
+</g>
+<g fill="none" stroke="color-mix(in srgb,var(--blue) 22%,transparent)">
+<circle cx="1432" cy="520" r="154" stroke-width="1.4"/>
+<circle cx="1432" cy="520" r="204" stroke-width="1.2" stroke-dasharray="4 10"/>
+<circle cx="1432" cy="520" r="256" stroke-width="1" opacity=".5"/>
 </g>
 <g fill="none" stroke-linecap="round">
-<path d="M1196 314C1288 314 1308 432 1364 475" stroke="var(--blue)" stroke-width="7"/>
-<path d="M1196 754C1294 754 1305 618 1364 575" stroke="var(--blue-text)" stroke-width="7"/>
-<path d="M1468 475C1538 424 1573 353 1644 353" stroke="var(--accent)" stroke-width="7"/>
-<path d="M1468 575C1541 628 1571 704 1644 704" stroke="url(#cvdg-flow)" stroke-width="7"/>
-<path d="M1416 309V426" stroke="var(--accent-text)" stroke-width="6" stroke-dasharray="2 18"/>
+<path d="M1264 330C1324 330 1330 474 1344 488" stroke="var(--blue)" stroke-width="3"/>
+<path d="M1264 710C1324 710 1330 566 1344 552" stroke="color-mix(in srgb,var(--blue) 70%,var(--ink))" stroke-width="3"/>
+<path d="M1520 488C1566 462 1586 364 1632 364" stroke="var(--accent)" stroke-width="3"/>
+<path d="M1520 552C1566 578 1586 676 1632 676" stroke="url(#cvdg-flow)" stroke-width="3"/>
+<path d="M1432 308V438" stroke="var(--blue)" stroke-width="2.4" stroke-dasharray="4 8"/>
 </g>
-<g fill="none" stroke="color-mix(in srgb,var(--blue) 42%,transparent)">
-<circle cx="1416" cy="525" r="176" stroke-width="2" stroke-dasharray="4 16"/>
-<circle cx="1416" cy="525" r="130" stroke-width="2"/>
-<circle cx="1416" cy="525" r="205" stroke-width="1.5" opacity=".5"/>
+<g filter="url(#cvdg-sh)">
+<rect x="1096" y="288" width="168" height="84" rx="16" fill="var(--paper)" stroke="color-mix(in srgb,var(--blue) 42%,transparent)" stroke-width="1.6"/>
+<rect x="1096" y="668" width="168" height="84" rx="16" fill="var(--paper)" stroke="color-mix(in srgb,var(--blue) 42%,transparent)" stroke-width="1.6"/>
+<rect x="1344" y="224" width="176" height="84" rx="16" fill="var(--blue-soft)" stroke="color-mix(in srgb,var(--blue) 48%,transparent)" stroke-width="1.6"/>
+<rect x="1632" y="322" width="152" height="84" rx="16" fill="var(--paper)" stroke="color-mix(in srgb,var(--accent) 48%,transparent)" stroke-width="1.6"/>
+<rect x="1632" y="634" width="152" height="84" rx="16" fill="var(--paper)" stroke="color-mix(in srgb,var(--accent) 48%,transparent)" stroke-width="1.6"/>
+<rect x="1344" y="440" width="176" height="160" rx="24" fill="var(--ink)"/>
+<rect x="1364" y="458" width="136" height="6" rx="3" fill="var(--accent)"/>
+<rect x="1358" y="454" width="148" height="132" rx="16" fill="none" stroke="color-mix(in srgb,var(--paper) 16%,transparent)" stroke-width="1.2"/>
 </g>
-<g>
-<rect x="1110" y="266" width="172" height="88" rx="22" fill="var(--paper)" stroke="var(--blue-text)" stroke-width="3"/>
-<rect x="1110" y="704" width="172" height="88" rx="22" fill="var(--paper)" stroke="var(--blue-text)" stroke-width="3"/>
-<rect x="1328" y="218" width="176" height="88" rx="22" fill="var(--blue-soft)" stroke="var(--blue)" stroke-width="3"/>
-<rect x="1642" y="304" width="150" height="88" rx="22" fill="var(--paper)" stroke="var(--accent-text)" stroke-width="3"/>
-<rect x="1642" y="656" width="150" height="88" rx="22" fill="var(--paper)" stroke="var(--accent-text)" stroke-width="3"/>
-<rect x="1330" y="451" width="172" height="148" rx="34" fill="url(#cvdg-core)"/>
-<rect x="1352" y="473" width="128" height="104" rx="24" fill="none" stroke="color-mix(in srgb,var(--paper) 70%,transparent)" stroke-width="2"/>
+<g font-size="24" font-weight="800" text-anchor="middle" fill="var(--ink)">
+<text x="1180" y="339">입력</text><text x="1180" y="719">맥락</text><text x="1432" y="275">원리</text><text x="1708" y="373">처리</text><text x="1708" y="685">출력</text>
 </g>
-<g font-size="25" font-weight="800" text-anchor="middle" fill="var(--ink)">
-<text x="1196" y="319">입력</text><text x="1196" y="757">맥락</text><text x="1416" y="271">원리</text><text x="1717" y="357">처리</text><text x="1717" y="709">출력</text>
-</g>
-<g font-size="28" font-weight="900" text-anchor="middle" fill="var(--paper)">
-<text x="1416" y="518">CORE</text><text x="1416" y="552">MODEL</text>
-</g>
-<g fill="var(--accent)">
-<circle cx="1276" cy="354" r="10"/><circle cx="1301" cy="704" r="10"/><circle cx="1548" cy="396" r="10"/><circle cx="1552" cy="652" r="10"/>
-</g>
-<g fill="none" stroke="var(--accent-light)" stroke-width="3" opacity=".8">
-<circle cx="1276" cy="354" r="22"/><circle cx="1548" cy="396" r="22"/><circle cx="1552" cy="652" r="22"/>
+<g font-size="24" font-weight="800" letter-spacing="1.5" text-anchor="middle" fill="var(--paper)">
+<text x="1432" y="518">CORE</text><text x="1432" y="550" fill="color-mix(in srgb,var(--paper) 72%,transparent)" font-size="20">MODEL</text>
 </g>
 <g>
-<rect x="1110" y="820" width="584" height="48" rx="24" fill="var(--paper)" stroke="var(--line)" stroke-width="1.5"/>
-<path d="M1146 844h118l34-18 48 36 54-50 44 32h220" fill="none" stroke="var(--blue)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="1398" cy="812" r="7" fill="var(--accent)"/><circle cx="1442" cy="844" r="7" fill="var(--accent)"/>
+<circle cx="1264" cy="330" r="6" fill="var(--paper)" stroke="var(--blue)" stroke-width="3"/>
+<circle cx="1264" cy="710" r="6" fill="var(--paper)" stroke="var(--blue)" stroke-width="3"/>
+<circle cx="1632" cy="364" r="6" fill="var(--paper)" stroke="var(--accent)" stroke-width="3"/>
+<circle cx="1632" cy="676" r="6" fill="var(--paper)" stroke="var(--accent)" stroke-width="3"/>
+<circle cx="1432" cy="308" r="5" fill="var(--blue)"/>
+<circle cx="1432" cy="438" r="5" fill="var(--accent)"/>
 </g>
-<g fill="var(--soft)"><circle cx="1084" cy="216" r="5"/><circle cx="1084" cy="252" r="5"/><circle cx="1084" cy="288" r="5"/></g>
-<path d="M1000 128v824" stroke="var(--ink)" stroke-width="5"/>
-<path d="M1000 128v160" stroke="var(--accent)" stroke-width="10"/>
+<g>
+<rect x="1096" y="818" width="672" height="58" rx="16" fill="var(--paper)" stroke="color-mix(in srgb,var(--ink) 12%,transparent)" stroke-width="1.4"/>
+<path d="M1132 847 H1244 C1272 847 1284 828 1316 828 C1348 828 1362 864 1394 864 C1426 864 1442 824 1476 824 C1508 824 1522 847 1554 847 H1732" fill="none" stroke="var(--blue)" stroke-width="3" stroke-linecap="round"/>
+<circle cx="1316" cy="828" r="5" fill="var(--blue)"/>
+<circle cx="1476" cy="824" r="6" fill="var(--accent)"/>
+<circle cx="1476" cy="824" r="12" fill="none" stroke="var(--accent)" stroke-width="1.6" opacity=".45"/>
+</g>
+<path d="M998 118v844" stroke="color-mix(in srgb,var(--ink) 14%,transparent)" stroke-width="1.5"/>
+<path d="M998 118v144" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/>
 </svg>
 <p class="cx-eyebrow" style="position:absolute;left:128px;top:128px;font-size:26px;font-weight:850;letter-spacing:4px;color:var(--accent-text)">«교육 이름 ≤10자»</p>
-<div style="position:absolute;left:128px;top:246px;width:880px;z-index:3">
-<h1 class="cx-title" style="font-size:112px;line-height:1.15;letter-spacing:-4px;font-weight:900;color:var(--ink)"><span data-text="«표지 제목 ≤12자»" id="cx-typed-diagram" id="cx-typed" data-fx="scatter-gather"></span><span class="cx-caret" style="height:96px;background:var(--accent)"></span></h1>
+<div style="position:absolute;left:128px;top:246px;width:820px;z-index:3">
+<h1 class="cx-title" style="font-size:112px;line-height:1.15;letter-spacing:-4px;font-weight:900;color:var(--ink)"><span data-text="«표지 제목 ≤12자»" id="cx-typed" data-fx="scatter-gather"></span><span class="cx-caret" style="height:96px;background:var(--accent)"></span></h1>
 <p class="cx-sub" style="margin-top:46px;font-size:38px;line-height:1.45;font-weight:550;color:var(--soft)">«부제 한 문장 ≤29자»</p>
 </div>
 <div style="position:absolute;left:128px;top:704px;display:flex;gap:14px;z-index:3">

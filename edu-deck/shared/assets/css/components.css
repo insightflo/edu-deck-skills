@@ -46,8 +46,8 @@
 .blank{color:var(--accent);letter-spacing:4px}
 
 /* ── 인라인 SVG 타일·칩 ────────────────────────────────── */
-.tile rect{fill:var(--paper);stroke:var(--accent-light);stroke-width:2}
-.chip rect{fill:var(--light);stroke:var(--accent);stroke-width:2}
+.tile rect{fill:var(--paper);stroke:color-mix(in srgb,var(--accent) 44%,transparent);stroke-width:1.5;filter:drop-shadow(0 4px 10px color-mix(in srgb,var(--ink) 6%,transparent))}
+.chip rect{fill:var(--accent-soft);stroke:color-mix(in srgb,var(--accent) 62%,transparent);stroke-width:1.5}
 .chip text{font-size:26px;font-weight:700;fill:var(--accent-text)}
 
 /* ── 큰 토큰 칩 ───────────────────────────────────────── */
@@ -59,24 +59,24 @@
 /* ── 특성 카드·고리 조각 ────────────────────────────────── */
 .trait{flex-direction:row;align-items:center;gap:32px;padding:24px 40px}
 .ticon{width:130px;height:130px;flex:none}
-.seg{fill:var(--blue-soft);stroke:var(--blue);stroke-width:2}
-.seg.lit{fill:var(--accent-light);stroke:var(--accent)}
+.seg{fill:var(--blue-soft);stroke:color-mix(in srgb,var(--blue) 42%,transparent);stroke-width:1.6}
+.seg.lit{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2;filter:drop-shadow(0 6px 14px color-mix(in srgb,var(--accent) 16%,transparent))}
 .t-seg{font-size:26px;font-weight:800;fill:var(--ink)}
 
 /* ── 번호 행·연결 그림 ──────────────────────────────────── */
 .hrow{display:flex;gap:16px;align-items:flex-start;background:var(--paper);border:1px solid transparent;border-left:3.5px solid var(--accent);border-radius:var(--r2);padding:18px 26px;box-shadow:var(--shadow-surface)}
 .hrow h4{font-size:30px;font-weight:700}
 .hrow p{font-size:25px;line-height:1.45;color:var(--soft)}
-.wire{fill:none;stroke:var(--muted);stroke-width:3}
-.plug rect{fill:var(--light);stroke:var(--muted);stroke-width:2}
+.wire{fill:none;stroke:color-mix(in srgb,var(--soft) 55%,transparent);stroke-width:2.4;stroke-linecap:round}
+.plug rect{fill:var(--light);stroke:color-mix(in srgb,var(--ink) 16%,transparent);stroke-width:1.5}
 .plug text{font-size:22px;font-weight:700;fill:var(--muted-num)}
-.node rect{fill:var(--paper);stroke:var(--soft);stroke-width:2}
+.node rect{fill:var(--paper);stroke:color-mix(in srgb,var(--ink) 18%,transparent);stroke-width:1.5;filter:drop-shadow(0 4px 10px color-mix(in srgb,var(--ink) 6%,transparent))}
 .node text{font-size:24px;font-weight:700;fill:var(--ink)}
-.sk rect{fill:var(--paper);stroke:var(--soft);stroke-width:2}
-.sk.top rect{stroke:var(--accent);stroke-width:3}
-.sk text{font-size:24px;font-weight:700;fill:var(--soft)}
+.sk rect:not([class*="k-"]){fill:var(--paper);stroke:color-mix(in srgb,var(--ink) 18%,transparent);stroke-width:1.5}
+.sk.top rect:not([class*="k-"]){stroke:var(--accent);stroke-width:2.2}
+.sk text:not([class*="k-"]){font-size:24px;font-weight:700;fill:var(--soft)}
 .sk text.sm{font-size:22px;fill:var(--soft)}
-.sk.top text{fill:var(--ink)}
+.sk.top text:not([class*="k-"]){fill:var(--ink)}
 
 /* ── 로드맵 ──────────────────────────────────────────── */
 .rm{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:24px}
@@ -115,7 +115,7 @@
 .sk-d{font-size:25px;line-height:1.45;color:var(--soft)}
 
 /* ── 레인·시간대 ──────────────────────────────────────── */
-.lane rect{fill:var(--light);stroke:var(--muted);stroke-width:2.5}
+.lane rect{fill:var(--light);stroke:color-mix(in srgb,var(--ink) 14%,transparent);stroke-width:1.5}
 .t-q{font-size:24px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:2px;stroke-linejoin:round}
 .tp{display:flex;align-items:center;gap:16px;background:var(--paper);border:1px solid transparent;border-radius:var(--r2);padding:18px 26px;box-shadow:var(--shadow-surface)}
 .tp-k{width:150px;flex:none;font-size:30px;font-weight:800;color:var(--muted-num);font-variant-numeric:tabular-nums}
