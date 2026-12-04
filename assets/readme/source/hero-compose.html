@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>edu-deck-skills Hero Banner Composer</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1280px;
+    height: 640px;
+    overflow: hidden;
+    background: #0B1624;
+    font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .banner {
+    position: relative;
+    width: 1280px;
+    height: 640px;
+    background: #0B1624 url("./hero-backdrop.png") center/cover no-repeat;
+    overflow: hidden;
+  }
+  .scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      rgba(9, 19, 32, 0.80) 0%,
+      rgba(9, 19, 32, 0.56) 44%,
+      rgba(9, 19, 32, 0.14) 58%,
+      rgba(9, 19, 32, 0.00) 70%
+    );
+  }
+  .frame-border {
+    position: absolute;
+    inset: 18px;
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    border-radius: 12px;
+    pointer-events: none;
+  }
+  .content {
+    position: relative;
+    z-index: 2;
+    width: 680px;
+    height: 100%;
+    padding: 70px 24px 58px 72px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: #7DD3FC;
+    text-transform: uppercase;
+  }
+  .eyebrow-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    background: #E86A33;
+    display: inline-block;
+  }
+  .main-block {
+    margin-top: -6px;
+  }
+  h1 {
+    font-size: 68px;
+    font-weight: 800;
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+    color: #F8FAFC;
+    margin-bottom: 22px;
+  }
+  h1 .accent {
+    color: #E86A33;
+  }
+  .subtitle {
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 1.48;
+    color: #DCE6F2;
+    letter-spacing: -0.01em;
+    max-width: 560px;
+  }
+  body.lang-ko .subtitle {
+    font-size: 23px;
+    line-height: 1.54;
+    word-break: keep-all;
+  }
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 30px;
+  }
+  .pill {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: #F1F5F9;
+    background: rgba(15, 31, 51, 0.84);
+    border: 1px solid rgba(125, 211, 252, 0.34);
+    padding: 8px 14px;
+    border-radius: 8px;
+  }
+  .pill strong {
+    color: #38BDF8;
+    font-weight: 700;
+  }
+  .pill.warm {
+    border-color: rgba(232, 106, 51, 0.45);
+  }
+  .pill.warm strong {
+    color: #FB923C;
+  }
+  .footer-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-top: 18px;
+    max-width: 530px;
+    border-top: 1px solid rgba(148, 163, 184, 0.22);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+    font-size: 13px;
+    color: #94A3B8;
+    white-space: nowrap;
+  }
+  .footer-meta .sep {
+    color: #475569;
+  }
+  .footer-meta .ver {
+    color: #CBD5E1;
+    font-weight: 600;
+  }
+</style>
+</head>
+<body class="lang-en">
+  <div class="banner">
+    <div class="scrim"></div>
+    <div class="frame-border"></div>
+    <div class="content">
+      <div class="eyebrow">
+        <span class="eyebrow-dot"></span>
+        <span id="eyebrow-text">AGENT SKILL SUITE · SINGLE-FILE HTML · ZERO CDN</span>
+      </div>
+
+      <div class="main-block">
+        <h1>edu-deck skills<span class="accent">.</span></h1>
+        <p class="subtitle" id="subtitle-text">
+          One prompt to browser-ready education decks,<br>
+          consulting reports, flipbooks &amp; 3D keynotes.
+        </p>
+        <div class="pills" id="pills">
+          <span class="pill"><strong>3</strong> Style Families</span>
+          <span class="pill"><strong>268</strong> Layout Variants</span>
+          <span class="pill warm"><strong>64</strong> Pack Combos</span>
+        </div>
+      </div>
+
+      <div class="footer-meta">
+        <span class="ver" id="agents-text">pi · Claude Code · Codex · Antigravity</span>
+        <span class="sep">|</span>
+        <span id="license-text">Apache-2.0</span>
+      </div>
+    </div>
+  </div>
+<script>
+  const params = new URLSearchParams(location.search);
+  if (params.get('lang') === 'ko') {
+    document.body.className = 'lang-ko';
+    document.getElementById('eyebrow-text').textContent = '에이전트 스킬 스위트 · 단일 HTML · 외부 의존 0';
+    document.getElementById('subtitle-text').innerHTML =
+      '프롬프트 하나로 브라우저에서 바로 여는<br>교육 덱 · 컨설팅 보고서 · 플립북 · 3D 키노트';
+    document.getElementById('pills').innerHTML =
+      '<span class="pill">스타일 <strong>3계열</strong></span>' +
+      '<span class="pill">장 배치 <strong>268변형</strong></span>' +
+      '<span class="pill warm">리소스팩 <strong>64조합</strong></span>';
+    document.getElementById('license-text').textContent = 'Apache-2.0';
+  }
+</script>
+</body>
+</html>

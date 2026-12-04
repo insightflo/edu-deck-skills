@@ -1,144 +1,256 @@
-# edu-deck skills — 프롬프트 하나로 한국어 교육 자료
+<p align="right">
+  <strong>English</strong> · <a href="README.ko.md">한국어</a>
+</p>
 
 <p align="center">
-  <a href="https://gitreels.com/insightflo/edu-deck-skills"><img src="https://gitreels.com/insightflo/edu-deck-skills.webp?lang=ko" alt="insightflo/edu-deck-skills in 15 seconds" width="100%"></a>
+  <img src="assets/readme/hero-en.png" width="100%" alt="edu-deck skills — Agent skill suite turning one prompt into browser-ready single-file HTML education decks, consulting reports, flipbooks, 3D WebGL2 keynotes, and editable PPTX">
+</p>
+
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-3e9e5c?style=flat-square" alt="Apache-2.0 License"></a>
+  <a href="#quick-start"><img src="https://img.shields.io/badge/agents-pi%20%C2%B7%20Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Antigravity-2563eb?style=flat-square" alt="Supported Agents"></a>
+  <a href="#how-it-works"><img src="https://img.shields.io/badge/output-Single%20Offline%20HTML%20%C2%B7%20Native%20PPTX-0e7d95?style=flat-square" alt="Single Offline HTML and Native PPTX"></a>
+  <a href="https://insightflo.github.io/edu-deck-skills/docs/gallery.html"><img src="https://img.shields.io/badge/layouts-56%20families%20%C2%B7%20268%20variants-e86a33?style=flat-square" alt="56 snippet families and 268 layout variants"></a>
+  <a href="https://insightflo.github.io/edu-deck-skills/docs/gallery.html"><img src="https://img.shields.io/badge/resource%20packs-8%20designs%20%C3%97%208%20flows%20%3D%2064-6d28d9?style=flat-square" alt="64 resource pack combinations"></a>
+</p>
+
+<p align="center">
+  <a href="#showcase"><strong>Live Showcase</strong></a> ·
+  <a href="#how-it-works"><strong>Architecture</strong></a> ·
+  <a href="#quick-start"><strong>Quick Start</strong></a> ·
+  <a href="https://insightflo.github.io/edu-deck-skills/docs/gallery.html"><strong>Asset Gallery</strong></a> ·
+  <a href="#quality-gates"><strong>Quality Gates</strong></a>
+</p>
+
+> **edu-deck skills** is a multi-format authoring suite for AI coding agents. Give one plain-language prompt and the router handles research, outlining, slide composition, source verification, and accessibility checks — shipping a **self-contained, zero-CDN HTML deck** (with embedded Pretendard fonts, speaker notes, quizzes, self-study mode, and print layout) or native editable `.pptx`.
+
+---
+
+## 15-Second Overview
+
+<p align="center">
+  <a href="https://gitreels.com/insightflo/edu-deck-skills"><img src="https://gitreels.com/insightflo/edu-deck-skills.webp" alt="insightflo/edu-deck-skills 15-second overview reel" width="100%"></a>
   <br>
   <a href="https://gitreels.com"><img src="https://gitreels.com/badge.svg" alt="Made with GitReels" height="24"></a>
 </p>
 
-<sub>이전 녹화물: [30초](docs/edu-deck-skills-30-v1.0.0.mp4) · [15초](docs/edu-deck-skills-15-v1.0.0.mp4) · [GIF](docs/reel-loop.gif)</sub>
+<sub>Live interactive intro: <a href="https://insightflo.github.io/edu-deck-skills/docs/intro.html">▶ Code-played intro show</a> · Archive recordings: <a href="docs/edu-deck-skills-30-v1.0.0.mp4">30s MP4</a> · <a href="docs/edu-deck-skills-15-v1.0.0.mp4">15s MP4</a> · <a href="docs/reel-loop.gif">GIF</a></sub>
 
-에이전트 스킬 묶음입니다. "○○ 교육자료 만들어줘" 한 줄이면 조사→구성→저작→검증까지 거쳐 **브라우저에서 바로 쓰는 단일 HTML 교육 덱**을 만듭니다. 퀴즈·학습지·발표 덱·사례 교육 무엇이든, 발표자 노트·자습 모드·인쇄·출처 검증까지 갖춘 상태로 나옵니다.
+---
 
-[![License](https://img.shields.io/badge/license-Apache--2.0-3e9e5c?style=flat-square)](LICENSE)
-[![Works with](https://img.shields.io/badge/agents-pi%20%C2%B7%20Claude%20Code%20%C2%B7%20Codex-7a5cc4?style=flat-square)](#4-사용법)
-[![Ships](https://img.shields.io/badge/산출물-단일%20HTML%20%C2%B7%20외부의존%200-0e7d95?style=flat-square)](#2-한눈에-보는-구성)
-[![Assets](https://img.shields.io/badge/%EB%A6%AC%EC%86%8C%EC%8A%A4%ED%8C%A9-%EC%84%A4%EA%B3%84%208%EC%A2%85%20%C2%B7%20%ED%9D%90%EB%A6%84%208%EC%A2%85-2f6fb0?style=flat-square)](docs/gallery.html)
-[![Assets](https://img.shields.io/badge/%EC%9E%A5%20%EB%B0%B0%EC%B9%98-52%EA%B3%84%EC%97%B4%20253%EB%B3%80%ED%98%95-e8772e?style=flat-square)](docs/gallery.html)
-[![Tests](https://img.shields.io/badge/%ED%9A%8C%EA%B7%80-597%20tests%20%C2%B7%20pack%2064%2F64-59c3d6?style=flat-square)](#5-검증--검사기는-계약-품질-판단은-사람)
+## Showcase
 
-**[예시 4종](#1-예시-4종--실물)** · **[도식 3장](#2-한눈에-보는-구성)** · **[자산 갤러리](#3-자산-갤러리--재료-전부)** · **[사용법](#4-사용법)**
+> Every screenshot below was captured directly from real single-file HTML builds in [`examples/`](examples/). Because each deck bundles its own fonts (~3 MB), click **▶ Live** to open it immediately on GitHub Pages.
 
-> 덱 파일은 폰트를 품은 단일 HTML(~3MB)이라 GitHub 내장 뷰어가 못 엽니다. **▶ 버튼(원본 서빙 링크)으로 바로 열어** 보세요. 다운로드는 카드의 `소스` 링크에서.
+### 1. One Content, Three Visual Style Families
 
-## 1. 예시 4종 — 실물
-
-모두 이 저장소의 스킬로 만든 완성 덱입니다. 저작 과정 파일(brief·구성안·조사·슬라이드 원본)은 각 폴더에 들어있습니다.
+Set `"family"` in `deck.json` (`studio`, `vivid`, `drawing`, or omit for `classic`) to transform cards, typography, charts, and surfaces without rewriting slide content.
 
 <table>
 <tr>
-<td width="50%" valign="top">
-<a href="https://insightflo.github.io/edu-deck-skills/examples/states-quiz/물질의상태변화-단원평가퀴즈-교육자료.html"><img src="docs/covers/cover-quiz.png" width="100%" alt="물질의 상태 변화 퀴즈 표지 — 남색 배경, 큰 글씨 6갈래"></a>
-<b>물질의 상태 변화 단원 퀴즈</b> · 중1 과학 · 15장<br>
-<sub>가이드 모드 · OX·4택·분류 퀴즈 혼합 · 틀리면 해설·다시 보기로 연결</sub><br>
-<sub><a href="https://insightflo.github.io/edu-deck-skills/examples/states-quiz/물질의상태변화-단원평가퀴즈-교육자료.html">▶ 재생</a> · <a href="examples/states-quiz">소스</a></sub>
+<td width="33%" valign="top">
+<a href="https://insightflo.github.io/edu-deck-skills/examples/family-studio/family-studio-deck.html"><img src="assets/readme/screenshots/family-studio.png" width="100%" alt="Studio style family — warm ivory paper with crisp white cards and soft shadows"></a>
+<b>Studio</b><br>
+<sub>Warm ivory canvas · rounded cards · soft elevation for onboarding &amp; workshops</sub><br>
+<sub><a href="https://insightflo.github.io/edu-deck-skills/examples/family-studio/family-studio-deck.html">▶ Live</a> · <a href="examples/family-studio">Source</a></sub>
 </td>
-<td width="50%" valign="top">
-<a href="https://insightflo.github.io/edu-deck-skills/examples/ratio-worksheet/비와-비율-학습지.html"><img src="docs/covers/cover-workbook.png" width="100%" alt="비와 비율 학습지 표지 — 읽는 면과 해보는 면이 나란히"></a>
-<b>비와 비율 학습지</b> · 초6 수학 · 10장<br>
-<sub>리소스팩 workbook · 읽는 면/해보는 면 · 인쇄해서 쓰는 자습 학습지</sub><br>
-<sub><a href="https://insightflo.github.io/edu-deck-skills/examples/ratio-worksheet/비와-비율-학습지.html">▶ 재생</a> · <a href="examples/ratio-worksheet">소스</a></sub>
+<td width="33%" valign="top">
+<a href="https://insightflo.github.io/edu-deck-skills/examples/family-vivid/family-vivid-deck.html"><img src="assets/readme/screenshots/family-vivid.png" width="100%" alt="Vivid style family — deep navy stage with vibrant emerald and coral data accents"></a>
+<b>Vivid</b><br>
+<sub>Light-to-navy stage rhythm · vibrant data accents for launches &amp; strategy</sub><br>
+<sub><a href="https://insightflo.github.io/edu-deck-skills/examples/family-vivid/family-vivid-deck.html">▶ Live</a> · <a href="examples/family-vivid">Source</a></sub>
 </td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<a href="https://insightflo.github.io/edu-deck-skills/examples/privacy-talk/개인정보-보호-기본-교육자료.html"><img src="docs/covers/cover-talk.png" width="100%" alt="개인정보 보호 기본 표지 — 남색, 보호 습관 도식"></a>
-<b>개인정보 보호 기본</b> · 전 직원 · 18장<br>
-<sub>발표 덱(talk) · 대본 노트·발표 타이머 · 20분 시간 계약</sub><br>
-<sub><a href="https://insightflo.github.io/edu-deck-skills/examples/privacy-talk/개인정보-보호-기본-교육자료.html">▶ 재생</a> · <a href="examples/privacy-talk">소스</a></sub>
-</td>
-<td width="50%" valign="top">
-<a href="https://insightflo.github.io/edu-deck-skills/examples/safety-casebook/사고-사례-현장-안전-교육자료.html"><img src="docs/covers/cover-casebook.png" width="100%" alt="사고 사례로 배우는 현장 안전 표지 — 크림 바탕 사례철 문법"></a>
-<b>사고 사례로 배우는 현장 안전</b> · 신규 입사자 · 11장<br>
-<sub>리소스팩 casebook · 사례→원인→교훈 · 공개 통계 출처 검증</sub><br>
-<sub><a href="https://insightflo.github.io/edu-deck-skills/examples/safety-casebook/사고-사례-현장-안전-교육자료.html">▶ 재생</a> · <a href="examples/safety-casebook">소스</a></sub>
+<td width="33%" valign="top">
+<a href="https://insightflo.github.io/edu-deck-skills/examples/family-drawing/family-drawing-deck.html"><img src="assets/readme/screenshots/family-drawing.png" width="100%" alt="Drawing style family — architectural drafting grid with hairline vector diagrams"></a>
+<b>Drawing</b><br>
+<sub>Drafting grid · hairline strokes &amp; dimension lines for manuals &amp; technical specs</sub><br>
+<sub><a href="https://insightflo.github.io/edu-deck-skills/examples/family-drawing/family-drawing-deck.html">▶ Live</a> · <a href="examples/family-drawing">Source</a></sub>
 </td>
 </tr>
 </table>
 
-![예시 4종](docs/demo-variety.gif)
+### 2. Specialized Tracks — Architecture, Consulting, Flipbook & 3D WebGL2
 
-## 2. 한눈에 보는 구성
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="https://insightflo.github.io/edu-deck-skills/examples/arch-si/arch-si.html"><img src="assets/readme/screenshots/arch-si-blueprint.png" width="100%" alt="SI Architecture Blueprint — nested zones, orthogonal Manhattan bus routing, and BOM side panel"></a>
+<b>Architecture Motion Kit (SI Blueprint)</b> · 13 slides<br>
+<sub>Semantic JSON → orthogonal 2D router, nested zones, backbone buses, 16 SI icons &amp; BOM panel</sub><br>
+<sub><a href="https://insightflo.github.io/edu-deck-skills/examples/arch-si/arch-si.html">▶ Live</a> · <a href="examples/arch-si">Source</a></sub>
+</td>
+<td width="50%" valign="top">
+<a href="https://insightflo.github.io/edu-deck-skills/examples/consulting-demo/ai-transform/ai-transform-consulting-deck.html"><img src="assets/readme/screenshots/consulting-heatmap.png" width="100%" alt="Strategic consulting deck — multi-industry value heatmap with callout sidecar and source footer"></a>
+<b>Strategic Consulting Deck</b> · 12 slides<br>
+<sub><code>consulting-deck</code> · 15 SVG chart types, insight sidecars &amp; audited evidence ledger</sub><br>
+<sub><a href="https://insightflo.github.io/edu-deck-skills/examples/consulting-demo/ai-transform/ai-transform-consulting-deck.html">▶ Live</a> · <a href="examples/consulting-demo/ai-transform">Source</a></sub>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://insightflo.github.io/edu-deck-skills/examples/book-demo/book-demo.html"><img src="assets/readme/screenshots/bookstyle-spread.png" width="100%" alt="600x820 flipbook insight book open to a two-page editorial spread"></a>
+<b>Flipbook Insight Book</b> · 600×820 spread<br>
+<sub><code>bookstyle-html</code> · Full-viewport 2-page turning book in one offline HTML file</sub><br>
+<sub><a href="https://insightflo.github.io/edu-deck-skills/examples/book-demo/book-demo.html">▶ Live</a> · <a href="examples/book-demo">Source</a></sub>
+</td>
+<td width="50%" valign="top">
+<a href="https://insightflo.github.io/edu-deck-skills/examples/webgl-poc/index.html"><img src="assets/readme/screenshots/keynote-3d-webgl.png" width="100%" alt="Real-time 3D WebGL2 keynote stage with volumetric pendant lamp lighting and kinetic typography"></a>
+<b>Real-Time 3D WebGL2 Keynote</b> · Stage POC<br>
+<sub><code>keynote-3d</code> · Custom WebGL2 shaders, volumetric light, procedural audio &amp; hash deeplinks</sub><br>
+<sub><a href="https://insightflo.github.io/edu-deck-skills/examples/webgl-poc/index.html">▶ Live</a> · <a href="examples/webgl-poc">Source</a></sub>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://insightflo.github.io/edu-deck-skills/examples/cover-art-demo/cover-art-demo-교육자료.html"><img src="assets/readme/screenshots/cover-art-blueprint.png" width="100%" alt="Generative blueprint cover engine revealing a technical drawing from a subject image"></a>
+<b>Generative Blueprint Cover (<code>ko-cover</code>)</b> · 4 slides<br>
+<sub>Extracts contours from any subject image into a live drafting-to-reveal hero cover</sub><br>
+<sub><a href="https://insightflo.github.io/edu-deck-skills/examples/cover-art-demo/cover-art-demo-교육자료.html">▶ Live</a> · <a href="examples/cover-art-demo">Source</a></sub>
+</td>
+<td width="50%" valign="top">
+<a href="https://insightflo.github.io/edu-deck-skills/examples/arch-demo/demo6.html"><img src="assets/readme/screenshots/arch-isometric.png" width="100%" alt="Isometric hardware and data center deployment architecture diagram"></a>
+<b>Isometric Infrastructure &amp; Failover</b> · 6 scenes<br>
+<sub><code>iso_layout.mjs</code> · Layered data centers, HA failover steps &amp; animated path traces</sub><br>
+<sub><a href="https://insightflo.github.io/edu-deck-skills/examples/arch-demo/demo6.html">▶ Live</a> · <a href="examples/arch-demo">Source</a></sub>
+</td>
+</tr>
+</table>
 
-**무엇을 만들 수 있나 — 지원 범위** (수치는 저장소 회귀로 검증)
+### 3. Interactive Education Decks & Resource Packs
 
-<img src="docs/diagrams/diagram-scope.png" width="100%" alt="지원 범위 도식 — 진입 판별 1편 edu-deck-solo/N편 edu-deck-series, legacy 테마 17종(기본 classic 포함)·arc 6종·표지 변형 16종·조각 52계열 253변형, 팩 설계 8×흐름 8=64조합, 전문 도식 생성기 3종·컨설팅 차트 15유형·600×820px 인사이트북, 덱 유형 4종, 기본 포함·품질 계약 단일 HTML">
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="https://insightflo.github.io/edu-deck-skills/examples/states-quiz/물질의상태변화-단원평가퀴즈-교육자료.html"><img src="assets/readme/screenshots/edu-quiz.png" width="100%" alt="Middle-school science interactive quiz deck showing state-change pathways"></a>
+<b>States of Matter Unit Quiz</b> · 15 slides<br>
+<sub>Interactive OX, multiple-choice &amp; classification checks with instant feedback &amp; review links</sub><br>
+<sub><a href="https://insightflo.github.io/edu-deck-skills/examples/states-quiz/물질의상태변화-단원평가퀴즈-교육자료.html">▶ Live</a> · <a href="examples/states-quiz">Source</a></sub>
+</td>
+<td width="50%" valign="top">
+<a href="https://insightflo.github.io/edu-deck-skills/examples/ratio-worksheet/비와-비율-학습지.html"><img src="assets/readme/screenshots/edu-workbook.png" width="100%" alt="Ratio and proportion printable workbook pack with split reading and practice columns"></a>
+<b>Ratio &amp; Proportion Workbook</b> · 10 slides<br>
+<sub><code>workbook</code> resource pack · Read-side / practice-side split built for print &amp; self-study</sub><br>
+<sub><a href="https://insightflo.github.io/edu-deck-skills/examples/ratio-worksheet/비와-비율-학습지.html">▶ Live</a> · <a href="examples/ratio-worksheet">Source</a></sub>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://insightflo.github.io/edu-deck-skills/examples/privacy-talk/개인정보-보호-기본-교육자료.html"><img src="assets/readme/screenshots/edu-talk.png" width="100%" alt="Corporate privacy fundamentals talk deck cover with dark navy layout"></a>
+<b>Data Privacy Fundamentals</b> · 18 slides<br>
+<sub><code>talk</code> presentation mode · Presenter script notes, live timer &amp; 20-minute pacing contract</sub><br>
+<sub><a href="https://insightflo.github.io/edu-deck-skills/examples/privacy-talk/개인정보-보호-기본-교육자료.html">▶ Live</a> · <a href="examples/privacy-talk">Source</a></sub>
+</td>
+<td width="50%" valign="top">
+<a href="https://insightflo.github.io/edu-deck-skills/examples/safety-casebook/사고-사례-현장-안전-교육자료.html"><img src="assets/readme/screenshots/edu-casebook.png" width="100%" alt="Field safety casebook pack showing structured incident log, cause analysis, and takeaways"></a>
+<b>Field Safety Casebook</b> · 11 slides<br>
+<sub><code>casebook</code> resource pack · Incident → root cause → lesson structure with verified public citations</sub><br>
+<sub><a href="https://insightflo.github.io/edu-deck-skills/examples/safety-casebook/사고-사례-현장-안전-교육자료.html">▶ Live</a> · <a href="examples/safety-casebook">Source</a></sub>
+</td>
+</tr>
+</table>
 
-**어떻게 만들어지나 — 요청부터 검사까지** (실선=코드 강제, 점선=에이전트 수행)
+<p align="center">
+  <a href="https://insightflo.github.io/edu-deck-skills/docs/gallery.html"><strong>▶ Open the Live Interactive Asset Gallery (Filters · Live Motion Playback · 268 Variants)</strong></a>
+</p>
 
-<img src="docs/diagrams/diagram-pipeline.png" width="100%" alt="저작 파이프라인 도식 — 요청→라우팅→조사·원장→저작→조립→2중 검수→단일 HTML">
+---
 
-<img src="docs/diagrams/diagram-cross.png" width="100%" alt="완성 덱 단면 도식 — 슬라이드·진행·발표·학습·신뢰 5개 층">
+## How It Works
 
-**완성 덱 하나의 단면** — 파일 하나에 교육 자료 전체 층위: 슬라이드(253변형·테마 17종·모션 실행 이름 42종+공통 기법 10종) / 단계 공개 / 발표자 노트(60자 이상 검사) / 확인 문제·퀴즈 / 자습 모드·용어집·검색 / 출처·검증 층. [**▶ 자산 갤러리에서 실물 378점 보기**](https://insightflo.github.io/edu-deck-skills/docs/gallery.html)
+<p align="center">
+  <img src="assets/readme/architecture-en.svg" width="100%" alt="Architecture diagram: natural prompt enters edu-deck router, dispatches to six output tracks, runs automated WCAG/source/SVG contract gates, and bundles one self-contained offline file">
+</p>
 
-## 3. 자산 갤러리 — 재료 전부
+### Included Skills
 
-스킬이 조립에 쓰는 재료를 실제 빌드 파이프라인으로 렌더해 전시합니다 — 다양함의 원천이 무엇인지 솔직하게: 눈에 보이는 다양함은 **설계 8종·배치 조각 253변형·테마 17종**이 만들고, 흐름은 수업 구성을 바꿉니다.
+| Skill | Output | Best Used For |
+| --- | --- | --- |
+| [`edu-deck`](edu-deck/SKILL.md) | Entry router + shared engine (`shared/`) | Automatically detects single vs. series, pack vs. legacy, style family, or sibling track |
+| [`edu-deck-solo`](edu-deck-solo/SKILL.md) | Single-file HTML deck (1920×1080 + mobile) | 15–60 min training decks with staged reveals, notes, quizzes, self-study &amp; search |
+| [`edu-deck-series`](edu-deck-series/SKILL.md) | Multi-episode portal + deck bundle | Recurring curricula with unified glossary, episode progress tracking &amp; review hub |
+| [`consulting-deck`](consulting-deck/SKILL.md) | Executive HTML deck (4 visual modes) | Strategy, board reviews, proposals &amp; diagnostics with 15 SVG charts + source ledger |
+| [`bookstyle-html`](bookstyle-html/SKILL.md) | 600×820 flipbook HTML | Editorial insight books, visual reports &amp; URL-to-book publications |
+| [`keynote-3d`](keynote-3d/SKILL.md) | Real-time WebGL2 3D HTML | Conference openings, vision keynotes, camera choreography &amp; GLSL transitions |
+| [`line-art-animation`](line-art-animation/SKILL.md) | Live TypeScript + SVG ink scenes | Hand-drawn characters, living environments, day/night cycles &amp; video export |
+| [`ppt-master`](ppt-master/SKILL.md) | Native editable DrawingML `.pptx` | PowerPoint deliverables with editable shapes, tables &amp; shared chart/architecture bridge |
 
-**[▶ 갤러리 열기 (설계 필터·라이트박스)](https://insightflo.github.io/edu-deck-skills/docs/gallery.html)** · [▶ 장 배치 63종 전체 덱으로 넘겨 보기](https://insightflo.github.io/edu-deck-skills/docs/gallery-archetypes.html)
+---
 
-| 재료 | 수 | 갤러리에서 |
-|---|---|---|
-| 리소스팩 설계 | **8종** — 배치 문법 자체가 다름(마주본 면·사례 기록·편집 지면…) · 흐름 8종(수업 뼈대)과 64조합 전수 빌드·검사(64/64) | 설계별 표지 + **흐름 8종 실제 예시 덱**(주제 동일) |
-| 장 배치 조각 | **52계열 253변형** | 썸네일 + 253장 열람 덱 |
-| 테마 | **8종** | 같은 덱 3장(표지·목차·내용) × 전 테마 매트릭스 + 같은 장면 비교 |
-| 모션 시그니처 | **실행 이름 42종 전체 + 공통 기법 10종**(data-fx) | 카드를 스크롤하면 실물이 그 자리에서 자동 재생(녹화물 없음) |
-| 표지 | 직접 설계 + 카탈로그 16종 | 아키타입 갤러리 |
-| 아키텍처 모션 키트 | **시맨틱 JSON → 도식 생성기 3종**(직교 2D — 중첩 존·솔리드 헤더 바·백본 버스·복합 노드·장비 아이콘 16종 ·입체 HW·레인/시퀀스+토큰 시뮬레이터) + SI 실무형 10유형 + 모션 10종 레시피 · blueprint 테마 | ▶ [원형 6장면](https://insightflo.github.io/edu-deck-skills/examples/arch-demo/demo6.html) · [SI 10유형 13장](https://insightflo.github.io/edu-deck-skills/examples/arch-si/arch-si.html) · 갤러리 '아키텍처' 절 |
+## Quick Start
 
-이전 수동 제작 소개 영상(showreel mp4·GIF)은 [코드 재생 소개 쇼](docs/intro.html)로 교체했습니다 — `promo/make_intro.py`가 덱을 조립하고 쇼 런처를 주입해 생성합니다.
-
-## 4. 사용법
-
-에이전트(pi·Claude Code·Codex 등 스킬을 이해하는 실행기)의 스킬 폴더에 이 저장소를 클론하면 끝입니다.
+Clone this repository into your coding agent's skills directory:
 
 ```bash
+# Claude Code
+git clone https://github.com/insightflo/edu-deck-skills.git ~/.claude/skills/edu-deck-skills
+
+# pi
 git clone https://github.com/insightflo/edu-deck-skills.git ~/.pi/agent/skills/edu-deck-skills
-# 또는 Claude Code: git clone … ~/.claude/skills/edu-deck-skills
 ```
 
-이후 에이전트에게 이렇게 요청하면 `edu-deck` 진입 스킬이 규모를 판별해 알맞은 하위 스킬로 보냅니다.
+Then ask your agent in natural language — `edu-deck` automatically selects the right track:
 
-- "신입 직원용 개인정보 보호 교육자료 만들어줘" → `edu-deck-solo` (한 주제 한 덱)
-- "안전 교육 6편 시리즈로 만들어, 진도 관리되게" → `edu-deck-series` (시리즈 + 포털)
-- "이 자료를 PPT(.pptx) 파일로 만들어줘" → `ppt-master` (네이티브 편집 가능 PPTX — 도형·데이터 차트·표·슬라이드 마스터)
+```text
+"Create a 20-minute onboarding deck on data privacy basics with quiz checks"          → edu-deck-solo
+"Build a 6-part workplace safety training series with a progress portal"              → edu-deck-series
+"Draft a 12-slide executive AI transformation consulting deck with evidence ledger"   → consulting-deck
+"Turn this architecture report into a 600x820 flipbook insight book"                  → bookstyle-html
+"Create a cinematic 3D WebGL2 conference opening keynote"                             → keynote-3d
+"Build an editable PowerPoint (.pptx) deck with our architecture charts"              → ppt-master
+```
 
-저작은 기본이 **자유 모드**입니다. 재료(조각·템플릿·카탈로그·표지 변형)는 그대로 쓰거나 변형·조합·새로 설계해도 모두 정상 저작이고, 선택은 에이전트가 판단합니다(`shared/references/authoring.md`). 막히거나 지시받으면 가이드 문서로 전환합니다(3회 실패 자동·지시 지정·위임자 판단). 모델 이름으로 갈리지 않습니다.
+Authoring defaults to **Free Mode** ([`authoring.md`](edu-deck/shared/references/authoring.md)): layouts, packs, and themes are composable materials rather than rigid templates. Guided mode activates automatically only after repeated layout retries or when explicitly requested.
 
-## 5. 검증 — 검사기는 계약, 품질 판단은 사람
+---
 
-`check_deck.py`가 완성 덱을 정적+렌더 검사합니다. 규칙은 두 층입니다.
+## Asset System & Quality Gates
 
-- **안전 가드(ERROR)** — 깨진 참조·외부 자원·대비(4.5:1/3:1)·글자 18px 미만·노트 부재·계약 위반. 통과해야 완성입니다.
-- **취향(INFO)** — 제목 길이·구성 반복·밀도. `--style`을 주면 경고(WARN) 상세로 올라갑니다. 사람이 읽고 판단합니다.
+<a id="quality-gates"></a>
 
-검사 통과는 기술 계약의 통과일 뿐 디자인 품질의 보장이 아닙니다. 시각 위계·가독성·메시지 전달은 캡처·축소판을 직접 보고 판단하고, 취향 경고만으로 좋은 디자인을 버리지 않습니다(`shared/references/authoring.md` 6절).
+| Layer | Built-In Capabilities |
+| --- | --- |
+| **Visual System** | 3 style families (`studio` · `vivid` · `drawing`) + `classic`, 17 legacy themes (live preview via `T` key / `?themes=1`), 22 WCAG-verified YAML presets |
+| **Layouts & Packs** | 56 snippet families (268 variants) + 8 resource pack designs (`atlas`, `briefing`, `casebook`, `editorial`, `field`, `lab`, `seminar`, `workbook`) × 8 learning flows = 64 combinations |
+| **Motion & Media** | 42 semantic motion signatures, 10 common `data-fx` effects (including `draft` &amp; `draft-loop` contour reveal), 10 `data-tx` scene transitions, `ko-cover` generative blueprint covers |
+| **Viewer & Review** | Presenter notes (`N`), autoplay &amp; countdown clock (`A`), overview (`O`), instant search (`Ctrl+K` / `/`), full contact-sheet inspection (`?sheet`), single-slide capture (`?shot=N`) |
 
-저장소 회귀: 단위 테스트 389개(렌더 포함), 리소스팩 브라우저 64/64 조합, 대비 매트릭스 238셀.
+### Automated Contract Checks
 
-완성 덱은 브라우저에서 `덱.html?sheet` 로 전 장을 한 화면에(전개된 완성 모습+번호표) 검수하고, `?shot=N` 으로 한 장만 떼어 캡처할 수 있습니다(저자 검수 뷰어 — 발표·인쇄 동작은 그대로).
+`check_deck.py` runs static and Chromium render checks separated into two tiers:
+
+- **Safety Guards (`ERROR`)** — Broken references, external CDN dependencies, WCAG contrast (< 4.5:1 text / 3:1 UI), font size below 18px, missing speaker notes, and SVG diagram lint violations. Must pass before shipping.
+- **Craft Advisories (`INFO` / `--style` `WARN`)** — Headline length, rhythm variety, and visual density. Designed for human judgment rather than blind auto-rejection.
 
 ```bash
 cd edu-deck/shared
-EDU_DECK_TEST_DECK=../../examples/states-quiz/물질의상태변화-단원평가퀴즈-교육자료.html \
-  python3 -m unittest discover -s dev -p 'test_*py'   # Ran 597 tests OK
-python3 scripts/check_deck.py ../../examples/states-quiz/물질의상태변화-단원평가퀴즈-교육자료.html   # 기본: 안전 가드
-python3 scripts/check_deck.py --style <덱.html>   # 취향 상세
+python3 scripts/check_deck.py ../../examples/states-quiz/물질의상태변화-단원평가퀴즈-교육자료.html
+python3 scripts/check_deck.py --style ../../examples/privacy-talk/개인정보-보호-기본-교육자료.html
+python3 scripts/style_preset.py --verify
 ```
 
-## 6. 구조
+---
 
+## Repository Structure
+
+```text
+edu-deck-skills/
+├── edu-deck/              # Entry router + shared/ (shell, motion engine, 268 variants, packs, QA scripts)
+├── edu-deck-solo/         # Single-topic HTML deck workflow
+├── edu-deck-series/       # Multi-episode series + progress portal workflow
+├── consulting-deck/       # Executive & strategy deck skill + 15-type SVG chart generator
+├── bookstyle-html/        # 600×820 flipbook insight book skill & viewer
+├── keynote-3d/            # Real-time WebGL2 3D keynote skill
+├── line-art-animation/    # Hand-drawn SVG/TypeScript animation skill (MIT)
+├── ppt-master/            # Native editable DrawingML PPTX skill (MIT)
+├── examples/              # Live built decks across families, packs, architecture, consulting, book & 3D
+├── docs/                  # GitHub Pages live asset gallery & interactive intro show
+└── assets/readme/         # README hero banners, architecture SVGs & real rendered captures
 ```
-edu-deck/          진입(라우터) 스킬 + 공통: 셸·모션 엔진·조각 41계열·아이콘·팩 8종·검사·조립 도구
-edu-deck-solo/     한 주제 한 덱 — brief → 조사 → outline → 저작 → 검사
-edu-deck-series/   여러 편 시리즈 + 목차 포털·진도·같은 편 복습
-examples/          실물 예시 4종(저작 과정 포함) + 아키텍처 모션 데모(arch-demo 6장면·arch-si SI 10유형 13장)
-docs/              소개 쇼(intro.html)·도식·자산 갤러리(실물 재생 378점)
-```
 
-## 7. 라이선스·크레딧
+---
 
-- 코드·문서: [Apache-2.0](LICENSE)
-- 폰트: [Pretendard](https://github.com/orioncactus/pretendard) — [OFL-1.1](edu-deck/shared/assets/fonts/OFL.txt), 각 덱 HTML에 임베드
-- 디자인 판단 문서의 골격과 장 리듬 개념은 [ppt-master](https://github.com/hugohe3/ppt-master)(MIT)의 craft 규칙을, 판단 테스트·절제 원리는 better-web-ui 스킬 모음을 슬라이드에 맞게 각용해 직접 작성했습니다(`edu-deck/shared/references/design.md` 머리말에 표기).
+## License & Credits
+
+- **Code & Documentation**: [Apache-2.0](LICENSE)
+- **Embedded Typeface**: [Pretendard](https://github.com/orioncactus/pretendard) ([OFL-1.1](edu-deck/shared/assets/fonts/OFL.txt)), bundled inside generated HTML decks for offline rendering
+- **Third-Party Notices**: See [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md) and [`licenses/`](licenses/) for upstream attributions (`ppt-master` MIT, `line-art-animation` MIT, `svg-lint` MIT, and design craft references)

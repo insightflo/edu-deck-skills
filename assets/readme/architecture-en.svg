@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="460" viewBox="0 0 1200 460"
+     role="img" aria-labelledby="title desc">
+  <title id="title">edu-deck-skills routing and build architecture</title>
+  <desc id="desc">Flow diagram showing how a single prompt enters the edu-deck router, dispatches to six output tracks (Education HTML Decks, Consulting Decks, Flipbook Insight Books, 3D WebGL2 Keynotes, Line-Art Animation, and Native PPTX), and finishes with automated contract verification and offline bundling.</desc>
+
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0D1B2A"/>
+      <stop offset="100%" stop-color="#13263B"/>
+    </linearGradient>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 1 L9 5 L0 9 z" fill="#38BDF8"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 1 L9 5 L0 9 z" fill="#E86A33"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 1 L9 5 L0 9 z" fill="#34D399"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas background -->
+  <rect width="1200" height="460" rx="22" fill="url(#bgGrad)"/>
+
+  <!-- Subtle drafting registration ticks (motif) -->
+  <g stroke="#294361" stroke-width="1.2" opacity="0.65">
+    <path d="M28 24 h14 M35 17 v14"/>
+    <path d="M1158 24 h14 M1165 17 v14"/>
+    <path d="M28 436 h14 M35 429 v14"/>
+    <path d="M1158 436 h14 M1165 429 v14"/>
+    <line x1="48" y1="74" x2="1152" y2="74" stroke-dasharray="3 6"/>
+  </g>
+
+  <!-- Header -->
+  <text x="52" y="54" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="26" font-weight="700" letter-spacing="-0.3">One Prompt, Six Specialized Output Tracks</text>
+  <text x="1148" y="53" text-anchor="end" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18">ROUTE · AUTHOR · VERIFY · SHIP</text>
+
+  <!-- Column 1: Prompt + Router -->
+  <g id="col-router">
+    <rect x="52" y="108" width="236" height="104" rx="14" fill="#172A40" stroke="#38BDF8" stroke-width="1.6"/>
+    <text x="72" y="140" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" font-weight="700">01 · PROMPT</text>
+    <text x="72" y="170" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="21" font-weight="700">Natural Request</text>
+    <text x="72" y="196" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18">Topic · Audience · Format</text>
+
+    <path d="M170 212 L170 250" stroke="#38BDF8" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+
+    <rect x="52" y="256" width="236" height="148" rx="14" fill="#F7F4EC" stroke="#E2DAC8" stroke-width="1.5"/>
+    <text x="72" y="288" fill="#E86A33" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" font-weight="700">02 · ROUTER</text>
+    <text x="72" y="320" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="24" font-weight="800">edu-deck</text>
+    <text x="72" y="350" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18">Detects scope, path,</text>
+    <text x="72" y="376" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18">family &amp; output track</text>
+  </g>
+
+  <!-- Routing bus connectors -->
+  <g fill="none" stroke="#38BDF8" stroke-width="2" opacity="0.85">
+    <path d="M288 330 L328 330 L328 148 L358 148" marker-end="url(#arrowBlue)"/>
+    <path d="M328 242 L358 242" marker-end="url(#arrowBlue)"/>
+    <path d="M328 330 L328 354 L358 354" marker-end="url(#arrowBlue)"/>
+  </g>
+
+  <!-- Column 2: 6 Tracks (3x2 grid) -->
+  <g id="col-tracks">
+    <!-- Row 1 Left: edu-deck-solo / series -->
+    <rect x="360" y="102" width="246" height="92" rx="12" fill="#172A40" stroke="#38BDF8" stroke-width="1.6"/>
+    <text x="378" y="133" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="20" font-weight="700">edu-deck solo / series</text>
+    <text x="378" y="159" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18">3 families · 64 packs</text>
+    <text x="378" y="182" fill="#7DD3FC" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">268 variants · quiz/portal</text>
+
+    <!-- Row 1 Right: consulting-deck -->
+    <rect x="618" y="102" width="246" height="92" rx="12" fill="#172A40" stroke="#3B82F6" stroke-width="1.4"/>
+    <text x="636" y="133" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="20" font-weight="700">consulting-deck</text>
+    <text x="636" y="159" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18">Strategy &amp; exec decks</text>
+    <text x="636" y="182" fill="#93C5FD" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">15 charts · source ledger</text>
+
+    <!-- Row 2 Left: bookstyle-html -->
+    <rect x="360" y="206" width="246" height="92" rx="12" fill="#172A40" stroke="#E86A33" stroke-width="1.4"/>
+    <text x="378" y="237" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="20" font-weight="700">bookstyle-html</text>
+    <text x="378" y="263" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18">600×820 flipbook HTML</text>
+    <text x="378" y="286" fill="#FDBA74" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">2-page spread · book UI</text>
+
+    <!-- Row 2 Right: keynote-3d -->
+    <rect x="618" y="206" width="246" height="92" rx="12" fill="#172A40" stroke="#A78BFA" stroke-width="1.4"/>
+    <text x="636" y="237" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="20" font-weight="700">keynote-3d</text>
+    <text x="636" y="263" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18">Real-time WebGL2 3D</text>
+    <text x="636" y="286" fill="#C4B5FD" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">Camera rig · GLSL shaders</text>
+
+    <!-- Row 3 Left: line-art-animation -->
+    <rect x="360" y="310" width="246" height="92" rx="12" fill="#172A40" stroke="#2DD4BF" stroke-width="1.4"/>
+    <text x="378" y="341" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="20" font-weight="700">line-art-animation</text>
+    <text x="378" y="367" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18">Hand-drawn ink SVG</text>
+    <text x="378" y="390" fill="#5EEAD4" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">TypeScript · live motion</text>
+
+    <!-- Row 3 Right: ppt-master -->
+    <rect x="618" y="310" width="246" height="92" rx="12" fill="#172A40" stroke="#F59E0B" stroke-width="1.4"/>
+    <text x="636" y="341" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="20" font-weight="700">ppt-master</text>
+    <text x="636" y="367" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18">Native editable PPTX</text>
+    <text x="636" y="390" fill="#FCD34D" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">DrawingML · visual bridge</text>
+  </g>
+
+  <!-- Connector to Verification + Bundle -->
+  <path d="M864 252 L906 252" stroke="#34D399" stroke-width="2.4" marker-end="url(#arrowGreen)"/>
+
+  <!-- Column 3: Verification + Output -->
+  <g id="col-ship">
+    <rect x="914" y="102" width="234" height="142" rx="14" fill="#122E2B" stroke="#34D399" stroke-width="1.6"/>
+    <text x="934" y="134" fill="#34D399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" font-weight="700">03 · QA GATES</text>
+    <text x="934" y="164" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="21" font-weight="700">Contract Checks</text>
+    <text x="934" y="192" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18">WCAG 4.5:1 · 18px min</text>
+    <text x="934" y="218" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18">Source &amp; SVG lint</text>
+
+    <path d="M1031 244 L1031 278" stroke="#E86A33" stroke-width="2.2" marker-end="url(#arrowAmber)"/>
+
+    <rect x="914" y="284" width="234" height="118" rx="14" fill="#F7F4EC" stroke="#E86A33" stroke-width="1.8"/>
+    <text x="934" y="314" fill="#E86A33" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" font-weight="700">04 · DELIVERABLE</text>
+    <text x="934" y="346" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="22" font-weight="800">Single Offline File</text>
+    <text x="934" y="376" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18">Zero CDN · Fonts inside</text>
+  </g>
+</svg>

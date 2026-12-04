@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="460" viewBox="0 0 1200 460"
+     role="img" aria-labelledby="title desc">
+  <title id="title">edu-deck-skills 라우팅 및 저작 아키텍처</title>
+  <desc id="desc">자연어 요청 하나가 edu-deck 진입 라우터를 거쳐 교육 덱, 컨설팅 덱, 플립북 인사이트북, 실시간 3D WebGL2 키노트, 라인아트 애니메이션, 네이티브 PPTX 6개 트랙으로 분기되고 자동 검수 후 외부 의존 없는 단일 파일로 완성되는 흐름도.</desc>
+
+  <defs>
+    <linearGradient id="bgGradKo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0D1B2A"/>
+      <stop offset="100%" stop-color="#13263B"/>
+    </linearGradient>
+    <marker id="arrowBlueKo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 1 L9 5 L0 9 z" fill="#38BDF8"/>
+    </marker>
+    <marker id="arrowAmberKo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 1 L9 5 L0 9 z" fill="#E86A33"/>
+    </marker>
+    <marker id="arrowGreenKo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 1 L9 5 L0 9 z" fill="#34D399"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas background -->
+  <rect width="1200" height="460" rx="22" fill="url(#bgGradKo)"/>
+
+  <!-- Subtle drafting registration ticks -->
+  <g stroke="#294361" stroke-width="1.2" opacity="0.65">
+    <path d="M28 24 h14 M35 17 v14"/>
+    <path d="M1158 24 h14 M1165 17 v14"/>
+    <path d="M28 436 h14 M35 429 v14"/>
+    <path d="M1158 436 h14 M1165 429 v14"/>
+    <line x1="48" y1="74" x2="1152" y2="74" stroke-dasharray="3 6"/>
+  </g>
+
+  <!-- Header -->
+  <text x="52" y="54" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Segoe UI', sans-serif" font-size="26" font-weight="700" letter-spacing="-0.3">프롬프트 하나로 6가지 전문 산출물 트랙</text>
+  <text x="1148" y="53" text-anchor="end" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18">판별 · 저작 · 검수 · 단일 파일</text>
+
+  <!-- Column 1: Prompt + Router -->
+  <g id="col-router-ko">
+    <rect x="52" y="108" width="236" height="104" rx="14" fill="#172A40" stroke="#38BDF8" stroke-width="1.6"/>
+    <text x="72" y="140" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" font-weight="700">01 · 요청 입력</text>
+    <text x="72" y="170" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif" font-size="21" font-weight="700">자연어 프롬프트</text>
+    <text x="72" y="196" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif" font-size="18">주제 · 청중 · 분량 · 형식</text>
+
+    <path d="M170 212 L170 250" stroke="#38BDF8" stroke-width="2.2" marker-end="url(#arrowBlueKo)"/>
+
+    <rect x="52" y="256" width="236" height="148" rx="14" fill="#F7F4EC" stroke="#E2DAC8" stroke-width="1.5"/>
+    <text x="72" y="288" fill="#E86A33" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" font-weight="700">02 · 진입 라우터</text>
+    <text x="72" y="320" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="24" font-weight="800">edu-deck</text>
+    <text x="72" y="350" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif" font-size="18">규모·경로(팩/legacy)</text>
+    <text x="72" y="376" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif" font-size="18">계열·트랙 자동 판별</text>
+  </g>
+
+  <!-- Routing bus connectors -->
+  <g fill="none" stroke="#38BDF8" stroke-width="2" opacity="0.85">
+    <path d="M288 330 L328 330 L328 148 L358 148" marker-end="url(#arrowBlueKo)"/>
+    <path d="M328 242 L358 242" marker-end="url(#arrowBlueKo)"/>
+    <path d="M328 330 L328 354 L358 354" marker-end="url(#arrowBlueKo)"/>
+  </g>
+
+  <!-- Column 2: 6 Tracks -->
+  <g id="col-tracks-ko">
+    <rect x="366" y="102" width="250" height="92" rx="12" fill="#172A40" stroke="#38BDF8" stroke-width="1.6"/>
+    <text x="384" y="133" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="21" font-weight="700">edu-deck solo / series</text>
+    <text x="384" y="160" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif" font-size="18">스타일 3계열 · 팩 64조합</text>
+    <text x="384" y="182" fill="#7DD3FC" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16">268변형 · 퀴즈 · 진도 포털</text>
+
+    <rect x="630" y="102" width="234" height="92" rx="12" fill="#172A40" stroke="#3B82F6" stroke-width="1.4"/>
+    <text x="648" y="133" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="21" font-weight="700">consulting-deck</text>
+    <text x="648" y="160" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif" font-size="18">전략·경영진 보고 덱</text>
+    <text x="648" y="182" fill="#93C5FD" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16">차트 15종 · 근거 원장</text>
+
+    <rect x="366" y="206" width="250" height="92" rx="12" fill="#172A40" stroke="#E86A33" stroke-width="1.4"/>
+    <text x="384" y="237" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="21" font-weight="700">bookstyle-html</text>
+    <text x="384" y="264" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif" font-size="18">600×820 플립북 HTML</text>
+    <text x="384" y="286" fill="#FDBA74" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16">양면 펼침 · 인사이트북</text>
+
+    <rect x="630" y="206" width="234" height="92" rx="12" fill="#172A40" stroke="#A78BFA" stroke-width="1.4"/>
+    <text x="648" y="237" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="21" font-weight="700">keynote-3d</text>
+    <text x="648" y="264" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif" font-size="18">실시간 WebGL2 3D</text>
+    <text x="648" y="286" fill="#C4B5FD" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16">카메라 무빙 · GLSL 전환</text>
+
+    <rect x="366" y="310" width="250" height="92" rx="12" fill="#172A40" stroke="#2DD4BF" stroke-width="1.4"/>
+    <text x="384" y="341" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="21" font-weight="700">line-art-animation</text>
+    <text x="384" y="368" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif" font-size="18">손그림 잉크 SVG 장면</text>
+    <text x="384" y="390" fill="#5EEAD4" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16">TypeScript · 라이브 모션</text>
+
+    <rect x="630" y="310" width="234" height="92" rx="12" fill="#172A40" stroke="#F59E0B" stroke-width="1.4"/>
+    <text x="648" y="341" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="21" font-weight="700">ppt-master</text>
+    <text x="648" y="368" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif" font-size="18">네이티브 편집 PPTX</text>
+    <text x="648" y="390" fill="#FCD34D" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16">DrawingML · 시각 브리지</text>
+  </g>
+
+  <!-- Connector to Verification + Bundle -->
+  <path d="M864 252 L906 252" stroke="#34D399" stroke-width="2.4" marker-end="url(#arrowGreenKo)"/>
+
+  <!-- Column 3: Verification + Output -->
+  <g id="col-ship-ko">
+    <rect x="914" y="102" width="234" height="142" rx="14" fill="#122E2B" stroke="#34D399" stroke-width="1.6"/>
+    <text x="934" y="134" fill="#34D399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" font-weight="700">03 · 자동 검수</text>
+    <text x="934" y="164" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif" font-size="21" font-weight="700">계약·품질 게이트</text>
+    <text x="934" y="192" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif" font-size="18">대비 4.5:1 · 18px 하한</text>
+    <text x="934" y="218" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif" font-size="18">출처 검증 · SVG 린트</text>
+
+    <path d="M1031 244 L1031 278" stroke="#E86A33" stroke-width="2.2" marker-end="url(#arrowAmberKo)"/>
+
+    <rect x="914" y="284" width="234" height="118" rx="14" fill="#F7F4EC" stroke="#E86A33" stroke-width="1.8"/>
+    <text x="934" y="314" fill="#E86A33" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" font-weight="700">04 · 완성 산출물</text>
+    <text x="934" y="346" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif" font-size="22" font-weight="800">단일 오프라인 파일</text>
+    <text x="934" y="376" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif" font-size="18">외부 의존 0 · 폰트 내장</text>
+  </g>
+</svg>
