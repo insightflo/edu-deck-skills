@@ -170,8 +170,8 @@ html.book-ready #scaler{transition:transform .8s cubic-bezier(.645,.045,.355,1)}
 .b-bullets li{display:flex;gap:9px}
 .b-bullets li::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--accent);margin-top:9px;flex:none}
 .b-compare{display:grid;grid-template-columns:1fr 34px 1fr;margin-top:18px}
-.b-compare .col{border-radius:14px;padding:15px 16px 14px;background:#EFF2F8}
-.b-compare .col.hi{background:var(--accent);color:#fff}
+.b-compare .col{border-radius:14px;padding:15px 16px 14px;background:#F3F5FA;box-shadow:inset 0 0 0 1px rgba(11,21,48,.07)}
+.b-compare .col.hi{background:var(--accent);color:#fff;box-shadow:0 6px 18px rgba(43,89,255,.18)}
 .b-compare h4{font-size:22px;font-weight:700}
 .b-compare small{display:block;font-size:12px;opacity:.75}
 .b-compare ul{list-style:none;margin-top:10px;display:flex;flex-direction:column;gap:6px;font-size:14px}
@@ -189,7 +189,7 @@ html.book-ready #scaler{transition:transform .8s cubic-bezier(.645,.045,.355,1)}
 .t-dark .b-quote{background:rgba(255,255,255,.06);color:#fff}
 .t-dark .b-quote span{color:#B6C0DC}
 .b-stats{display:grid;grid-template-columns:repeat(var(--n,3),1fr);gap:10px;margin-top:18px}
-.b-stats>div{background:var(--bg);border-radius:14px;padding:14px;min-width:0}
+.b-stats>div{background:var(--bg);box-shadow:inset 0 0 0 1px rgba(11,21,48,.06);border-radius:14px;padding:14px;min-width:0}
 .b-stats b{display:block;font-size:42px;line-height:1;font-weight:700;letter-spacing:-.8px;color:var(--accent);white-space:nowrap}
 .b-stats b small{font-size:16px;margin-left:2px;color:var(--ink)}
 .b-stats span{font-size:13px;color:var(--sub);display:block;margin-top:6px}
@@ -211,7 +211,7 @@ html.book-ready #scaler{transition:transform .8s cubic-bezier(.645,.045,.355,1)}
 .b-bars .fl{height:100%;border-radius:8px;background:var(--accent)}
 .b-bars b{text-align:right}
 .b-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
-.b-cards .card{border:1px solid var(--line);border-radius:14px;padding:12px 13px;position:relative;overflow:hidden;background:#fff;min-width:0}
+.b-cards .card{border:1px solid var(--line);border-radius:14px;padding:12px 13px;position:relative;overflow:hidden;background:#fff;min-width:0;box-shadow:0 2px 10px rgba(11,21,48,.04)}
 .b-cards .card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c)}
 .b-cards .hd{display:flex;align-items:center;gap:8px}
 .b-cards .ico{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--c) 12%,#fff);color:var(--c);flex:none}
@@ -241,7 +241,7 @@ html.book-ready #scaler{transition:transform .8s cubic-bezier(.645,.045,.355,1)}
 .b-caselist .v{text-align:right;font-size:16px;line-height:18px;font-weight:700;white-space:nowrap}
 .b-caselist .v small{display:block;font-size:10.5px;line-height:13px;color:var(--mute);font-weight:600}
 .b-steps{margin-top:18px;display:flex;flex-direction:column;gap:9px}
-.b-steps .step{display:grid;grid-template-columns:44px 1fr;gap:12px;padding:12px 14px;border-radius:14px;background:var(--bg)}
+.b-steps .step{display:grid;grid-template-columns:44px 1fr;gap:12px;padding:12px 14px;border-radius:14px;background:var(--bg);box-shadow:inset 0 0 0 1px rgba(11,21,48,.06)}
 .b-steps .k{width:44px;height:44px;border-radius:12px;background:var(--accent);color:#fff;font-weight:700;font-size:19px;display:flex;align-items:center;justify-content:center}
 .b-steps h5{font-size:16px;font-weight:700}
 .b-steps p{font-size:13px;color:var(--sub);margin-top:2px;line-height:1.45}
@@ -257,7 +257,7 @@ html.book-ready #scaler{transition:transform .8s cubic-bezier(.645,.045,.355,1)}
 .b-road h5{font-size:17px;font-weight:700}
 .b-road p{font-size:12.5px;margin-top:3px;line-height:1.4;opacity:.9}
 .b-checks{margin-top:16px;display:flex;flex-direction:column;gap:7px}
-.chk{display:flex;gap:11px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:12px;cursor:pointer;user-select:none;background:#fff}
+.chk{display:flex;gap:11px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:12px;cursor:pointer;user-select:none;background:#fff;box-shadow:0 1px 6px rgba(11,21,48,.03)}
 .chk .box{width:21px;height:21px;border-radius:6px;border:2px solid #BFC7D8;flex:none;display:flex;align-items:center;justify-content:center;margin-top:1px}
 .chk.on .box{background:var(--accent2);border-color:var(--accent2)}
 .chk.on .box::after{content:'';width:9px;height:5px;border-left:2.5px solid #fff;border-bottom:2.5px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
@@ -330,7 +330,7 @@ html.book-ready #scaler{transition:transform .8s cubic-bezier(.645,.045,.355,1)}
 .photo figcaption{font-size:12.5px;color:var(--sub);margin-top:6px;font-weight:600;display:flex;gap:6px;align-items:center}
 .photo figcaption::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--c);flex:none}
 .nophoto{margin-top:14px;height:120px;border-radius:12px;background:var(--bg);display:flex;align-items:center;justify-content:center;color:var(--mute);font-size:13px;text-align:center;padding:0 20px}
-.ba{margin-top:14px;border:1px solid var(--line);border-radius:14px;padding:12px 15px 13px}
+.ba{margin-top:14px;border:1px solid var(--line);border-radius:14px;padding:12px 15px 13px;background:#fff;box-shadow:0 2px 10px rgba(11,21,48,.04)}
 .ba .lb{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13.5px;color:var(--sub);font-weight:700}
 .ba .delta{font-size:19px;font-weight:700;color:var(--c);white-space:nowrap}
 .brow{display:grid;grid-template-columns:52px 1fr;align-items:center;gap:8px;margin-top:7px;font-size:11px;font-weight:800;color:var(--mute)}
@@ -347,7 +347,7 @@ html.book-ready #scaler{transition:transform .8s cubic-bezier(.645,.045,.355,1)}
 .btext .x{display:flex;justify-content:center;color:var(--c)}
 .btext small{display:block;font-size:10px;font-weight:800;letter-spacing:1px;opacity:.7;margin-bottom:2px}
 .kpis{display:grid;grid-template-columns:repeat(var(--n,3),1fr);gap:9px;margin-top:12px}
-.kpis>div{background:var(--bg);border-radius:12px;padding:12px 12px 10px;min-width:0}
+.kpis>div{background:var(--bg);box-shadow:inset 0 0 0 1px rgba(11,21,48,.06);border-radius:12px;padding:12px 12px 10px;min-width:0}
 .kpis b{display:block;font-size:29px;font-weight:700;letter-spacing:-.5px;line-height:1.05;white-space:nowrap}
 .kpis b small{font-size:14px;font-weight:800;margin-left:2px;color:var(--c);letter-spacing:0}
 .kpis span{display:block;font-size:13px;color:var(--sub);margin-top:6px;line-height:1.3;font-weight:600}
@@ -516,33 +516,33 @@ html.mode-shot #pages .page.is-shot{display:block;margin:0}
 <div class="ev-hd"><span class="o">No.01 · 구성 사례</span><span class="chip">통제 · 전후</span></div>
 <div class="b-figure" style="--fh:200px">
 <figure class="b-figure" style="margin-top:0">
-<div class="fr" style="height:200px;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#E8EDFF,#F7F9FC);cursor:default">
+<div class="fr" style="height:200px;display:flex;align-items:center;justify-content:center;background:#F4F6FA;border:1px solid #E3E7EF;cursor:default">
 <svg viewBox="0 0 520 176" width="100%" height="100%" role="img" aria-label="개인 토큰 하나가 저장소 12곳에 닿던 구조를, 전용 신원과 저장소 2곳으로 좁힌 구조 비교">
-<rect x="20" y="8" width="232" height="160" rx="12" fill="#EDF0F6"/>
-<text x="40" y="34" font-size="11" font-weight="600" fill="#8790A3">이전</text>
-<text x="40" y="56" font-size="13.5" font-weight="800" fill="#0B1530">개인 토큰 1개</text>
-<rect x="40" y="74" width="24" height="24" rx="6" fill="#C9D3E6"/>
-<rect x="72" y="74" width="24" height="24" rx="6" fill="#C9D3E6"/>
-<rect x="104" y="74" width="24" height="24" rx="6" fill="#C9D3E6"/>
-<rect x="136" y="74" width="24" height="24" rx="6" fill="#C9D3E6"/>
-<rect x="168" y="74" width="24" height="24" rx="6" fill="#C9D3E6"/>
-<rect x="200" y="74" width="24" height="24" rx="6" fill="#C9D3E6"/>
-<rect x="40" y="106" width="24" height="24" rx="6" fill="#C9D3E6"/>
-<rect x="72" y="106" width="24" height="24" rx="6" fill="#C9D3E6"/>
-<rect x="104" y="106" width="24" height="24" rx="6" fill="#C9D3E6"/>
-<rect x="136" y="106" width="24" height="24" rx="6" fill="#C9D3E6"/>
-<rect x="168" y="106" width="24" height="24" rx="6" fill="#C9D3E6"/>
-<rect x="200" y="106" width="24" height="24" rx="6" fill="#C9D3E6"/>
-<text x="40" y="154" font-size="10.5" font-weight="700" fill="#4A5368">저장소 12곳 · 패키지 레지스트리</text>
-<path d="M256 88h10m-4-4 4 4-4 4" stroke="#2B59FF" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="270" y="8" width="230" height="160" rx="12" fill="#2B59FF"/>
-<text x="290" y="34" font-size="11" font-weight="600" fill="#C3D0F5">이후</text>
-<text x="290" y="56" font-size="13.5" font-weight="800" fill="#FFFFFF">전용 신원 · 저장소 2곳</text>
-<rect x="290" y="74" width="24" height="24" rx="6" fill="#FFFFFF"/>
-<rect x="322" y="74" width="24" height="24" rx="6" fill="#FFFFFF"/>
-<rect x="290" y="106" width="152" height="26" rx="7" fill="rgba(255,255,255,.2)"/>
-<text x="302" y="123" font-size="11" font-weight="800" fill="#FFFFFF">코멘트 작성만 허용</text>
-<text x="290" y="154" font-size="10.5" font-weight="700" fill="#D3DDF8">배포·머지·비밀값은 승인 후</text>
+<rect x="16" y="10" width="228" height="156" rx="12" fill="#FFFFFF" stroke="#DCE2EE" stroke-width="1.2"/>
+<text x="36" y="34" font-size="11" font-weight="700" fill="#8790A3">이전</text>
+<text x="36" y="56" font-size="13.5" font-weight="800" fill="#0B1530">개인 토큰 1개</text>
+<rect x="36" y="74" width="24" height="24" rx="6" fill="#DCE3F0"/>
+<rect x="68" y="74" width="24" height="24" rx="6" fill="#DCE3F0"/>
+<rect x="100" y="74" width="24" height="24" rx="6" fill="#DCE3F0"/>
+<rect x="132" y="74" width="24" height="24" rx="6" fill="#DCE3F0"/>
+<rect x="164" y="74" width="24" height="24" rx="6" fill="#DCE3F0"/>
+<rect x="196" y="74" width="24" height="24" rx="6" fill="#DCE3F0"/>
+<rect x="36" y="106" width="24" height="24" rx="6" fill="#DCE3F0"/>
+<rect x="68" y="106" width="24" height="24" rx="6" fill="#DCE3F0"/>
+<rect x="100" y="106" width="24" height="24" rx="6" fill="#DCE3F0"/>
+<rect x="132" y="106" width="24" height="24" rx="6" fill="#DCE3F0"/>
+<rect x="164" y="106" width="24" height="24" rx="6" fill="#DCE3F0"/>
+<rect x="196" y="106" width="24" height="24" rx="6" fill="#DCE3F0"/>
+<text x="36" y="152" font-size="10.5" font-weight="700" fill="#4A5368">저장소 12곳 · 패키지 레지스트리</text>
+<path d="M251 88h14m-5-5 5 5-5 5" stroke="#2B59FF" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="274" y="10" width="230" height="156" rx="12" fill="#2B59FF"/>
+<text x="294" y="34" font-size="11" font-weight="700" fill="#C3D0F5">이후</text>
+<text x="294" y="56" font-size="13.5" font-weight="800" fill="#FFFFFF">전용 신원 · 저장소 2곳</text>
+<rect x="294" y="74" width="24" height="24" rx="6" fill="#FFFFFF"/>
+<rect x="326" y="74" width="24" height="24" rx="6" fill="#FFFFFF"/>
+<rect x="294" y="106" width="152" height="26" rx="7" fill="rgba(255,255,255,.2)"/>
+<text x="306" y="123" font-size="11" font-weight="800" fill="#FFFFFF">코멘트 작성만 허용</text>
+<text x="294" y="152" font-size="10.5" font-weight="700" fill="#D3DDF8">배포·머지·비밀값은 승인 후</text>
 </svg>
 </div>
 <figcaption>개념도: 편의로 하나 붙인 토큰이 닿던 범위를, 업무에 필요한 두 곳으로 줄인 구조</figcaption>

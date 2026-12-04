@@ -99,6 +99,23 @@
 | i-dice | 주사위 | 확률, 우연, 무작위, 매번 다름 |
 | i-memory | 머리와 점 | 기억, 생각, 학습, 판단 |
 | i-nn | 신경망 | 인공지능, 연결망, 모델 (AI 주제에만) |
+| i-sparkles | 반짝임 | AI 생성, 핵심 인사이트, 자동화, 새 기능 |
+| i-cpu | 프로세서 칩 | 연산, AI 모델, 하드웨어, 엔진 |
+| i-code | 코드 꺾쇠 | 개발, 프로그래밍, API, 스크립트 |
+| i-terminal | 터미널 창 | CLI, 명령행, 실행 환경, 셸 |
+| i-layers | 겹친 계층 | 아키텍처, 스택, 단계, 계층 구조 |
+| i-git-branch | 버전 분기 | Git, 브랜치, 버전 관리, 협업 흐름 |
+| i-workflow | 연결 노드 | 워크플로, 파이프라인, 자동화 절차 |
+| i-compass | 나침반 | 방향, 전략, 탐색, 가이드라인 |
+| i-book-open | 펼친 교재 | 학습 가이드, 교재, 레퍼런스, 매뉴얼 |
+| i-award | 리본 메달 | 인증, 수료, 우수 사례, 품질 통과 |
+| i-sliders | 슬라이더 | 설정, 파라미터, 튜닝, 옵션 조절 |
+| i-activity | 파형 지표 | 모니터링, 실시간 상태, 성능 추이 |
+
+## SI·클라우드 아키텍처 아이콘 (`si.svg`, 20종)
+
+- 두 톤(선 + 20% 채움) 엔지니어링 아이콘. `arch_layout.mjs`·SI 구성도에서 `use href="#i-si-…"`로 호출한다.
+- 목록: `i-si-rack`, `i-si-switch`, `i-si-lb`, `i-si-fw`, `i-si-san`, `i-si-nas`, `i-si-k8s`, `i-si-db`, `i-si-cloud`, `i-si-mon`, `i-si-ha`, `i-si-rt`, `i-si-waf`, `i-si-gw`, `i-si-vm`, `i-si-bak`, `i-si-api`, `i-si-queue`, `i-si-cache`, `i-si-cdn`.
 
 ## 주제 전용 아이콘 추가
 

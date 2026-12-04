@@ -108,8 +108,8 @@
 
 /* 핵심 수치 카드: 숫자+단위+기준 — 강조 카드는 초점색+살짝 찬 면. 숫자는 방향별 서체 토큰 */
 .slide:is(.consult,.consult-dense,.consult-editorial,.consult-tech) .c-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s4)}
-.slide:is(.consult,.consult-dense,.consult-editorial,.consult-tech) .c-metric{border-top:4px solid var(--line);padding-top:var(--s2);display:flex;flex-direction:column;gap:var(--s1)}
-.slide:is(.consult,.consult-dense,.consult-editorial,.consult-tech) .c-metric.hlt{border-top-color:var(--accent);background:color-mix(in srgb,var(--accent) 5%,var(--paper));border-radius:var(--r1);padding:var(--s2) var(--s3) var(--s3)}
+.slide:is(.consult,.consult-dense,.consult-editorial,.consult-tech) .c-metric{border-top:3px solid var(--line);padding-top:var(--s2);display:flex;flex-direction:column;gap:var(--s1)}
+.slide:is(.consult,.consult-dense,.consult-editorial,.consult-tech) .c-metric.hlt{border:1px solid color-mix(in srgb,var(--accent) 22%,transparent);border-top:3px solid var(--accent);background:color-mix(in srgb,var(--accent) 5%,var(--paper));border-radius:var(--r2);padding:var(--s2) var(--s3) var(--s3);box-shadow:0 4px 14px color-mix(in srgb,var(--ink) 5%,transparent)}
 .slide:is(.consult,.consult-dense,.consult-editorial,.consult-tech) .c-metric .m-v{font-size:84px;font-weight:800;line-height:1;color:var(--ink);font-family:var(--c-num-font);font-variant-numeric:tabular-nums}
 .slide:is(.consult,.consult-dense,.consult-editorial,.consult-tech) .c-metric.hlt .m-v{color:var(--accent)}
 .slide:is(.consult,.consult-dense,.consult-editorial,.consult-tech) .c-metric .m-v small{font-size:34px;font-weight:700;margin-left:6px}
@@ -130,7 +130,7 @@
 /* 대안 비교표: 평가기준 × 대안 — 행숫자 정렬·추천 행 강화 */
 .slide:is(.consult,.consult-dense,.consult-editorial,.consult-tech) .c-table{width:100%;border-collapse:collapse;font-size:25px;font-variant-numeric:tabular-nums}
 .slide:is(.consult,.consult-dense,.consult-editorial,.consult-tech) .c-table th,.slide:is(.consult,.consult-dense,.consult-editorial,.consult-tech) .c-table td{padding:18px 22px;border-bottom:1px solid var(--muted);text-align:left;vertical-align:top;line-height:1.4}
-.slide:is(.consult,.consult-dense,.consult-editorial,.consult-tech) .c-table thead th{font-size:21px;font-weight:800;color:var(--soft);letter-spacing:1px;border-bottom:3px solid var(--line)}
+.slide:is(.consult,.consult-dense,.consult-editorial,.consult-tech) .c-table thead th{font-size:21px;font-weight:800;color:var(--soft);letter-spacing:1px;border-bottom:2px solid var(--ink)}
 .slide:is(.consult,.consult-dense,.consult-editorial,.consult-tech) .c-table td:first-child{font-weight:800;font-size:27px;white-space:nowrap}
 .slide:is(.consult,.consult-dense,.consult-editorial,.consult-tech) .c-table .rec{background:color-mix(in srgb,var(--accent) 7%,var(--paper));box-shadow:inset 0 0 0 3px var(--accent)}
 .slide:is(.consult,.consult-dense,.consult-editorial,.consult-tech) .c-table .col-rec{background:color-mix(in srgb,var(--accent) 6%,transparent)}
@@ -139,11 +139,11 @@
 .slide:is(.consult,.consult-dense,.consult-editorial,.consult-tech) .c-tag{display:inline-block;font-size:19px;font-weight:800;color:var(--paper);background:var(--accent);border-radius:var(--r1);padding:4px 14px;margin-left:12px;letter-spacing:2px;vertical-align:.14em;white-space:nowrap;font-family:var(--c-num-font)}
 .slide:is(.consult,.consult-dense,.consult-editorial,.consult-tech) .c-note{font-size:18px;color:var(--soft);line-height:1.4}
 /* flint 차트의 HTML 값 주석 — SVG 안에 못 넣는 수치 라벨(폭포 다리 등)을 그림 아래 띠로 둔다 */
-.slide:is(.consult,.consult-dense,.consult-editorial,.consult-tech) .c-statline{display:flex;flex-wrap:wrap;gap:8px 26px;margin:0;padding:12px 18px;list-style:none;border:1px solid var(--line);border-radius:var(--r2);background:var(--paper);font-size:20px;color:var(--soft);line-height:1.35}
+.slide:is(.consult,.consult-dense,.consult-editorial,.consult-tech) .c-statline{display:flex;flex-wrap:wrap;gap:8px 26px;margin:0;padding:12px 18px;list-style:none;border:1px solid color-mix(in srgb,var(--ink) 14%,transparent);border-radius:var(--r2);background:var(--paper);font-size:20px;color:var(--soft);line-height:1.35;box-shadow:0 2px 8px color-mix(in srgb,var(--ink) 4%,transparent)}
 .slide:is(.consult,.consult-dense,.consult-editorial,.consult-tech) .c-statline b{font-family:var(--c-num-font);font-variant-numeric:tabular-nums;font-weight:800;color:var(--ink);margin-right:8px;white-space:nowrap}
 
 /* 권고 명령형 마감 — 덱 전체에서 다크 필은 이 블록 계열에만 허용한다(면 채움 절제 규칙) */
-.slide:is(.consult,.consult-dense,.consult-editorial,.consult-tech) .c-do{display:flex;gap:var(--s3);align-items:flex-start;background:var(--ink);color:var(--paper);border-radius:var(--r2);padding:var(--s3) var(--s4)}
+.slide:is(.consult,.consult-dense,.consult-editorial,.consult-tech) .c-do{display:flex;gap:var(--s3);align-items:flex-start;background:var(--ink);color:var(--paper);border-radius:var(--r2);padding:var(--s3) var(--s4);box-shadow:0 10px 26px color-mix(in srgb,var(--ink) 14%,transparent)}
 .slide:is(.consult,.consult-dense,.consult-editorial,.consult-tech) .c-do .d-k{font-size:22px;font-weight:800;letter-spacing:2px;color:var(--accent-light);white-space:nowrap;padding-top:6px}
 .slide:is(.consult,.consult-dense,.consult-editorial,.consult-tech) .c-do p{font-size:28px;line-height:1.5;font-weight:700}
 

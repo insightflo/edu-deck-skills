@@ -555,7 +555,7 @@ function buildWaterfall() {
       const connY = k === 'delta' ? BASE_Y - U(prevCum) : y;
       svg.push(`      <path d="M${r2(x - CONN)},${r2(connY)} L${r2(x)},${r2(connY)}" class="k-ln-g"/>`);
     }
-    svg.push(`      <rect x="${r2(x)}" y="${r2(y)}" width="${barW}" height="${r2(Math.max(h, 2))}" ${fillAttr}/>`);
+    svg.push(`      <rect rx="5" x="${r2(x)}" y="${r2(y)}" width="${barW}" height="${r2(Math.max(h, 2))}" ${fillAttr}/>`);
     if (brk > 0 && k !== 'delta')
       svg.push(`      <path d="M${r2(x + 16)},${BASE_Y + 8} L${r2(x + 30)},${BASE_Y - 16} M${r2(x + 32)},${BASE_Y + 8} L${r2(x + 46)},${BASE_Y - 16}" fill="none" stroke="var(--line)" stroke-width="3" class="axis-brk"/>`);
     const tCls = k === 'delta' && highlights.includes(d.label) ? 'k-t-o' : '';
@@ -758,7 +758,7 @@ function buildStacked() {
     d.segments.forEach((g) => {
       const h = g.value * sc, y = BASE_Y - (acc + g.value) * sc;
       const labWhite = highlights.includes(g.name);
-      svg.push(`      <rect x="${r2(x)}" y="${r2(y)}" width="${barW}" height="${r2(Math.max(h, 1))}" ${segFill(g)}/>`);
+      svg.push(`      <rect x="${r2(x)}" y="${r2(y)}" width="${barW}" height="${r2(Math.max(h, 1))}" rx="2" ${segFill(g)}/>`);
       if (h >= 22) svg.push(`      <text x="${r2(cx)}" y="${r2(y + h / 2 + 6)}" font-size="18" font-weight="700" ${labWhite ? 'class="k-t-w"' : 'fill="var(--ink)"'} text-anchor="middle">${esc(fmt(g.value))}</text>`);
       acc += g.value;
     });
@@ -1001,7 +1001,7 @@ function buildHeatmap() {
       const key = `${r},${c}`;
       const x = r2(gridX + c * cw), yv = r2(y + 2), w = r2(cw - 4), h = r2(rh - 4);
       if (!vmap.has(key)) {
-        svg.push(`      <rect x="${x}" y="${yv}" width="${w}" height="${h}" fill="none" stroke="var(--soft)" stroke-width="2" stroke-dasharray="6 6"/>`);
+        svg.push(`      <rect x="${x}" y="${yv}" width="${w}" height="${h}" rx="4" fill="none" stroke="var(--soft)" stroke-width="1.5" stroke-dasharray="6 6"/>`);
         return;
       }
       const v = vmap.get(key);
@@ -1054,7 +1054,7 @@ function buildMatrix() {
     /* 틴트는 rect 가 아니라 path 로 — 검사기가 보이는 rect 를 '상자'로 인식해 가장자리 라벨을 넘침으로 잡는 것을 피한다 */
     svg.push(`      <path d="M${r2(qx)},${r2(qy)} h${r2(PX1 - midX)} v${r2(PY1 - midY)} h${r2(midX - PX1)} Z" style="fill:color-mix(in srgb, var(--accent) 7%, transparent)"/>`);
   }
-  svg.push(`      <rect x="${PX0}" y="${PY0}" width="${PX1 - PX0}" height="${PY1 - PY0}" fill="none" stroke="var(--line)" stroke-width="3"/>`);
+  svg.push(`      <rect x="${PX0}" y="${PY0}" width="${PX1 - PX0}" height="${PY1 - PY0}" rx="8" fill="none" stroke="var(--line)" stroke-width="1.5"/>`);
   svg.push(`      <path d="M${r2(midX)},${PY0} L${r2(midX)},${PY1} M${PX0},${r2(midY)} L${PX1},${r2(midY)}" stroke="var(--soft)" stroke-width="2" stroke-dasharray="8 8"/>`);
   /* 사분면 라벨 — 네 귀퉁이 안쪽. 목표 사분면은 초점색·굵게 */
   const q = [
@@ -1263,7 +1263,7 @@ function buildSankey() {
     cn.forEach((n) => {
       const p = pos.get(n.id);
       const cls = roleCls(c);
-      svg.push(`      <rect x="${p.x}" y="${r2(p.y)}" width="${NODE_W}" height="${r2(p.h)}" class="${cls}"/>`);
+      svg.push(`      <rect x="${p.x}" y="${r2(p.y)}" width="${NODE_W}" height="${r2(p.h)}" rx="6" class="${cls}"/>`);
       const label = n.label || n.id;
       const inner = tw(label, 22) <= NODE_W - 20;
       svg.push(inner
