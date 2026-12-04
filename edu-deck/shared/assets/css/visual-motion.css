@@ -50,18 +50,18 @@ body,.slide,.pack{font-family:'Pretendard Variable',sans-serif}
 /* SVG 도식 공통 문법(k-*): 장마다 다른 사람이 그려도 같은 그림 언어가 되게 한다.
    20261103-agent-communication 덱에서 승격 — 색은 tokens.css 의미 토큰만 쓴다.
    도형 채움·선 전용이며 글자 역할 토큰(--accent, --paper …)의 대비 계약을 바꾸지 않는다. */
-.k-frame{fill:var(--light);stroke:var(--accent);stroke-width:3;stroke-dasharray:16 10}
-.k-blue{fill:var(--blue-soft);stroke:var(--blue);stroke-width:3}
-.k-orange{fill:var(--accent-soft);stroke:var(--accent);stroke-width:3}
-.k-paper{fill:var(--paper);stroke:var(--line);stroke-width:2}
-.k-gray{fill:var(--light);stroke:var(--line);stroke-width:2}
+.k-frame{fill:var(--light);stroke:color-mix(in srgb,var(--accent) 68%,transparent);stroke-width:2;stroke-dasharray:10 8}
+.k-blue{fill:var(--blue-soft);stroke:color-mix(in srgb,var(--blue) 76%,transparent);stroke-width:2}
+.k-orange{fill:var(--accent-soft);stroke:color-mix(in srgb,var(--accent) 80%,transparent);stroke-width:2}
+.k-paper{fill:var(--paper);stroke:color-mix(in srgb,var(--ink) 20%,transparent);stroke-width:1.6}
+.k-gray{fill:var(--light);stroke:color-mix(in srgb,var(--ink) 18%,transparent);stroke-width:1.6}
 .k-solid-o{fill:var(--accent)}
 .k-solid-b{fill:var(--blue)}
 .k-solid-n{fill:var(--ink)}
-.k-ln-o{fill:none;stroke:var(--accent);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
-.k-ln-b{fill:none;stroke:var(--blue);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
-.k-ln-n{fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
-.k-ln-g{fill:none;stroke:var(--line);stroke-width:2.4;stroke-dasharray:6 8}
+.k-ln-o{fill:none;stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.k-ln-b{fill:none;stroke:var(--blue);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.k-ln-n{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.k-ln-g{fill:none;stroke:var(--line);stroke-width:2;stroke-dasharray:6 6}
 .k-casing{fill:none;stroke:var(--light);stroke-width:9;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 .dark .k-casing{stroke:var(--ink)}
 .arch-blueprint .k-casing,.slide.pack .k-casing{stroke:var(--paper)}
