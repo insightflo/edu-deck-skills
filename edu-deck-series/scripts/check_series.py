@@ -313,6 +313,28 @@ HUB_CONTRAST_JS = """(() => {
 })()"""
 
 
+KEY_PROBE_JS = """(() => {
+  /* 단계가 있는 일반 장 하나와 확인 문제 장 하나를 찾는다 — deckGo 는 동기 점프라 한 번의 평가로 끝난다 */
+  const out = { stepsSlide: null, quizSlide: null };
+  for (const ep of (window.seriesInfo() || { decks: [] }).decks.map(String)) {
+    window.deckGo(ep, 0, 0);
+    const cnt = window.deckInfo().count;
+    for (let i = 0; i < cnt; i++) {
+      window.deckGo(ep, i, 0);
+      const info = window.deckInfo();
+      const s = document.querySelector('.deck.on>.slide.active') || document.querySelector('.deck.on .slide.active');
+      if (!s) continue;
+      const a = (s.dataset && s.dataset.archetype) || '';
+      const quiz = a === 'check' || a.indexOf('quiz') === 0 || !!s.querySelector('.chk,.qrow,.ox,.opt,.ans');
+      if (quiz && !out.quizSlide) out.quizSlide = { ep, idx: i, maxStep: info.maxStep };
+      if (!quiz && info.maxStep >= 2 && !out.stepsSlide) out.stepsSlide = { ep, idx: i, maxStep: info.maxStep };
+      if (out.quizSlide && out.stepsSlide) return out;
+    }
+  }
+  return out;
+})()"""
+
+
 def render_checks(path, rep, sheets_dir, shots_dir):
     """브라우저로 목차 시작·편 이동·모든 장 렌더를 검사한다."""
     try:
@@ -398,6 +420,60 @@ def render_checks(path, rep, sheets_dir, shots_dir):
                     (Path(shots_dir) / f"ep{ep}-last.png").write_bytes(page.screenshot())
             if img_skipped:
                 rep.add("INFO", None, "대비", f"배경 이미지 위 글자 {img_skipped}개는 측정하지 못함 (스크린샷 불가 환경)")
+
+            # 3차: G·M 키 바인딩 실측 — 정적 문자열 검사는 런타임 결함(타이머 누수·가드 부재)을 못 잡으므로
+            # 실제 키 입력으로 확인한다. reduced_motion 없는 맥락 — 타이머 경로를 타야 한다.
+            try:
+                ctx3 = browser.new_context(viewport={"width": 1920, "height": 1080})
+                kp = ctx3.new_page()
+                kp.on("pageerror", lambda e: rep.add("ERROR", None, "스크립트 오류", str(e)[:200]))
+                kp.goto(url)
+                kp.wait_for_timeout(600)
+                probe = kp.evaluate(KEY_PROBE_JS)
+                ss, qz = probe.get("stepsSlide"), probe.get("quizSlide")
+                if not ss:
+                    rep.add("INFO", None, "키 실측", "단계(maxStep≥2) 있는 장을 찾지 못해 G 키 실측을 건너뛰었습니다")
+                else:
+                    kp.evaluate(f"window.deckGo({str(ss['ep'])!r},{ss['idx']},0)")
+                    kp.keyboard.press("g")
+                    done = False
+                    for _ in range(28):
+                        kp.wait_for_timeout(250)
+                        st = kp.evaluate("window.deckInfo()")
+                        if st.get("step") == st.get("maxStep"):
+                            done = True
+                            break
+                    if not done:
+                        rep.add("ERROR", None, "키 실측",
+                                f"[{ss['ep']}편 {ss['idx']+1}번째 장] G 키를 눌렀는데 7초 안에 끝까지 재생되지 않았습니다 "
+                                f"(step {st.get('step')}/{st.get('maxStep')}) — finishSteps 런타임을 확인하세요")
+                    # M 토글 — localStorage edeck-motion-auto 1→0
+                    kp.keyboard.press("m")
+                    kp.wait_for_timeout(150)
+                    v1 = kp.evaluate("localStorage.getItem('edeck-motion-auto')")
+                    kp.keyboard.press("m")
+                    kp.wait_for_timeout(150)
+                    v2 = kp.evaluate("localStorage.getItem('edeck-motion-auto')")
+                    if v1 != "1" or v2 != "0":
+                        rep.add("ERROR", None, "키 실측",
+                                f"M 키 토글이 edeck-motion-auto 를 1→0 으로 바꾸지 않습니다 (누른 뒤: {v1!r} → {v2!r})")
+                if not qz:
+                    rep.add("INFO", None, "키 실측", "확인 문제 장이 없어 자동 완주 멈춤 가드 실측을 건너뛰었습니다")
+                elif qz.get("maxStep", 0) < 1:
+                    rep.add("INFO", None, "키 실측", f"[{qz['ep']}편 {qz['idx']+1}번째 장] 확인 문제 장에 단계가 없어 가드 실측을 건너뛰었습니다")
+                else:
+                    kp.evaluate(f"window.deckGo({str(qz['ep'])!r},{qz['idx']},0)")
+                    kp.keyboard.press("m")  # 자동 완주 켬 — 확인 문제 장에서는 멈춰야 한다
+                    kp.wait_for_timeout(2600)
+                    st = kp.evaluate("window.deckInfo()")
+                    kp.keyboard.press("m")  # 끄기
+                    if st.get("step") != 0:
+                        rep.add("ERROR", None, "키 실측",
+                                f"[{qz['ep']}편 {qz['idx']+1}번째 장] 확인 문제 장인데 자동 완주가 단계를 열었습니다 "
+                                f"(step {st.get('step')}) — 퀴즈 가드(isQuizSlide)를 확인하세요")
+                ctx3.close()
+            except Exception as e:
+                rep.add("ERROR", None, "검사기 오류", f"키 바인딩 실측 중 멈췄습니다: {str(e).splitlines()[0][:160]}")
             browser.close()
     except Exception as e:
         if stage == "start":
