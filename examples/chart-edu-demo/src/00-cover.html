@@ -1,32 +1,53 @@
-<!-- 표지 — 차트 읽기 교육. cx 표지 계열 + 차트 모티프 장식(워터폴 뜬 막대·히트맵 격자). -->
-<section class="slide cx" data-archetype="cover" data-variant="diagram" id="cover" style="padding:0">
-<svg aria-hidden="true" style="position:absolute;left:1180px;top:170px" width="640" height="740" viewBox="0 0 640 740">
-  <!-- 워터폴 모티프: 바닥 기둥 2 + 뜬 막대 3 -->
-  <path d="M60 560 H580" stroke="var(--muted)" stroke-width="4"/>
-  <rect x="80" y="300" width="90" height="260" rx="8" fill="var(--blue)"/>
-  <rect x="200" y="300" width="90" height="120" rx="8" fill="var(--accent)" opacity="0.85"/>
-  <rect x="320" y="380" width="90" height="80" rx="8" fill="var(--blue)" opacity="0.6"/>
-  <rect x="440" y="380" width="90" height="180" rx="8" fill="var(--ink)"/>
-  <path d="M170 300 H200 M290 420 H320 M410 380 H440" stroke="var(--line)" stroke-width="3" stroke-dasharray="4 8" fill="none"/>
-  <!-- 히트맵 모티프 격자 -->
-  <g transform="translate(80,80)">
-    <rect x="0" y="0" width="80" height="60" rx="6" fill="var(--blue)" opacity="0.3"/>
-    <rect x="92" y="0" width="80" height="60" rx="6" fill="var(--blue)" opacity="0.7"/>
-    <rect x="184" y="0" width="80" height="60" rx="6" fill="var(--accent)" opacity="0.95"/>
-    <rect x="276" y="0" width="80" height="60" rx="6" fill="var(--blue)" opacity="0.45"/>
-    <rect x="368" y="0" width="80" height="60" rx="6" fill="none" stroke="var(--line)" stroke-width="3" stroke-dasharray="5 7"/>
-  </g>
-  <text x="320" y="660" text-anchor="middle" style="font-size:24px;font-weight:700;fill:var(--soft)">읽는 법은 배울 수 있다</text>
-</svg>
-<div class="cx-text" style="top:290px;width:1100px">
-<p class="cx-eyebrow">사내 데이터 리터러시 · 30분</p>
-<h1 class="cx-title"><span data-text="숫자를 넘어 읽는 법" id="cx-typed"></span><span class="cx-caret"></span></h1>
-<div class="cx-tokens">
-<span style="--d:0">축</span><span style="--d:1">·</span><span style="--d:2">값</span><span style="--d:3">·</span><span style="--d:4">해석</span>
-</div>
-<p class="cx-badge"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4" fill="none" stroke="var(--accent-light)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>컨설팅 차트 해석 입문 — 워터폴과 히트맵으로</p>
-<p class="cx-sub">보고서의 차트를 겉이 아니라 뜻으로 읽는 연습</p>
-</div>
-<p class="cover-date" style="z-index:3">차트 킷 시제품</p>
-<aside class="notes">표지 장식이 오늘 배울 두 친구다 — 아래는 워터폴(뜬 막대가 증감), 위 격자가 히트맵(농도가 값). 이 덱 자체가 실증이다: 차트 장 두 개는 컨설팅 차트 생성기가 모델에서 굽고, 나머지는 교육 덱 조각이다. 오늘 목표 한 줄 — "보고서 차트를 축·값·해석 세 칸으로 읽는다".</aside>
+<!-- 표지 — 차트 읽기 교육. 정통 PPT 순백 이그제큐티브 + 우측 미니 워터폴·히트맵 도식 카드. -->
+<section class="slide cx" data-archetype="cover" data-variant="diagram" id="cover" style="padding:104px 128px 88px;background:var(--paper);color:var(--ink);justify-content:space-between">
+  <div aria-hidden="true" style="position:absolute;left:0;top:0;bottom:0;width:14px;background:var(--accent)"></div>
+  <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:24px;border-bottom:1px solid color-mix(in srgb,var(--ink) 12%,transparent)">
+    <p class="cx-eyebrow" style="font-size:24px;font-weight:800;letter-spacing:.10em;color:var(--accent-text)">사내 데이터 리터러시 · 30분</p>
+    <p style="font-size:21px;font-weight:700;color:var(--soft)">컨설팅 차트 해석 입문</p>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1.1fr .9fr;gap:72px;align-items:center;margin:auto 0">
+    <div style="display:flex;flex-direction:column;gap:30px">
+      <div aria-hidden="true" style="width:68px;height:6px;border-radius:999px;background:var(--accent)"></div>
+      <h1 class="cx-title" style="font-size:100px;line-height:1.14;letter-spacing:-.035em;font-weight:800;color:var(--ink);min-height:122px"><span data-text="숫자를 넘어 읽는 법" id="cx-typed"></span><span class="cx-caret" style="height:86px;background:var(--accent)"></span></h1>
+      <p class="cx-sub" style="font-size:34px;line-height:1.48;color:var(--soft);font-weight:500">보고서의 차트를 겉이 아니라 뜻으로 읽는 연습</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:4px">
+        <span style="font-size:21px;font-weight:700;color:var(--blue-text);background:var(--blue-soft);border-radius:6px;padding:8px 16px">01 축</span>
+        <span style="font-size:21px;font-weight:700;color:var(--blue-text);background:var(--blue-soft);border-radius:6px;padding:8px 16px">02 값</span>
+        <span style="font-size:21px;font-weight:700;color:var(--accent-text);background:var(--accent-soft);border-radius:6px;padding:8px 16px">03 해석</span>
+      </div>
+    </div>
+
+    <div aria-hidden="true" style="background:var(--light);border:1px solid color-mix(in srgb,var(--ink) 10%,transparent);border-radius:16px;padding:36px 40px;display:flex;flex-direction:column;gap:20px">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid color-mix(in srgb,var(--ink) 10%,transparent)">
+        <span style="font-size:18px;font-weight:800;letter-spacing:.10em;color:var(--soft)">HEATMAP · WATERFALL</span>
+        <span style="font-size:18px;font-weight:700;color:var(--accent-text)">VISUAL GRAMMAR</span>
+      </div>
+      <svg aria-hidden="true" width="560" height="400" viewBox="0 0 560 400" style="width:100%;height:auto">
+        <!-- 히트맵 띠 -->
+        <g transform="translate(24,18)">
+          <rect x="0" y="0" width="92" height="52" rx="6" fill="var(--blue-soft)"/>
+          <rect x="104" y="0" width="92" height="52" rx="6" fill="var(--blue)" opacity="0.55"/>
+          <rect x="208" y="0" width="92" height="52" rx="6" fill="var(--accent)"/>
+          <rect x="312" y="0" width="92" height="52" rx="6" fill="var(--blue)" opacity="0.35"/>
+          <rect x="416" y="0" width="92" height="52" rx="6" fill="var(--paper)" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="5 5"/>
+        </g>
+        <!-- 워터폴 -->
+        <path d="M24 336 H536" stroke="var(--ink)" stroke-width="2" opacity=".35"/>
+        <rect x="44" y="150" width="88" height="186" rx="6" fill="var(--blue)"/>
+        <rect x="168" y="150" width="88" height="84" rx="6" fill="var(--accent)"/>
+        <rect x="292" y="210" width="88" height="60" rx="6" fill="var(--blue)" opacity="0.55"/>
+        <rect x="416" y="210" width="88" height="126" rx="6" fill="var(--ink)"/>
+        <path d="M132 150 H168 M256 234 H292 M380 210 H416" stroke="var(--line)" stroke-width="2" stroke-dasharray="4 6" fill="none"/>
+        <text x="280" y="384" text-anchor="middle" style="font-size:21px;font-weight:700;fill:var(--soft)">읽는 법은 배울 수 있다 — 워터폴과 히트맵</text>
+      </svg>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:40px;padding-top:26px;border-top:1px solid color-mix(in srgb,var(--ink) 14%,transparent)">
+    <div style="display:flex;flex-direction:column;gap:4px"><span style="font-size:18px;font-weight:700;color:var(--soft)">과정</span><b style="font-size:23px;font-weight:700;color:var(--ink)">데이터 해석 · 차트 킷</b></div>
+    <div style="display:flex;flex-direction:column;gap:4px"><span style="font-size:18px;font-weight:700;color:var(--soft)">대상</span><b style="font-size:23px;font-weight:700;color:var(--ink)">기획 · 분석 실무자</b></div>
+    <div style="display:flex;flex-direction:column;gap:4px"><span style="font-size:18px;font-weight:700;color:var(--soft)">비고</span><b style="font-size:23px;font-weight:700;color:var(--ink)">차트 킷 시제품</b></div>
+  </div>
+  <aside class="notes">표지 장식이 오늘 배울 두 친구다 — 아래는 워터폴(뜬 막대가 증감), 위 격자가 히트맵(농도가 값). 이 덱 자체가 실증이다: 차트 장 두 개는 컨설팅 차트 생성기가 모델에서 굽고, 나머지는 교육 덱 조각이다. 오늘 목표 한 줄 — "보고서 차트를 축·값·해석 세 칸으로 읽는다".</aside>
 </section>

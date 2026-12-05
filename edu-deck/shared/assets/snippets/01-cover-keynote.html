@@ -1,0 +1,25 @@
+<!--
+  아키타입 cover (변형: keynote)
+  언제: 다크 키노트·컨퍼런스·대강당 발표용 정통 PPT 표지. 군더더기 도형 없이 깊은 다크 지면 위에
+    단일 액센트 태그, 묵직한 대형 제목, 차분한 부제와 하단 발표자·일자 1줄만 배치한다.
+  단계: 단계 없음
+  쓰는 법: 필요한 section 하나만 복사해 덱 src/NN-이름.html 로 저장하고 겹꺾쇠 자리표시를 모두 실제 내용으로 바꾼다.
+  자리표시 안의 ≤N자 는 이 배치에서 넘치지 않는 최대 글자 수다(공백 포함). 항목 수를 바꾸면 check_deck.py 로 넘침을 확인한다.
+  배치 설명: references/layouts.md · 클래스: references/classes.md
+-->
+<section class="slide cx" data-archetype="cover" data-variant="keynote" id="cover-keynote" style="padding:112px 144px 92px;background:var(--ink);background-image:radial-gradient(62% 52% at 50% 34%,color-mix(in srgb,var(--blue) 18%,transparent) 0%,transparent 72%);color:var(--paper);justify-content:space-between">
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <p class="cx-eyebrow" style="font-size:23px;font-weight:700;letter-spacing:.12em;color:var(--accent-light)">«키노트 분류 ≤12자»</p>
+    <span style="font-size:21px;font-weight:600;color:var(--muted);letter-spacing:.06em">«연번·트랙 ≤12자»</span>
+  </div>
+  <div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:36px;margin:auto;max-width:1420px">
+    <span style="display:inline-flex;align-items:center;gap:10px;padding:10px 26px;border-radius:999px;background:color-mix(in srgb,var(--paper) 8%,transparent);border:1px solid color-mix(in srgb,var(--paper) 18%,transparent);font-size:23px;font-weight:700;color:var(--accent-light)">«핵심 키워드 한 줄 ≤20자»</span>
+    <h1 class="cx-title" style="font-size:116px;line-height:1.12;letter-spacing:-.04em;font-weight:800;color:var(--paper);min-height:140px"><span data-text="«표지 제목 ≤12자»" id="cx-typed" data-fx="scatter-gather"></span><span class="cx-caret" style="height:98px;background:var(--accent-light)"></span></h1>
+    <p class="cx-sub" style="font-size:36px;line-height:1.5;color:var(--muted);font-weight:400;max-width:1080px">«부제 한 문장 — 청중이 오늘 가져갈 핵심 관점 ≤30자»</p>
+  </div>
+  <div style="display:flex;justify-content:space-between;align-items:center;padding-top:26px;border-top:1px solid color-mix(in srgb,var(--paper) 14%,transparent);font-size:23px;color:var(--muted)">
+    <span style="font-weight:700;color:var(--paper)">«발표자 · 소속 ≤20자»</span>
+    <span>«YYYY. MM. DD ≤15자»</span>
+  </div>
+  <aside class="notes">다크 키노트 표지로 청중의 시선을 중앙 제목에 모으며 세션을 엽니다. «발표자 노트 보충 ≤180자» 오늘 이야기의 핵심 질문을 한 문장으로 던진 뒤 다음 장으로 전환합니다.</aside>
+</section>

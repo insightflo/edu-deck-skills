@@ -1,0 +1,32 @@
+<!--
+  아키타입 cover (변형: band)
+  언제: 상하 컬러 밴드 분할 정통 PPT 표지. 상단 순백 영역에 굵직한 제목, 중앙 액센트 구분선,
+    하단 다크 슬레이트 앵커 밴드에 부제와 발표자·일자 정보를 안정감 있게 배치한다.
+  단계: 단계 없음
+  쓰는 법: 필요한 section 하나만 복사해 덱 src/NN-이름.html 로 저장하고 겹꺾쇠 자리표시를 모두 실제 내용으로 바꾼다.
+  자리표시 안의 ≤N자 는 이 배치에서 넘치지 않는 최대 글자 수다(공백 포함). 항목 수를 바꾸면 check_deck.py 로 넘침을 확인한다.
+  배치 설명: references/layouts.md · 클래스: references/classes.md
+-->
+<section class="slide cx" data-archetype="cover" data-variant="band" id="cover-band" style="padding:0;gap:0;background:var(--paper);color:var(--ink)">
+  <div style="flex:1;width:100%;height:100%;display:grid;grid-template-rows:640px 8px 432px">
+  <div style="padding:104px 136px 64px;display:flex;flex-direction:column;justify-content:space-between;background:var(--paper)">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <p class="cx-eyebrow" style="font-size:24px;font-weight:800;letter-spacing:.10em;color:var(--accent-text)">«교육 이름 ≤12자»</p>
+      <span style="font-size:22px;font-weight:700;color:var(--soft)">«연번·과정코드 ≤12자»</span>
+    </div>
+    <h1 class="cx-title" style="font-size:108px;line-height:1.12;letter-spacing:-.035em;font-weight:800;color:var(--ink);min-height:132px;max-width:1520px"><span data-text="«표지 제목 ≤14자»" id="cx-typed" data-fx="scatter-gather"></span><span class="cx-caret" style="height:92px;background:var(--accent)"></span></h1>
+  </div>
+  <div aria-hidden="true" style="background:var(--accent)"></div>
+  <div style="padding:64px 136px 84px;background:var(--ink);color:var(--paper);display:flex;flex-direction:column;justify-content:space-between">
+    <p class="cx-sub" style="font-size:36px;line-height:1.48;color:var(--light);font-weight:500;max-width:1260px">«부제 한 문장 — 오늘 과정이 해결하는 문제와 핵심 범위 ≤32자»</p>
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;padding-top:24px;border-top:1px solid color-mix(in srgb,var(--paper) 16%,transparent)">
+      <div style="display:flex;gap:56px">
+        <div style="display:flex;flex-direction:column;gap:4px"><span style="font-size:18px;font-weight:700;color:var(--muted)">발표 · 주관</span><b style="font-size:24px;font-weight:700;color:var(--paper)">«발표자 · 부서 ≤16자»</b></div>
+        <div style="display:flex;flex-direction:column;gap:4px"><span style="font-size:18px;font-weight:700;color:var(--muted)">대상</span><b style="font-size:24px;font-weight:700;color:var(--paper)">«대상 청중 ≤16자»</b></div>
+      </div>
+      <span style="font-size:23px;font-weight:600;color:var(--accent-light)">«YYYY. MM. DD ≤15자»</span>
+    </div>
+  </div>
+  </div>
+  <aside class="notes">상단 흰 지면의 제목과 하단 다크 밴드의 과정 안내를 통해 발표의 성격과 범위를 명확히 알립니다. «발표자 노트 보충 ≤180자» 간단히 진행 순서를 소개하고 다음 장으로 이동합니다.</aside>
+</section>

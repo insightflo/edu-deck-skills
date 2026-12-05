@@ -1,45 +1,36 @@
 /* ============================================================
-   themes.css — legacy 경로 이름있는 팔레트 테마(색+스코프 시각 표정) + 비색 토큰
+   themes.css — legacy 경로 이름있는 팔레트 테마(정통 PPT 뉴트럴 지면 + 단일 주색 톤온톤)
    ------------------------------------------------------------
    deck.json 의 "theme" 키가 덱 요소에 data-theme="<id>" 를 붙인다.
    classic 은 기본 :root(tokens.css) 그대로라 블록이 없다 — 속성을
-   넣지 않은 덱은 한 글자도 바뀌지 않는다.
+   넣지 않은 덱은 기본 PPT 팔레트를 따른다.
 
-   [계약]
-   - 각 블록은 의미 색 역할 15종을 전부 정의한다(일부만 덮으면
-     매트릭스 대비 조합이 깨진다): ink paper light soft line accent
-     accent-text accent-light blue blue-text blue-soft success
-     danger muted chip.
-   - 대비는 check_deck.py --contrast-matrix 가 'theme:<id>' 행으로
-     14조를 검증한다. 기준은 기본과 같다(본문 4.5, 큰글·UI 3.0).
-   - 15개 의미 색 역할은 순수 hex 토큰으로 유지하고, 무대·카드·타이포 표정은
-     각 테마 id 스코프 선택자로만 덮어쓴다. 비색 토큰(반경 r1~3 · 모션 m1~4 · 간격
-     s* · 튐 e-spring)은 tone_router.py THEMES[id].shape 축값의
-     lerp 결과다 — 각 블록 주석의 shape 는 그 입력이다.
-     lerp 공식: r1 2+12x, r2 8+16x, r3 12+24x | m1 80+140x,
-     m2 180+240x, m3 300+400x, m4 500+600x | s* 기본×(0.75+0.5x)
-     | e-spring 두 번째 값 1.05+0.45x.
-   - 시리즈에서는 .deck[data-theme] 가 편 요소에 붙어 같은 블록이
-     그 편 안으로만 상속된다.
+   [배색 공식 — 정통 PPT 85 / 10 / 5]
+   - 라이트 14종은 모두 순백/극미세 뉴트럴 지면(--paper/--light)을 유지해
+     파스텔 배경 느낌을 없앤다.
+   - 테마 정체성은 단일 주색(--accent)과 그에 어우러지는 차분한 슬레이트
+     보조색(--blue)으로만 구분한다(보색 50:50 충돌 배제).
+   - 각 블록은 의미 색 역할 15종을 전부 정의하며 check_deck.py --contrast-matrix
+     전수 검증을 통과한다.
    ============================================================ */
 
-/* ocean — 차분한 청록. 기술·원리 계열. shape: round .55 / motion .45 / density .5 / spring .5 */
+/* ocean — 딥 틸. 기술·원리 계열. shape: round .55 / motion .45 / density .5 / spring .5 */
 [data-theme="ocean"]{
-  --ink:#0d2229; --paper:#ffffff; --light:#e8f4f6; --soft:#35525c; --line:#7a9aa3;
-  --accent:#0b7285; --accent-text:#085968; --accent-light:#7ad0dc;
-  --blue:#226f94; --blue-text:#1a5876; --blue-soft:#d9edf5;
-  --success:#1d7048; --danger:#a62b25; --muted:#bedde2; --chip:#d7ebee;
+  --ink:#122026; --paper:#ffffff; --light:#f5f8f9; --soft:#475860; --line:#798b93;
+  --accent:#0b7285; --accent-text:#085766; --accent-light:#7ad0dc;
+  --blue:#476775; --blue-text:#34505c; --blue-soft:#edf3f5;
+  --success:#166e46; --danger:#b02a2e; --muted:#c8d5da; --chip:#e9f1f3;
   --r1:9px; --r2:17px; --r3:25px;
   --m1:143ms; --m2:288ms; --m3:480ms; --m4:770ms;
   --e-spring:cubic-bezier(.34,1.28,.64,1);
 }
 
-/* cobalt — 정돈된 짙은 파랑. 격식·분석 계열. shape: .15/.35/.25/.2 */
+/* cobalt — 이그제큐티브 코발트. 격식·전략·분석 계열. shape: .15/.35/.25/.2 */
 [data-theme="cobalt"]{
-  --ink:#111c33; --paper:#ffffff; --light:#edf2fb; --soft:#3c4966; --line:#7285aa;
-  --accent:#2148c8; --accent-text:#19389e; --accent-light:#9bb4f8;
-  --blue:#146f9f; --blue-text:#0f587f; --blue-soft:#dceaf7;
-  --success:#1e6a45; --danger:#a62531; --muted:#c0cbe4; --chip:#dfe6f5;
+  --ink:#11192c; --paper:#ffffff; --light:#f5f7fa; --soft:#465166; --line:#768399;
+  --accent:#1e4ed8; --accent-text:#173ea8; --accent-light:#9bb6f8;
+  --blue:#4a5d7a; --blue-text:#364761; --blue-soft:#eef2f7;
+  --success:#166c44; --danger:#b02632; --muted:#c9d2e0; --chip:#ebeff6;
   --r1:4px; --r2:10px; --r3:16px;
   --m1:129ms; --m2:264ms; --m3:440ms; --m4:710ms;
   --e-spring:cubic-bezier(.34,1.14,.64,1);
@@ -47,23 +38,23 @@
   --s8:56px; --s10:70px; --s16:112px;
 }
 
-/* forest — 자연 녹. 환경·성장 계열. shape: .7/.55/.5/.6 */
+/* forest — 보태니컬 포레스트. 환경·성장·ESG 계열. shape: .7/.55/.5/.6 */
 [data-theme="forest"]{
-  --ink:#132419; --paper:#fcfdfb; --light:#e9f2ea; --soft:#3e5344; --line:#748a79;
-  --accent:#1f6f43; --accent-text:#175634; --accent-light:#8fd1a8;
-  --blue:#2c6f73; --blue-text:#22585c; --blue-soft:#dcebe6;
-  --success:#1f6c3e; --danger:#9e2d24; --muted:#bdd7c2; --chip:#d7e9d9;
+  --ink:#142119; --paper:#ffffff; --light:#f6f8f6; --soft:#49594e; --line:#78887d;
+  --accent:#1b6e42; --accent-text:#145432; --accent-light:#8cd1a7;
+  --blue:#4a635a; --blue-text:#364d45; --blue-soft:#eef3f0;
+  --success:#196a3f; --danger:#a82d26; --muted:#cbd6ce; --chip:#ebf1ec;
   --r1:10px; --r2:19px; --r3:29px;
   --m1:157ms; --m2:312ms; --m3:520ms; --m4:830ms;
   --e-spring:cubic-bezier(.34,1.32,.64,1);
 }
 
-/* solar — 뜨거운 주황. 현장·안전·활동 계열. shape: .85/.75/.85/.9 */
+/* solar — 딥 앰버. 현장·안전·활동 계열. shape: .85/.75/.85/.9 */
 [data-theme="solar"]{
-  --ink:#261a0e; --paper:#fffdf8; --light:#fbf0dc; --soft:#5d4a34; --line:#967c57;
-  --accent:#c8520a; --accent-text:#9c3e06; --accent-light:#f7b972;
-  --blue:#356f8c; --blue-text:#2a5871; --blue-soft:#e4edf0;
-  --success:#286a3e; --danger:#a52c21; --muted:#e0c9a2; --chip:#f2dfbd;
+  --ink:#221a12; --paper:#ffffff; --light:#f8f7f4; --soft:#594e42; --line:#8b7f72;
+  --accent:#c8520a; --accent-text:#993d05; --accent-light:#f5b772;
+  --blue:#54626e; --blue-text:#3f4d59; --blue-soft:#eff1f3;
+  --success:#1e6a40; --danger:#ad2c22; --muted:#d9d2c7; --chip:#f1eee8;
   --r1:12px; --r2:22px; --r3:32px;
   --m1:185ms; --m2:360ms; --m3:600ms; --m4:950ms;
   --e-spring:cubic-bezier(.34,1.46,.64,1);
@@ -71,23 +62,23 @@
   --s8:75px; --s10:94px; --s16:150px;
 }
 
-/* berry — 선명한 자주. 사례·고객·서비스 계열. shape: .75/.65/.5/.8 */
+/* berry — 버건디 와인. 사례·고객·브랜드 계열. shape: .75/.65/.5/.8 */
 [data-theme="berry"]{
-  --ink:#291322; --paper:#fffbfc; --light:#f7e8ef; --soft:#5a4354; --line:#9b7288;
-  --accent:#b0235f; --accent-text:#8a1a4a; --accent-light:#f29ec0;
-  --blue:#5c5198; --blue-text:#49407a; --blue-soft:#e8e4f5;
-  --success:#286445; --danger:#a62631; --muted:#e0bdd0; --chip:#f1d8e4;
+  --ink:#24151e; --paper:#ffffff; --light:#f8f6f7; --soft:#584952; --line:#8c7b85;
+  --accent:#a82259; --accent-text:#821743; --accent-light:#f09ec0;
+  --blue:#5c566e; --blue-text:#464157; --blue-soft:#f1eff5;
+  --success:#1e6644; --danger:#ad2632; --muted:#d9cdd4; --chip:#f1ebee;
   --r1:11px; --r2:20px; --r3:30px;
   --m1:171ms; --m2:336ms; --m3:560ms; --m4:890ms;
   --e-spring:cubic-bezier(.34,1.41,.64,1);
 }
 
-/* cocoa — 따뜻한 갈색. 실무·경험 계열. shape: .3/.4/.85/.3 */
+/* cocoa — 웜 에스프레소 브론즈. 실무·아카이브 계열. shape: .3/.4/.85/.3 */
 [data-theme="cocoa"]{
-  --ink:#261911; --paper:#fdfaf5; --light:#f2e7d8; --soft:#594a3a; --line:#927156;
-  --accent:#964419; --accent-text:#753310; --accent-light:#e5a97a;
-  --blue:#4f627b; --blue-text:#3f4f63; --blue-soft:#e6e8e6;
-  --success:#2a6140; --danger:#9d2e23; --muted:#d6bd9e; --chip:#ead8c0;
+  --ink:#231b15; --paper:#ffffff; --light:#f7f6f3; --soft:#594e45; --line:#8a7d72;
+  --accent:#92451c; --accent-text:#703312; --accent-light:#e5ab7d;
+  --blue:#54606b; --blue-text:#3f4b56; --blue-soft:#eef0f2;
+  --success:#216441; --danger:#a62d24; --muted:#d6cfc7; --chip:#efece7;
   --r1:6px; --r2:13px; --r3:19px;
   --m1:136ms; --m2:276ms; --m3:460ms; --m4:740ms;
   --e-spring:cubic-bezier(.34,1.19,.64,1);
@@ -95,12 +86,12 @@
   --s8:75px; --s10:94px; --s16:150px;
 }
 
-/* graphite — 중성 회청. 규정·절차 계열(빽빽한 배치). shape: .2/.3/.15/.15 */
+/* graphite — 중성 슬레이트. 규정·절차·엔지니어링 계열. shape: .2/.3/.15/.15 */
 [data-theme="graphite"]{
-  --ink:#171c22; --paper:#ffffff; --light:#eceff3; --soft:#48545f; --line:#6f8091;
-  --accent:#37516d; --accent-text:#293e54; --accent-light:#a3bdd6;
-  --blue:#2f5d88; --blue-text:#254a6c; --blue-soft:#dfe9f2;
-  --success:#256244; --danger:#a32a28; --muted:#bdc9d3; --chip:#dfe5eb;
+  --ink:#171c22; --paper:#ffffff; --light:#f5f6f8; --soft:#4a5562; --line:#768290;
+  --accent:#334e6b; --accent-text:#243a52; --accent-light:#a3bdd6;
+  --blue:#526478; --blue-text:#3d4e61; --blue-soft:#edf1f5;
+  --success:#1b6643; --danger:#a82a2a; --muted:#cbd3dc; --chip:#ebeff3;
   --r1:4px; --r2:11px; --r3:17px;
   --m1:122ms; --m2:252ms; --m3:420ms; --m4:680ms;
   --e-spring:cubic-bezier(.34,1.12,.64,1);
@@ -108,12 +99,12 @@
   --s8:53px; --s10:66px; --s16:106px;
 }
 
-/* midnight — 어두운 화면. 야간·집중·격식 계열. shape: .4/.5/.85/.4 */
+/* midnight — 딥 네이비 키노트. 다크 발표·임원·야간 계열. shape: .4/.5/.85/.4 */
 [data-theme="midnight"]{
   --ink:#f0f4fa; --paper:#162033; --light:#0d131f; --soft:#aebdd0; --line:#6f829a;
   --accent:#e2a84b; --accent-text:#f0bc68; --accent-light:#7a561a;
-  --blue:#6aa4e8; --blue-text:#9cc4f5; --blue-soft:#1e2e47;
-  --success:#73c995; --danger:#ec8c7f; --muted:#3c4a5e; --chip:#263349;
+  --blue:#7ea3cc; --blue-text:#a9c5e6; --blue-soft:#1e2c42;
+  --success:#73c995; --danger:#ec8c7f; --muted:#3c4a5e; --chip:#243146;
   --r1:7px; --r2:14px; --r3:22px;
   --m1:150ms; --m2:300ms; --m3:500ms; --m4:800ms;
   --e-spring:cubic-bezier(.34,1.23,.64,1);
@@ -122,18 +113,16 @@
 }
 
 /* ============================================================
-   신규 8종 (2026-11-12) — 장르 확장. 값은 전부 이 저장소에서
-   새로 설계했다(workspace/absorb 원본 테마 값과 무관).
+   신규 8종 (2026-11-12) — 장르 확장. 순백/극미세 뉴트럴 지면 + 단일 주색.
    mono · brick · honey · mint · violet · coral · olive · espresso
    ============================================================ */
 
-/* mono — 무채색 인쇄물. 규정·문서·활동지 계열. shape: .1/.25/.2/.1
-   회색은 순수 R=G=B 대신 스톤(웜) 편차를 둔다 — all-themes 원본 헥스 비겹침. */
+/* mono — 무채색 스위스 인쇄물. 규정·문서·보고서 계열. shape: .1/.25/.2/.1 */
 [data-theme="mono"]{
-  --ink:#201f1d; --paper:#fcfcf8; --light:#f0f0ea; --soft:#4d4c49; --line:#78766f;
-  --accent:#54524e; --accent-text:#3c3a37; --accent-light:#bab8b2;
-  --blue:#413f3b; --blue-text:#302f2c; --blue-soft:#e8e6e0;
-  --success:#2c5a40; --danger:#8e2523; --muted:#cbc9c2; --chip:#e2e2dc;
+  --ink:#1d1d1b; --paper:#fefefe; --light:#f6f6f4; --soft:#50504d; --line:#7d7d78;
+  --accent:#444440; --accent-text:#2d2d2a; --accent-light:#babab4;
+  --blue:#5c5c57; --blue-text:#42423e; --blue-soft:#f0f0ed;
+  --success:#206342; --danger:#a02624; --muted:#cfcfc9; --chip:#ededeb;
   --r1:3px; --r2:10px; --r3:14px;
   --m1:115ms; --m2:240ms; --m3:400ms; --m4:650ms;
   --e-spring:cubic-bezier(.34,1.1,.64,1);
@@ -143,10 +132,10 @@
 
 /* brick — 테라코타 웜 에디토리얼. 인문·역사·독서 계열. shape: .25/.4/.6/.3 */
 [data-theme="brick"]{
-  --ink:#2e211a; --paper:#faf3ea; --light:#f2e7d9; --soft:#5d4e42; --line:#8a7a6b;
-  --accent:#b14d2e; --accent-text:#8e3c22; --accent-light:#e8a782;
-  --blue:#4e6478; --blue-text:#3d5064; --blue-soft:#e4e8ec;
-  --success:#2e5e42; --danger:#a12624; --muted:#d4c4b2; --chip:#eadfd0;
+  --ink:#261d18; --paper:#fefdfb; --light:#f7f5f2; --soft:#584d46; --line:#8a7d74;
+  --accent:#b1492a; --accent-text:#8a351c; --accent-light:#e8a782;
+  --blue:#54626f; --blue-text:#3f4d59; --blue-soft:#eff1f3;
+  --success:#226443; --danger:#a62624; --muted:#d5cdc5; --chip:#f0ece7;
   --r1:5px; --r2:12px; --r3:18px;
   --m1:136ms; --m2:276ms; --m3:460ms; --m4:740ms;
   --e-spring:cubic-bezier(.34,1.19,.64,1);
@@ -154,23 +143,23 @@
   --s8:67px; --s10:84px; --s16:134px;
 }
 
-/* honey — 머스터드 앰버. 레트로·친근·안내 계열. shape: .5/.55/.5/.6 */
+/* honey — 머스터드 골드. 안내·리테일·브랜드 계열. shape: .5/.55/.5/.6 */
 [data-theme="honey"]{
-  --ink:#2d2413; --paper:#fdf8e9; --light:#f5ebd2; --soft:#5f5339; --line:#8d8062;
-  --accent:#a96e08; --accent-text:#7d5205; --accent-light:#eec26a;
-  --blue:#4a6a80; --blue-text:#3a5568; --blue-soft:#e8ecdf;
-  --success:#2c5a3a; --danger:#9e2722; --muted:#d8cba8; --chip:#eee4c8;
+  --ink:#251f14; --paper:#fefefd; --light:#f8f6f1; --soft:#595140; --line:#8b816e;
+  --accent:#a66b08; --accent-text:#7a4e04; --accent-light:#edc26a;
+  --blue:#52616e; --blue-text:#3d4c59; --blue-soft:#eff1f3;
+  --success:#22643f; --danger:#a32722; --muted:#d8d1c2; --chip:#f1ede4;
   --r1:8px; --r2:16px; --r3:24px;
   --m1:157ms; --m2:312ms; --m3:520ms; --m4:830ms;
   --e-spring:cubic-bezier(.34,1.32,.64,1);
 }
 
-/* mint — 파스텔 민트. 초등·건강·새싹 계열. shape: .8/.7/.6/.8 */
+/* mint — 에메랄드 민트. 헬스·교육·프로덕트 계열. shape: .8/.7/.6/.8 */
 [data-theme="mint"]{
-  --ink:#152821; --paper:#f1faf4; --light:#dff0e4; --soft:#40594c; --line:#6e8a7c;
-  --accent:#159169; --accent-text:#0f7051; --accent-light:#8fd8bb;
-  --blue:#3a6f9e; --blue-text:#2b5a7e; --blue-soft:#dcedf2;
-  --success:#1e6b3f; --danger:#a12624; --muted:#bcd8c9; --chip:#d6e9dd;
+  --ink:#14221d; --paper:#fdfefd; --light:#f5f8f7; --soft:#465952; --line:#758a82;
+  --accent:#0f845f; --accent-text:#0a6649; --accent-light:#8ad6b8;
+  --blue:#4a6369; --blue-text:#364d54; --blue-soft:#edf3f4;
+  --success:#186b40; --danger:#a62624; --muted:#c8d6d0; --chip:#eaf1ee;
   --r1:12px; --r2:21px; --r3:31px;
   --m1:178ms; --m2:348ms; --m3:580ms; --m4:920ms;
   --e-spring:cubic-bezier(.34,1.41,.64,1);
@@ -178,35 +167,34 @@
   --s8:67px; --s10:84px; --s16:134px;
 }
 
-/* violet — 차분한 보라. 창의·예술·진로 계열. shape: .6/.5/.5/.6 */
+/* violet — 인디고 바이올렛. 창의·AI·디자인 계열. shape: .6/.5/.5/.6 */
 [data-theme="violet"]{
-  --ink:#251d31; --paper:#f8f5fc; --light:#ece4f4; --soft:#554a66; --line:#7e7294;
-  --accent:#6f47a8; --accent-text:#583688; --accent-light:#c3a4e8;
-  --blue:#45598f; --blue-text:#374873; --blue-soft:#e3e6f2;
-  --success:#296045; --danger:#a12624; --muted:#cec4dc; --chip:#e4dbf0;
+  --ink:#1f1929; --paper:#fdfdfe; --light:#f6f5f9; --soft:#50485e; --line:#817891;
+  --accent:#6941a8; --accent-text:#503084; --accent-light:#c3a4e8;
+  --blue:#515a78; --blue-text:#3d4661; --blue-soft:#eff0f6;
+  --success:#1e6645; --danger:#a62624; --muted:#d1ccdc; --chip:#eeebf4;
   --r1:9px; --r2:18px; --r3:26px;
   --m1:150ms; --m2:300ms; --m3:500ms; --m4:800ms;
   --e-spring:cubic-bezier(.34,1.32,.64,1);
 }
 
-/* coral — 로즈 코랄. 응대·소통·온보딩 계열. shape: .7/.6/.5/.7
-   주색 H≈352°(로즈-살몬) — brick(H≈14°)과 ΔH≈22° 로 난색 축에서 분리. */
+/* coral — 로즈 코랄. 온보딩·소통·HR 계열. shape: .7/.6/.5/.7 */
 [data-theme="coral"]{
-  --ink:#321c1c; --paper:#fdf3f1; --light:#f8e3de; --soft:#6a4a48; --line:#96736e;
-  --accent:#c24455; --accent-text:#9a3040; --accent-light:#f0a3ae;
-  --blue:#4d6b84; --blue-text:#3c566b; --blue-soft:#eae9e4;
-  --success:#2c5e40; --danger:#a12624; --muted:#dfc4c0; --chip:#f4dcd6;
+  --ink:#291a1b; --paper:#fefdfd; --light:#f8f5f5; --soft:#5e4c4d; --line:#917b7c;
+  --accent:#be3e50; --accent-text:#942c3b; --accent-light:#f0a3ae;
+  --blue:#54606e; --blue-text:#3f4b59; --blue-soft:#eff1f3;
+  --success:#216441; --danger:#a62624; --muted:#dacdcd; --chip:#f2ebeb;
   --r1:10px; --r2:19px; --r3:29px;
   --m1:164ms; --m2:324ms; --m3:540ms; --m4:860ms;
   --e-spring:cubic-bezier(.34,1.37,.64,1);
 }
 
-/* olive — 잦아든 올리브. 야외·환경·매뉴얼 계열. shape: .45/.45/.6/.45 */
+/* olive — 딥 올리브. 아웃도어·리서치·매뉴얼 계열. shape: .45/.45/.6/.45 */
 [data-theme="olive"]{
-  --ink:#252a16; --paper:#f7f6ea; --light:#ebe9d6; --soft:#565c3e; --line:#82876a;
-  --accent:#6c7a20; --accent-text:#54600f; --accent-light:#c4cf7d;
-  --blue:#4a6b62; --blue-text:#3b564c; --blue-soft:#e3e8da;
-  --success:#29603a; --danger:#a12624; --muted:#cfccb0; --chip:#e5e3cc;
+  --ink:#1f2316; --paper:#fdfdfb; --light:#f6f6f2; --soft:#515642; --line:#81866f;
+  --accent:#5f6e1c; --accent-text:#48540f; --accent-light:#c2cd7b;
+  --blue:#4e5f5a; --blue-text:#3a4a45; --blue-soft:#eef1ef;
+  --success:#21643c; --danger:#a62624; --muted:#d0d1c2; --chip:#eeefe7;
   --r1:7px; --r2:15px; --r3:23px;
   --m1:143ms; --m2:288ms; --m3:480ms; --m4:770ms;
   --e-spring:cubic-bezier(.34,1.25,.64,1);
@@ -214,12 +202,12 @@
   --s8:67px; --s10:84px; --s16:134px;
 }
 
-/* espresso — 어두운 카페. 야간·감성·시사 계열. shape: .4/.5/.85/.4 */
+/* espresso — 다크 에스프레소. 키노트·인문·야간 계열. shape: .4/.5/.85/.4 */
 [data-theme="espresso"]{
-  --ink:#efe5d8; --paper:#241b14; --light:#1a130e; --soft:#b3a393; --line:#7d6c5c;
-  --accent:#d99a52; --accent-text:#d9a868; --accent-light:#7a5527;
-  --blue:#7ba4c0; --blue-text:#a2c4da; --blue-soft:#38302a;
-  --success:#7cb98d; --danger:#df8378; --muted:#54463a; --chip:#3d322a;
+  --ink:#f0e7db; --paper:#211a14; --light:#17120e; --soft:#b6a797; --line:#7f6e5e;
+  --accent:#d99a52; --accent-text:#e4ad6b; --accent-light:#7a5527;
+  --blue:#89a5b8; --blue-text:#acc3d4; --blue-soft:#2e2721;
+  --success:#7cb98d; --danger:#df8378; --muted:#54473c; --chip:#362d26;
   --r1:7px; --r2:14px; --r3:22px;
   --m1:150ms; --m2:300ms; --m3:500ms; --m4:800ms;
   --e-spring:cubic-bezier(.34,1.23,.64,1);
@@ -228,279 +216,138 @@
 }
 
 /* ============================================================
-   기본 8종 시각 표정(2026-11-25) — 색 토큰은 위 블록이 그대로 맡고,
-   아래 규칙은 각 테마 id 아래 무대·카드·헤더·콜아웃만 덮어쓴다.
-   .dark/.cx/.pack 전면 장의 고유 배경은 건드리지 않는다.
+   정통 PPT 마스터 표정 (2026-12-06 개편)
+   - 라이트 14종: 순백/극미세 뉴트럴 지면 유지, 장식 배경 패턴(점·노트선·
+     원형 글로우) 제거 → 상단/좌측 정갈한 액센트 라인 + 서체·곡률로 개성 분화.
+   - 다크 2종(midnight·espresso): 깊고 정갈한 다크 키노트 캔버스.
    ============================================================ */
 
-/* ocean — 딥 틸 클린 테크 · 글래스 그리드 */
+/* ocean — 클린 딥 틸 · 테크 키노트 */
 [data-theme="ocean"] .slide:not(.dark):not(.cx):not(.pack){
-  background-color:#f4f9fa;
+  background-color:var(--paper);
   box-shadow:inset 0 4px 0 var(--accent);
 }
-[data-theme="ocean"] .slide:not(.dark):not(.cx):not(.pack)::before{
-  content:"";
-  background:radial-gradient(rgba(11,114,133,.10) 1.2px,transparent 1.4px);
-  background-size:28px 28px;
-}
-[data-theme="ocean"] .card,
-[data-theme="ocean"] .sk-card,
-[data-theme="ocean"] .rm-node{
-  border-radius:18px;
-  border:1px solid transparent;
-  box-shadow:0 0 0 1px rgba(11,114,133,.10),0 10px 26px -6px rgba(11,114,133,.10);
-}
-[data-theme="ocean"] .eyebrow{
-  align-self:flex-start;
-  background:var(--chip);
-  padding:5px 16px;
-  border-radius:999px;
-  color:var(--accent-text);
-}
-[data-theme="ocean"] .eyebrow::before{display:none}
-[data-theme="ocean"] .callout{
-  border-radius:16px;
-  border-left:4px solid var(--accent-light);
-  box-shadow:0 12px 28px -6px rgba(11,114,133,.16);
-}
+[data-theme="ocean"] .eyebrow{color:var(--accent-text)}
+[data-theme="ocean"] .eyebrow::before{background:var(--accent)}
 
-/* cobalt — 스위스 그리드 · 아키텍처 매거진 */
+/* cobalt — 스위스 이그제큐티브 · 보드룸 리포트 */
 [data-theme="cobalt"] .slide:not(.dark):not(.cx):not(.pack){
-  background-color:#f8faff;
-  box-shadow:inset 6px 0 0 var(--accent);
+  background-color:var(--paper);
+  box-shadow:inset 5px 0 0 var(--accent);
 }
 [data-theme="cobalt"] .card,
 [data-theme="cobalt"] .sk-card,
 [data-theme="cobalt"] .rm-node{
-  border:1px solid rgba(17,28,51,.14);
-  border-top:3px solid var(--accent);
-  border-radius:6px;
-  box-shadow:0 4px 14px -4px rgba(17,28,51,.08);
+  border-radius:8px;
+  border-top:2.5px solid var(--accent);
 }
-[data-theme="cobalt"] .eyebrow{
-  color:var(--accent-text);
-  letter-spacing:.14em;
-}
-[data-theme="cobalt"] .eyebrow::before{
-  width:22px;height:3px;border-radius:0;
-  background:var(--accent);margin-right:12px;
-}
-[data-theme="cobalt"] .title,
-[data-theme="cobalt"] .big{font-weight:800;letter-spacing:-.035em}
-[data-theme="cobalt"] .callout{
-  background:var(--ink);
-  color:var(--light);
-  border-radius:6px;
-  border-left:4px solid var(--accent-light);
-  box-shadow:none;
-}
+[data-theme="cobalt"] .eyebrow{color:var(--accent-text);letter-spacing:.12em}
+[data-theme="cobalt"] .eyebrow::before{width:22px;height:2.5px;border-radius:0;background:var(--accent)}
 
-/* forest — 보태니컬 페이퍼 · 내추럴 에디토리얼 */
+/* forest — 내추럴 에디토리얼 · 세리프 제목 */
 [data-theme="forest"] .slide:not(.dark):not(.cx):not(.pack){
-  background-color:#f7f8f5;
-}
-[data-theme="forest"] .slide:not(.dark):not(.cx):not(.pack)::before{
-  content:"";
-  background:radial-gradient(circle at 88% 12%,rgba(31,111,67,.08),transparent 46%);
+  background-color:var(--paper);
+  box-shadow:inset 0 3px 0 var(--accent);
 }
 [data-theme="forest"] .title,
 [data-theme="forest"] .big{
   font-family:'Gowun Batang','AppleMyungjo','NanumMyeongjo',serif;
   letter-spacing:-.02em;
 }
-[data-theme="forest"] .card,
-[data-theme="forest"] .sk-card,
-[data-theme="forest"] .rm-node{
-  border-radius:20px;
-  border:1px solid transparent;
-  box-shadow:0 0 0 1px rgba(31,111,67,.10),0 12px 26px -6px rgba(19,36,25,.09);
-}
-[data-theme="forest"] .eyebrow{color:var(--accent-text);letter-spacing:.1em}
-[data-theme="forest"] .eyebrow::before{
-  width:10px;height:10px;border-radius:50% 2px 50% 2px;
-  background:var(--accent);margin-right:12px;
-}
-[data-theme="forest"] .callout{
-  border-radius:18px;
-  border-left:4px solid var(--accent-light);
-  box-shadow:0 12px 28px -6px rgba(19,36,25,.16);
-}
+[data-theme="forest"] .eyebrow{color:var(--accent-text)}
+[data-theme="forest"] .eyebrow::before{width:8px;height:8px;border-radius:50%;background:var(--accent)}
 
-/* solar — 볼드 포스터 · 스위스 에디토리얼 에너지 */
+/* solar — 딥 앰버 · 현장·안전 프레젠테이션 */
 [data-theme="solar"] .slide:not(.dark):not(.cx):not(.pack){
-  background-color:#fcf8f0;
-  box-shadow:inset 0 5px 0 var(--ink);
+  background-color:var(--paper);
+  box-shadow:inset 0 5px 0 var(--accent);
 }
-[data-theme="solar"] .card,
-[data-theme="solar"] .sk-card,
-[data-theme="solar"] .rm-node{
-  border:1.5px solid var(--ink);
-  border-radius:12px;
-  box-shadow:4px 4px 0 rgba(38,26,14,.16);
-}
-[data-theme="solar"] .eyebrow{
-  align-self:flex-start;
-  background:var(--ink);
-  color:var(--paper);
-  padding:5px 14px;
-  border-radius:6px;
-  letter-spacing:.08em;
-}
-[data-theme="solar"] .eyebrow::before{display:none}
+[data-theme="solar"] .eyebrow{color:var(--accent-text);letter-spacing:.08em}
+[data-theme="solar"] .eyebrow::before{width:18px;height:3px;background:var(--accent)}
 [data-theme="solar"] .title,
 [data-theme="solar"] .big{font-weight:900;letter-spacing:-.035em}
-[data-theme="solar"] .callout{
-  border-radius:12px;
-  border-left:4px solid var(--accent-light);
-  box-shadow:4px 4px 0 rgba(200,82,10,.28);
-}
 
-/* berry — 하이패션 에디토리얼 살롱 */
+/* berry — 버건디 살롱 · 브랜드 에디토리얼 */
 [data-theme="berry"] .slide:not(.dark):not(.cx):not(.pack){
-  background-color:#fcf8fa;
-  box-shadow:inset 5px 0 0 var(--accent);
-}
-[data-theme="berry"] .slide:not(.dark):not(.cx):not(.pack)::before{
-  content:"";
-  background:radial-gradient(circle at 90% 88%,rgba(176,35,95,.07),transparent 52%);
+  background-color:var(--paper);
+  box-shadow:inset 4px 0 0 var(--accent);
 }
 [data-theme="berry"] .title,
 [data-theme="berry"] .big{font-family:'Gowun Batang','AppleMyungjo','NanumMyeongjo',serif}
-[data-theme="berry"] .card,
-[data-theme="berry"] .sk-card,
-[data-theme="berry"] .rm-node{
-  border:1px solid transparent;
-  border-radius:16px;
-  box-shadow:0 0 0 1px rgba(176,35,95,.12),0 12px 28px -6px rgba(41,19,34,.08);
-}
-[data-theme="berry"] .eyebrow{
-  color:var(--accent-text);
-  font-family:'Gowun Batang','AppleMyungjo','NanumMyeongjo',serif;
-  letter-spacing:.14em;
-}
-[data-theme="berry"] .eyebrow::before{width:28px;height:1.5px;border-radius:0;background:var(--accent)}
-[data-theme="berry"] .callout{
-  border-radius:16px;
-  border-left:4px solid var(--accent-light);
-  box-shadow:0 12px 28px -6px rgba(41,19,34,.14);
-}
+[data-theme="berry"] .eyebrow{color:var(--accent-text);letter-spacing:.12em}
+[data-theme="berry"] .eyebrow::before{width:24px;height:1.5px;border-radius:0;background:var(--accent)}
 
-/* cocoa — 크래프트 페이퍼 북 · 아카이브 저널 */
+/* cocoa — 웜 에스프레소 브론즈 · 아카이브 저널 */
 [data-theme="cocoa"] .slide:not(.dark):not(.cx):not(.pack){
-  background-color:#f9f6f0;
-  box-shadow:inset 6px 0 0 var(--ink);
-}
-[data-theme="cocoa"] .slide:not(.dark):not(.cx):not(.pack)::before{
-  content:"";
-  background:repeating-linear-gradient(180deg,transparent 0 39px,rgba(150,68,25,.04) 39px 40px);
+  background-color:var(--paper);
+  box-shadow:inset 4px 0 0 var(--ink);
 }
 [data-theme="cocoa"] .title,
 [data-theme="cocoa"] .big{font-family:'Gowun Batang','AppleMyungjo','NanumMyeongjo',serif}
-[data-theme="cocoa"] .card,
-[data-theme="cocoa"] .sk-card,
-[data-theme="cocoa"] .rm-node{
-  border-radius:10px;
-  border:1px solid rgba(150,68,25,.16);
-  box-shadow:0 8px 20px -6px rgba(38,25,17,.08);
-}
-[data-theme="cocoa"] .eyebrow{
-  color:var(--accent-text);
-  font-family:'Gowun Batang','AppleMyungjo','NanumMyeongjo',serif;
-  letter-spacing:.12em;
-}
-[data-theme="cocoa"] .eyebrow::before{width:10px;height:10px;border-radius:2px;background:var(--accent)}
-[data-theme="cocoa"] .callout{
-  border-radius:10px;
-  border-left:4px solid var(--accent-light);
-  box-shadow:0 10px 24px -6px rgba(38,25,17,.16);
-}
+[data-theme="cocoa"] .eyebrow{color:var(--accent-text)}
+[data-theme="cocoa"] .eyebrow::before{width:8px;height:8px;border-radius:2px;background:var(--accent)}
 
-/* graphite — 아키텍처 블루프린트 · 엔지니어링 스펙 */
+/* graphite — 엔지니어링 스펙 · 테크 리포트 */
 [data-theme="graphite"] .slide:not(.dark):not(.cx):not(.pack){
-  background-color:#f9fbfd;
-  box-shadow:inset 0 3px 0 var(--accent);
-}
-[data-theme="graphite"] .slide:not(.dark):not(.cx):not(.pack)::before{
-  content:"";
-  background:
-    linear-gradient(rgba(55,81,109,.055) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(55,81,109,.055) 1px,transparent 1px);
-  background-size:32px 32px;
+  background-color:var(--paper);
+  box-shadow:inset 0 3px 0 var(--ink);
 }
 [data-theme="graphite"] .eyebrow{
   font-family:ui-monospace,'SF Mono',Menlo,monospace;
-  letter-spacing:.12em;
-  color:var(--accent-text);
+  letter-spacing:.10em;color:var(--accent-text);
 }
-[data-theme="graphite"] .eyebrow::before{width:20px;height:2.5px;border-radius:0;background:var(--ink)}
+[data-theme="graphite"] .eyebrow::before{width:18px;height:2px;border-radius:0;background:var(--accent)}
 [data-theme="graphite"] .card,
 [data-theme="graphite"] .sk-card,
-[data-theme="graphite"] .rm-node{
-  border-radius:6px;
-  border:1px solid rgba(55,81,109,.18);
-  box-shadow:0 4px 12px -4px rgba(23,28,34,.07);
-}
-[data-theme="graphite"] .title,
-[data-theme="graphite"] .big{letter-spacing:-.02em}
-[data-theme="graphite"] .callout{
-  border-radius:6px;
-  border-left:4px solid var(--accent-light);
-  box-shadow:0 6px 16px -4px rgba(23,28,34,.14);
-}
+[data-theme="graphite"] .rm-node{border-radius:8px}
 
-/* midnight — 딥 옵시디언 콘솔 · 다크 스튜디오 */
-[data-theme="midnight"] .slide:not(.pack){
-  background-color:var(--light);
-}
+/* midnight — 딥 네이비 키노트 */
+[data-theme="midnight"] .slide:not(.pack){background-color:var(--light)}
 [data-theme="midnight"] .slide:not(.dark):not(.cx):not(.pack)::before{
   content:"";
-  background:
-    radial-gradient(60% 50% at 85% 15%,rgba(106,164,232,.16),transparent 65%),
-    radial-gradient(50% 45% at 15% 88%,rgba(226,168,75,.10),transparent 60%),
-    linear-gradient(rgba(156,196,245,.035) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(156,196,245,.035) 1px,transparent 1px);
-  background-size:auto,auto,36px 36px,36px 36px;
+  background:radial-gradient(65% 55% at 88% 12%,rgba(126,163,204,.12),transparent 68%);
 }
 [data-theme="midnight"] .card,
 [data-theme="midnight"] .sk-card,
 [data-theme="midnight"] .rm-node{
   background:var(--paper);
-  border:1px solid transparent;
-  box-shadow:0 0 0 1px rgba(156,196,245,.16),0 16px 36px rgba(0,0,0,.38);
+  border:1px solid rgba(240,244,250,.10);
+  box-shadow:0 12px 32px rgba(0,0,0,.32);
 }
 [data-theme="midnight"] .eyebrow{
   font-family:ui-monospace,'SF Mono',Menlo,monospace;
-  color:var(--blue-text);
-  letter-spacing:.12em;
+  color:var(--accent-text);letter-spacing:.10em;
 }
-[data-theme="midnight"] .eyebrow::before{width:12px;height:12px;border-radius:3px;background:var(--accent)}
+[data-theme="midnight"] .eyebrow::before{width:16px;height:2.5px;background:var(--accent)}
 [data-theme="midnight"] .callout{
-  background:#1b2840;
-  color:var(--ink);
-  border:1px solid transparent;
-  border-left:4px solid var(--accent);
-  box-shadow:0 0 0 1px rgba(226,168,75,.28),0 14px 32px rgba(0,0,0,.36);
+  background:#1b2840;color:var(--ink);
+  border:1px solid rgba(240,244,250,.12);border-left:4px solid var(--accent);
+  box-shadow:0 10px 26px rgba(0,0,0,.32);
 }
 [data-theme="midnight"] .callout b{color:var(--accent-text)}
 
-/* 신규 8종 시각 표정 — 캔디 파스텔 탈피, 스튜디오 오프화이트 지면 + 정제 표면 */
+/* 신규 8종 마스터 표정 — 순백 지면 + 절제된 헤더/서체 개성 */
 :is([data-theme="mono"],[data-theme="brick"],[data-theme="honey"],[data-theme="mint"],[data-theme="violet"],[data-theme="coral"],[data-theme="olive"]) .slide:not(.dark):not(.cx):not(.pack){
-  background-color:color-mix(in srgb,var(--light) 42%,#ffffff);
+  background-color:var(--paper);
+  box-shadow:inset 0 3px 0 var(--accent);
 }
 [data-theme="mono"] .slide:not(.dark):not(.cx):not(.pack){box-shadow:inset 0 3px 0 var(--ink)}
 :is([data-theme="brick"],[data-theme="olive"]) .title,
 :is([data-theme="brick"],[data-theme="olive"]) .big{font-family:'Gowun Batang','AppleMyungjo','NanumMyeongjo',serif}
+[data-theme="espresso"] .slide:not(.pack){background-color:var(--light)}
 [data-theme="espresso"] .card,
 [data-theme="espresso"] .sk-card,
 [data-theme="espresso"] .rm-node{
   background:var(--paper);
-  border:1px solid transparent;
-  box-shadow:0 0 0 1px rgba(239,229,216,.12),0 16px 36px rgba(0,0,0,.40);
+  border:1px solid rgba(240,231,219,.10);
+  box-shadow:0 12px 32px rgba(0,0,0,.36);
 }
 [data-theme="espresso"] .callout{
-  background:#2d2219;color:var(--ink);border:1px solid transparent;border-left:4px solid var(--accent);
-  box-shadow:0 0 0 1px rgba(217,154,82,.26),0 14px 32px rgba(0,0,0,.38);
+  background:#2a211a;color:var(--ink);
+  border:1px solid rgba(240,231,219,.12);border-left:4px solid var(--accent);
+  box-shadow:0 10px 26px rgba(0,0,0,.34);
 }
+[data-theme="espresso"] .callout b{color:var(--accent-text)}
 
 /* 라이트 기반 테마 안의 .dark 슬라이드: 테마별 어두운 .eyebrow 색이 .dark 대비를 깨지 않게 복원 */
 [data-theme]:not([data-theme="midnight"]):not([data-theme="espresso"]) .dark .eyebrow{

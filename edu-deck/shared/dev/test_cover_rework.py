@@ -30,14 +30,16 @@ BASE_SIX = ('bigstat', 'center', 'diagram', 'mosaic', 'split', 'stripes')
 CONCEPT_TEN = ('editorial-lab', 'bold-poster', 'blueprint', 'monograph',
                'learning-path', 'paper-collage', 'workbook-notes',
                'future-portal', 'bauhaus', 'modular-cards')
-# TASK-style-absorb: 벤토 격자 표지(카탈로그 17번째)
-ALL_SEVENTEEN = BASE_SIX + CONCEPT_TEN + ('bento',)
+# TASK-style-absorb: 벤토 격자 표지 + 정통 PPT 표지 4종 = 21변형
+PPT_FOUR = ('executive', 'keynote', 'photo-split', 'band')
+ALL_SEVENTEEN = BASE_SIX + CONCEPT_TEN + ('bento',) + PPT_FOUR
 
 # 주제 비특정 장식 자리를 .cover-art 로 연 카탈로그 변형(4종)
 ART_CONVERTED = ('center', 'diagram', 'mosaic', 'split')
 # 뼈대가 곧 정체성이라 자리를 열지 않는 변형
 ART_EXEMPT = ('bigstat', 'stripes', 'blueprint', 'bauhaus', 'workbook-notes',
-              'future-portal', 'modular-cards', 'learning-path')
+              'future-portal', 'modular-cards', 'learning-path',
+              'executive', 'keynote', 'band')
 
 HEX = re.compile(r'#[0-9a-fA-F]{3,8}\b')
 TOKEN = re.compile(r'var\(--[\w-]+\)')
@@ -77,17 +79,17 @@ class CatalogShapeTest(unittest.TestCase):
 
     def test_exactly_sixteen_cover_files(self):
         files = sorted(SNIPPETS.glob('01-cover*.html'))
-        self.assertEqual(len(files), 17, [f.name for f in files])
+        self.assertEqual(len(files), 21, [f.name for f in files])
 
     def test_router_covers_match_catalog(self):
         self.assertEqual(set(tone_router.COVERS), set(ALL_SEVENTEEN))
 
-    def test_total_variant_count_268(self):
+    def test_total_variant_count_272(self):
         n = 0
         for f in SNIPPETS.glob('*.html'):
             n += len(BeautifulSoup(
                 f.read_text(encoding='utf-8'), 'html.parser').select('section.slide'))
-        self.assertEqual(n, 268)
+        self.assertEqual(n, 272)
 
 
 class CoverContractTest(unittest.TestCase):
@@ -156,7 +158,7 @@ class CoverArtTest(unittest.TestCase):
                     self.assertIn('«그림', art.get_text(), slug)
 
     def test_custom_art_slots_use_placeholder_guidance(self):
-        for slug in ('editorial-lab', 'bold-poster', 'paper-collage', 'monograph'):
+        for slug in ('editorial-lab', 'bold-poster', 'paper-collage', 'monograph', 'photo-split'):
             with self.subTest(slug=slug):
                 _, sec = section_of(slug)
                 arts = sec.select('.cover-art')

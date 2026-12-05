@@ -124,6 +124,11 @@ COVERS = {
     "modular-cards":   {"axes": {"energy": .5, "playful": .4, "technical": .7, "serious": .5, "warm": .4, "formal": .6}},
     # TASK-style-absorb: 벤토 격자 표지(17번째 카탈로그 변형)
     "bento":           {"axes": {"energy": .5, "playful": .5, "technical": .6, "serious": .5, "warm": .5, "formal": .6}},
+    # 정통 PPT 표지 4종 (2026-12-06): 기업 보고·다크 키노트·사진 분할·상하 밴드
+    "executive":       {"axes": {"energy": .3, "playful": .1, "technical": .5, "serious": .8, "warm": .35, "formal": .95}},
+    "keynote":         {"axes": {"energy": .55, "playful": .2, "technical": .6, "serious": .75, "warm": .3, "formal": .85}},
+    "photo-split":     {"axes": {"energy": .5, "playful": .35, "technical": .45, "serious": .55, "warm": .6, "formal": .75}},
+    "band":            {"axes": {"energy": .35, "playful": .15, "technical": .55, "serious": .75, "warm": .4, "formal": .9}},
 }
 
 # 줄거리(arc) 시그니처와 첫 장 규칙. opens = 표지 다음에 올 수 있는 아키타입(check_deck 흐름 규칙).
