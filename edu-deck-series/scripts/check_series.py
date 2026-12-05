@@ -16,6 +16,10 @@
      check_deck.RENDER_JS(선택자만 편 버전으로 바꿈)로 넘침·글자 크기·대비·겹침을 잰다.
      계열 포털(studio/vivid/drawing)은 렌더가 NOT_RUN 이면 통과시키지 않는다.
 
+[실행 방법]
+  uv run --with playwright --with beautifulsoup4 python3 check_series.py <포털.html>
+  브라우저는 반드시 check_deck.launch() 로 띄운다 — 번들 Chromium 이 없는 환경에서는 시스템 Chrome 으로 폴백해 주므로, 날것의 pw.chromium.launch() 는 바이너리 부재로 실패할 수 있다.
+
 [외부 연결]
   입력: 포털 HTML 경로. 필요: beautifulsoup4(정적), playwright + Chrome(화면).
   없으면 설치하지 않고 NOT_RUN 으로 알린다(classic 은 WARN, 계열 포털은 FAIL). --json 으로 결과 저장.
