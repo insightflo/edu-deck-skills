@@ -94,9 +94,9 @@ Set `"family"` in `deck.json` (`studio`, `vivid`, `drawing`, or omit for `classi
 <sub><a href="https://insightflo.github.io/edu-deck-skills/examples/book-demo/book-demo.html">▶ Live</a> · <a href="examples/book-demo">Source</a></sub>
 </td>
 <td width="50%" valign="top">
-<a href="https://insightflo.github.io/edu-deck-skills/examples/webgl-poc/index.html"><img src="assets/readme/screenshots/keynote-3d-webgl.png" width="100%" alt="Real-time 3D WebGL2 keynote stage with volumetric pendant lamp lighting and kinetic typography"></a>
-<b>Real-Time 3D WebGL2 Keynote</b> · Stage POC<br>
-<sub><code>keynote-3d</code> · WebGL2 GGX PBR, HDR bloom, 10 GLSL transitions, procedural audio &amp; hash deeplinks</sub><br>
+<a href="https://insightflo.github.io/edu-deck-skills/examples/webgl-poc/index.html"><img src="assets/readme/screenshots/keynote-3d-webgl.png" width="100%" alt="Continuous 3D WebGL2 architectural cinema keynote with mirror water courtyard, procedural sky, and one-take camera fly-through"></a>
+<b>Continuous 3D Cinema Keynote</b> · 5-Place One-Take POC<br>
+<sub><code>keynote-3d</code> · Unified 3D architectural world, mirror water, atmospheric sky, HDR bloom &amp; spatial audio</sub><br>
 <sub><a href="https://insightflo.github.io/edu-deck-skills/examples/webgl-poc/index.html">▶ Live</a> · <a href="examples/webgl-poc">Source</a></sub>
 </td>
 </tr>

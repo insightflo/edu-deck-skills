@@ -43,39 +43,48 @@ async function probeCanvas() {
     const g = probe.getContext('2d', { willReadFrequently: true });
     g.drawImage(c, 0, 0, 64, 64);
     const px = g.getImageData(0, 0, 64, 64).data;
-    let sum = 0, lit = 0, bright = 0;
+    let sum = 0, lit = 0;
     for (let i = 0; i < px.length; i += 4) {
       const v = (px[i] + px[i + 1] + px[i + 2]) / 3;
       sum += v;
-      if (v > 12) lit++;
-      if (v > 90) bright++;
+      if (v > 14) lit++;
     }
     const n = px.length / 4;
-    return { mean: +(sum / n).toFixed(2), litRatio: +(lit / n).toFixed(3), brightRatio: +(bright / n).toFixed(3), width: c.width, height: c.height };
+    return { mean: +(sum / n).toFixed(2), litRatio: +(lit / n).toFixed(3), width: c.width, height: c.height };
   });
 }
 
+// 1. Live cinema flight test (?headless=1 without ?quick)
 const started = Date.now();
 await page.goto(pathToFileURL(sample).href + '?headless=1', { waitUntil: 'load' });
 await page.waitForFunction(() => window.ready === true, null, { timeout: 10000 });
 result.checks.readyMs = Date.now() - started;
 result.checks.webgl2 = await page.evaluate(() => !!document.querySelector('#stage')?.getContext('webgl2'));
+result.checks.version = await page.evaluate(() => window.kn3d?.version);
 result.checks.hasKn3d = await page.evaluate(() => typeof window.kn3d?.go === 'function');
 result.checks.hasWebglDeck = await page.evaluate(() => typeof window.webglDeck?.goto === 'function');
 result.checks.sceneCount = await page.evaluate(() => window.kn3d.scenes.length);
 result.checks.initialState = await page.evaluate(() => window.kn3d.state());
 
-// Interaction checks: click, wheel, hash, blackout, numeric transition, overview
 await page.mouse.click(1120, 360);
-await page.waitForTimeout(240);
+await page.waitForTimeout(380);
 result.checks.afterClick = await page.evaluate(() => window.kn3d.state());
 
 await page.mouse.wheel(0, 260);
-await page.waitForTimeout(500);
+await page.waitForTimeout(550);
 result.checks.afterWheel = await page.evaluate(() => window.kn3d.state());
 
+// Trigger continuous cross-place fly-through via #2-1 and capture mid-flight frame!
+await page.evaluate(() => { location.hash = '#2-1'; });
+await page.waitForTimeout(950);
+result.checks.midFlight = await page.evaluate(() => window.kn3d.state());
+const transitFile = path.join(outDir, `${prefix}-transit.png`);
+await page.screenshot({ path: transitFile, fullPage: false });
+result.shots[`${prefix}-transit.png`] = transitFile;
+
+// Wait for arrival at #2-2 via hash
 await page.evaluate(() => { location.hash = '#2-2'; });
-await page.waitForTimeout(650);
+await page.waitForTimeout(500);
 result.checks.afterHash = await page.evaluate(() => window.kn3d.state());
 result.checks.hash = await page.evaluate(() => location.hash);
 
@@ -86,12 +95,7 @@ await page.keyboard.press('.');
 await page.waitForTimeout(120);
 result.checks.blackoutOff = await page.evaluate(() => !document.body.classList.contains('blackout'));
 
-// Numeric key transition test (key '5' = daybreak)
-await page.keyboard.press('5');
-await page.waitForTimeout(220);
-result.checks.afterTxKey = await page.evaluate(() => window.kn3d.state());
-
-// Capture every scene at settled hero framing (?quick&headless=1 for crisp screenshots)
+// 2. Capture every architectural place settled cleanly (?quick&headless=1)
 const quickStarted = Date.now();
 await page.goto(pathToFileURL(sample).href + '?quick&headless=1', { waitUntil: 'load' });
 await page.waitForFunction(() => window.ready === true, null, { timeout: 10000 });
@@ -99,19 +103,18 @@ result.checks.quickReadyMs = Date.now() - quickStarted;
 
 const count = result.checks.sceneCount;
 for (let s = 1; s <= count; s++) {
-  const b = s === 1 ? 1 : 2;
-  await page.evaluate(([si, bi]) => window.kn3d.go(si, bi), [s, b]);
-  await page.waitForTimeout(360);
-  const name = `${prefix}-scene${s}.png`;
+  await page.evaluate(([si, bi]) => window.kn3d.go(si, bi), [s, 1]);
+  await page.waitForTimeout(260);
+  const name = `${prefix}-place${s}.png`;
   const file = path.join(outDir, name);
   await page.screenshot({ path: file, fullPage: false });
   result.shots[name] = file;
-  result.sceneProbes[`scene${s}`] = await probeCanvas();
+  result.sceneProbes[`place${s}`] = await probeCanvas();
 }
 
-// Also capture Overview panel ('o') to verify live 3D thumbnail capture
+// 3. Overview ('o') live 3D capture verification
 await page.keyboard.press('o');
-await page.waitForTimeout(500);
+await page.waitForTimeout(450);
 const ovFile = path.join(outDir, `${prefix}-overview.png`);
 await page.screenshot({ path: ovFile, fullPage: false });
 result.shots[`${prefix}-overview.png`] = ovFile;
@@ -121,7 +124,7 @@ result.checks.overviewThumbCount = await page.evaluate(() =>
 
 await browser.close();
 
-const allProbesOk = Object.values(result.sceneProbes).every(p => p.mean > 5 && p.litRatio > 0.05);
+const allProbesOk = Object.values(result.sceneProbes).every(p => p.mean > 8 && p.litRatio > 0.12);
 const pass = result.pageerrors.length === 0
   && result.consoleErrors.length === 0
   && result.externalRequests.length === 0
@@ -136,7 +139,6 @@ const pass = result.pageerrors.length === 0
   && result.checks.afterHash.beat === 2
   && result.checks.blackoutOn === true
   && result.checks.blackoutOff === true
-  && result.checks.afterTxKey.tx === 'daybreak'
   && result.checks.overviewThumbCount === count
   && allProbesOk;
 
