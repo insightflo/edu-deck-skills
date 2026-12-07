@@ -9,7 +9,7 @@
 .ox.x{background:var(--danger)}
 
 /* [Major-1] s02 책상 대조 장 — 위험/안전 배지와 상황 미니 칩 */
-.pt-badge{align-self:flex-start;font-size:24px;font-weight:800;border-radius:999px;padding:6px 22px}
+.pt-badge{align-self:flex-start;font-size:23px;font-weight:800;border-radius:3px;padding:6px 18px}
 .pt-badge.risk{color:var(--danger);border:2.5px solid var(--danger);background:color-mix(in srgb,var(--danger) 8%,var(--paper))}
 .pt-badge.safe{color:var(--success);border:2.5px solid var(--success);background:color-mix(in srgb,var(--success) 8%,var(--paper))}
 .pt-scene{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;background:var(--light);border-radius:var(--r1);padding:12px 10px;font-size:21px;font-weight:700;color:var(--soft)}
@@ -22,10 +22,10 @@
 .chk-o .opt-eg{display:block;margin-top:12px;font-size:22px;line-height:1.4;color:var(--soft);background:var(--light);border-radius:var(--r1);padding:10px 16px}
 
 /* [Major-3] s6 주의 태그 — 고유식별정보 포함 항목 표시 */
-.pt-warn-tag{display:inline-block;margin-top:8px;font-size:21px;font-weight:800;color:var(--danger);border:2px solid var(--danger);border-radius:999px;padding:2px 14px}
+.pt-warn-tag{display:inline-block;margin-top:8px;font-size:21px;font-weight:800;color:var(--danger);border:1.5px solid var(--danger);border-radius:3px;padding:2px 12px}
 
 /* [Blocker-1] s11 단체방 — 마스킹 명단 미리보기 카드 */
-.pt-mask{display:flex;flex-direction:column;gap:2px;background:var(--paper);border:1.5px solid var(--line);border-radius:10px;padding:8px 16px;margin-top:6px;min-width:340px}
+.pt-mask{display:flex;flex-direction:column;gap:2px;background:var(--paper);border:1.5px solid var(--line);border-radius:4px;padding:8px 16px;margin-top:6px;min-width:340px}
 .pt-mrow{display:flex;justify-content:space-between;gap:16px;font-size:21px;color:var(--ink);line-height:1.55}
 
 /* [Major-4] s12 유출 대응 — 3단계 시간축 행동 도식 */
@@ -37,7 +37,7 @@
 .pt-what b{display:block;font-size:26px;color:var(--ink)}
 
 /* [Major-4][Major-5] 대형 강조 수치 블록 — 수치는 같은 장 사실 칩과 대조된 값만 쓴다 */
-.pt-kpi{display:flex;flex-direction:column;gap:6px;border-radius:var(--r2);padding:16px 24px}
+.pt-kpi{display:flex;flex-direction:column;gap:6px;border-radius:4px;padding:16px 24px}
 .pt-kpi b{font-size:46px;font-weight:800;line-height:1.15}
 .pt-kpi p{font-size:23px;font-weight:600;color:var(--soft);line-height:1.35}
 .pt-kpi.info{background:var(--blue-soft);border:2px solid var(--blue)}
@@ -46,4 +46,4 @@
 .pt-kpi.warn b{color:var(--danger)}
 
 /* [Minor-3][Blocker-3] s16 내 자리 점검표 — 3열 카드형 실천 항목 */
-.pt-when-tag{display:inline-block;font-size:21px;font-weight:700;color:var(--blue-text);background:var(--blue-soft);border-radius:999px;padding:4px 16px}
+.pt-when-tag{display:inline-block;font-size:21px;font-weight:700;color:var(--blue-text);background:var(--blue-soft);border-radius:3px;padding:4px 14px}

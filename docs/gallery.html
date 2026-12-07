@@ -249,9 +249,16 @@ footer { margin-top:60px; color:#64748b; font-size:13.5px; border-top:1px solid 
 <p class="sub">스킬이 조립에 쓰는 재료 전부 — 스타일 계열 <span class="count">3종</span>(studio·vivid·drawing + 프리셋 6종), 리소스팩 설계 <span class="count">8종</span>·흐름 8종(64조합 빌드 검증), 장 배치 <span class="count">56계열 269변형</span>(정통 PPT 표지 4종 포함),
 테마 <span class="count">17종</span>, 모션 시그니처 <span class="count">42종 + 공통 기법 5종</span>. 모션 카드는 스크롤해 눈에 들어오면 <b>그 자리에서 실제 엔진이 그대로 재생</b>한다(클릭하면 크게 본다).</p>
 <nav>
- <a href="#families">세 스타일 계열 3</a><a href="#packs">리소스팩 64</a><a href="#arch">장 배치 269</a><a href="#themes">테마 17</a>
+ <a href="#bespoke">직접 설계 시범</a><a href="#families">세 스타일 계열 3</a><a href="#packs">리소스팩 64</a><a href="#arch">장 배치 269</a><a href="#themes">테마 17</a>
  <a href="#motion">모션 47</a><a href="#archkit">아키텍처 키트</a><a href="#consult">컨설팅 차트</a><a href="#webgl">WebGL2 POC</a><a href="gallery-archetypes.html">▶ 배치 전체 덱(열람)</a>
 </nav>
+<section id="bespoke"><h2>직접 설계 에디토리얼 시범 — <span class="n">Primitives-First</span></h2>
+<p class="desc">조각 원형 복사(≤30% 상한)를 벗어나 원시 빌딩블록·직각 헤어라인·명조/고딕 대비·실물 문서 첨삭으로 직접 설계한 표준 시범 덱(<code>examples/primitives-demo</code>). 둥근 웹 카드·알약 배지·가짜 영문 라벨을 모두 걷어낸 편집형 PPT 기준선이다.</p>
+<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(340px,1fr))">
+ <figure class='card' data-full='gallery/primitives-demo.jpg' data-alt='의사결정 보고서 설계 에디토리얼 표지'><img loading='lazy' src='gallery/primitives-demo.jpg' alt='의사결정 보고서 설계 표지'><figcaption><b>의사결정 보고서 설계 — 표지</b> <code>brick · gowun-batang</code> — 좌 62% 여백 명조 타이포 · 우 38% 풀블리드 먹색 목차 스파인 <span class='simeta'><a href='../examples/primitives-demo/primitives-demo-교육자료.html' target='_blank' rel='noopener' onclick='event.stopPropagation()'>실물 덱 열기(6장) ↗</a></span></figcaption></figure>
+ <figure class='card' data-full='gallery/primitives-demo-memo.jpg' data-alt='실제 보고서 초안 빨간펜 첨삭과 3줄 요약 대조'><img loading='lazy' src='gallery/primitives-demo-memo.jpg' alt='실물 보고서 초안 빨간펜 첨삭 대조'><figcaption><b>실물 문서 대조 · 2장</b> <code>Anti-AI-UI</code> — 실제 사내 보고서 원문+빨간펜 취소선 ↔ 두괄식 3줄 요약·승인 바 <span class='simeta'><a href='../examples/primitives-demo/primitives-demo-교육자료.html#2' target='_blank' rel='noopener' onclick='event.stopPropagation()'>2장 바로 보기 ↗</a></span></figcaption></figure>
+ <figure class='card' data-full='gallery/primitives-demo-compress.jpg' data-alt='42건 원천 자료를 3축 근거와 1줄 권고로 압축하는 도식'><img loading='lazy' src='gallery/primitives-demo-compress.jpg' alt='42건 3축 1줄 압축 도식'><figcaption><b>근거 압축 도식 · 4장</b> <code>42 → 03 → 01</code> — 둥근 상자·곡선 대신 직교 비례 압축 막대와 여백 가이드 <span class='simeta'><a href='../examples/primitives-demo/primitives-demo-교육자료.html#4' target='_blank' rel='noopener' onclick='event.stopPropagation()'>4장 바로 보기 ↗</a></span></figcaption></figure>
+</div></section>
 <section id="families"><h2>세 스타일 계열 — <span class="n">3종</span> (기본 classic 외)</h2>
 <p class="desc">같은 엔진·단계 공개·퀴즈 계약을 공유하면서 모양·질감·글꼴·도식 부품 언어를 바꾼다. 한 덱·한 시리즈에 한 계열만 쓰며, <code>deck.json</code>/<code>series.json</code>의 <code>"family"</code>로 선언한다.</p>
 <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(340px,1fr))">

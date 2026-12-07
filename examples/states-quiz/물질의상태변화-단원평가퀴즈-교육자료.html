@@ -66,8 +66,8 @@ body{
 .head{display:flex;flex-direction:column;gap:12px}
 .slide:not(.cx):not(.center):not(.pack)>.head{padding-bottom:18px;border-bottom:1px solid color-mix(in srgb,var(--ink) 9%,transparent)}
 .slide.dark:not(.cx):not(.center):not(.pack)>.head{border-bottom-color:color-mix(in srgb,var(--paper) 12%,transparent)}
-.eyebrow{font-size:22px;font-weight:700;color:var(--part-tone,var(--accent-text));letter-spacing:.08em;display:inline-flex;align-items:center}
-.eyebrow::before{content:"";display:inline-block;flex:none;width:16px;height:2.5px;border-radius:999px;background:var(--part-tone,currentColor);margin-right:12px}
+.eyebrow{font-size:21px;font-weight:700;color:var(--part-tone,var(--soft));letter-spacing:.08em;display:inline-flex;align-items:center}
+.eyebrow::before{content:"";display:inline-block;flex:none;width:12px;height:1.5px;border-radius:0;background:var(--part-tone,currentColor);margin-right:10px}
 .dark .eyebrow,.dark .num{color:var(--accent-light)}
 .dark.center{--accent:var(--accent-light)}
 .orange .eyebrow{color:var(--ink)}
@@ -82,10 +82,10 @@ body{
 .f1{flex:1}.f2{flex:2}.f3{flex:3}
 .card{
   color:var(--ink);background:var(--paper);
-  border:1px solid color-mix(in srgb,var(--ink) 11%,transparent);
-  border-radius:12px;padding:36px;
+  border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);
+  border-radius:4px;padding:36px;
   display:flex;flex-direction:column;gap:14px;
-  box-shadow:0 2px 10px color-mix(in srgb,var(--ink) 4%,transparent);
+  box-shadow:none;
 }
 .card h3{font-size:40px;font-weight:700;line-height:1.22;letter-spacing:-.02em}
 /* 강도 분리(glm-vs-ours §4-1): 시끄러운 것은 장에 하나. 조용한 상자는 헤어라인 하나로. */
@@ -100,7 +100,7 @@ body{
 .label{font-size:26px;font-weight:700;color:var(--accent-text);letter-spacing:.04em}
 ul.list{font-size:32px;line-height:1.65;padding-left:1.2em}
 ul.list li::marker{color:var(--accent)}
-.bar{width:220px;height:6px;border-radius:999px;background:linear-gradient(90deg,var(--accent) 0 62%,color-mix(in srgb,var(--line) 42%,transparent) 62% 100%)}
+.bar{width:180px;height:3px;border-radius:0;background:var(--accent)}
 .notes{display:none}
 .num{font-size:96px;font-weight:800;color:var(--accent);line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.04em}
 .flow{display:flex;align-items:center;gap:24px}
@@ -109,16 +109,18 @@ ul.list li::marker{color:var(--accent)}
 /* ── 인용 블록·알약·아이콘 ───────────────────────────────── */
 .callout{
   background:var(--light);color:var(--ink);
-  border:1px solid color-mix(in srgb,var(--ink) 10%,transparent);
-  border-left:4px solid var(--accent);border-radius:var(--r1);
-  padding:20px 30px;font-size:28px;font-weight:700;line-height:1.45;letter-spacing:-.015em;
+  border:none;border-top:1px solid color-mix(in srgb,var(--ink) 10%,transparent);
+  border-bottom:1px solid color-mix(in srgb,var(--ink) 10%,transparent);
+  border-left:3px solid var(--accent);border-radius:0;
+  padding:18px 28px;font-size:28px;font-weight:700;line-height:1.45;letter-spacing:-.015em;
   box-shadow:none;
 }
 .callout b{color:var(--accent-text)}
 .dark .callout{
-  background:color-mix(in srgb,var(--paper) 8%,var(--ink));color:var(--light);
-  border:1px solid color-mix(in srgb,var(--paper) 14%,transparent);
-  border-left:4px solid var(--accent-light);
+  background:color-mix(in srgb,var(--paper) 7%,var(--ink));color:var(--light);
+  border:none;border-top:1px solid color-mix(in srgb,var(--paper) 14%,transparent);
+  border-bottom:1px solid color-mix(in srgb,var(--paper) 14%,transparent);
+  border-left:3px solid var(--accent-light);border-radius:0;
 }
 .dark .callout b{color:var(--accent-light)}
 /* 결론 띠를 카드 밖 한 줄로 내리는 조용한 변형 — 인라인 텍스트, 면·띠 없음 */
@@ -195,10 +197,10 @@ ul.list li::marker{color:var(--accent)}
 }
 .add.new{background:var(--blue-soft);color:var(--ink);border-radius:var(--r1);box-shadow:var(--shadow-1)}
 .add.new b{color:var(--accent-text)}
-.qtag{display:inline-block;font-size:24px;font-weight:700;color:var(--blue-text);background:var(--blue-soft);border:1px solid color-mix(in srgb,var(--blue) 22%,transparent);border-radius:999px;padding:7px 20px}
-.badge{align-self:flex-start;font-size:24px;font-weight:700;color:var(--blue-text);background:var(--blue-soft);border:1px solid color-mix(in srgb,var(--blue) 22%,transparent);border-radius:999px;padding:7px 20px}
+.qtag{display:inline-block;font-size:22px;font-weight:700;color:var(--blue-text);background:var(--blue-soft);border:1px solid color-mix(in srgb,var(--blue) 22%,transparent);border-radius:3px;padding:6px 16px}
+.badge{align-self:flex-start;font-size:22px;font-weight:700;color:var(--blue-text);background:var(--blue-soft);border:1px solid color-mix(in srgb,var(--blue) 22%,transparent);border-radius:3px;padding:6px 16px}
 .en{display:inline;font-size:24px;font-weight:500;vertical-align:4px;margin-left:6px;color:var(--soft)}
-.ex{font-size:26px;line-height:1.5;color:var(--ink);background:var(--light);border-left:4px solid color-mix(in srgb,var(--ink) 18%,transparent);border-radius:0 var(--r1) var(--r1) 0;padding:16px 20px}
+.ex{font-size:26px;line-height:1.5;color:var(--ink);background:var(--light);border-left:3px solid color-mix(in srgb,var(--ink) 22%,transparent);border-radius:0;padding:16px 22px}
 
 /* ── 인라인 SVG 그림 문자 ────────────────────────────────── */
 .dg{width:100%;height:auto;display:block;overflow:visible}
@@ -231,7 +233,7 @@ ul.list li::marker{color:var(--accent)}
 .cx-spin{transform-box:view-box;transform-origin:1440px 520px}
 .cx-text{position:absolute;left:128px;top:248px;width:980px;display:flex;flex-direction:column;gap:28px;z-index:3}
 .cx-eyebrow{font-size:26px;font-weight:700;color:var(--accent-light);letter-spacing:.12em;display:inline-flex;align-items:center}
-.cx-eyebrow::before{content:"";display:inline-block;flex:none;width:24px;height:3px;border-radius:999px;background:currentColor;margin-right:14px}
+.cx-eyebrow::before{content:"";display:inline-block;flex:none;width:22px;height:2px;border-radius:0;background:currentColor;margin-right:14px}
 .cx-title{font-size:128px;font-weight:800;line-height:1.08;letter-spacing:-.04em;min-height:142px;color:var(--paper);text-wrap:pretty}
 .cx-caret{display:inline-block;width:8px;height:108px;margin-left:8px;background:var(--accent-light);vertical-align:-4px}
 .cx-tokens{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
@@ -245,15 +247,15 @@ ul.list li::marker{color:var(--accent)}
 .cx.play .cx-badge{}
 
 /* ── 사실 칩·체크 행 ────────────────────────────────────── */
-.fact{font-size:23px;font-weight:700;color:var(--blue-text);background:var(--blue-soft);border:1px solid color-mix(in srgb,var(--blue) 18%,transparent);border-radius:999px;padding:8px 18px;align-self:flex-start;margin-top:8px}
+.fact{font-size:22px;font-weight:700;color:var(--blue-text);background:var(--blue-soft);border:1px solid color-mix(in srgb,var(--blue) 18%,transparent);border-radius:3px;padding:7px 16px;align-self:flex-start;margin-top:8px}
 /* 출처를 본문과 경쟁시키지 않는 조용한 행 — 면·띠 없이 작은 글자만 남긴다 */
 .fact--quiet{font-size:23px;font-weight:400;color:var(--soft);background:none;border:none;
   border-radius:0;padding:0;align-self:flex-start;margin-top:auto}
 .dark .fact--quiet{color:var(--light)}
-.todo{display:flex;align-items:center;gap:28px;background:var(--paper);border:1px solid transparent;border-radius:var(--r2);padding:24px 32px;cursor:pointer;box-shadow:var(--shadow-surface);transition-property:background-color,border-color,box-shadow;transition-duration:150ms;transition-timing-function:ease-out}
+.todo{display:flex;align-items:center;gap:28px;background:var(--paper);border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);border-radius:4px;padding:24px 32px;cursor:pointer;box-shadow:none;transition-property:background-color,border-color;transition-duration:150ms;transition-timing-function:ease-out}
 .todo h4{font-size:36px;font-weight:800;letter-spacing:-.015em}
 .todo p{font-size:28px;color:var(--soft)}
-.tbox{width:48px;height:48px;flex:none;border:1.5px solid color-mix(in srgb,var(--soft) 55%,transparent);border-radius:12px;display:flex;align-items:center;justify-content:center;transition-property:background-color,border-color;transition-duration:150ms;transition-timing-function:ease-out}
+.tbox{width:44px;height:44px;flex:none;border:1.5px solid color-mix(in srgb,var(--soft) 55%,transparent);border-radius:3px;display:flex;align-items:center;justify-content:center;transition-property:background-color,border-color;transition-duration:150ms;transition-timing-function:ease-out}
 .todo.done{border-color:color-mix(in srgb,var(--accent) 40%,transparent);border-left:4px solid var(--accent);background:var(--accent-soft)}
 .todo.done .tbox{background:var(--accent);border-color:var(--accent)}
 .todo.done .tbox::after{content:"✓";color:var(--paper);font-size:34px;font-weight:800}
@@ -2928,42 +2930,36 @@ body.st-presenter #edThemes,html.ed-deck:not(.ed-ready) #edThemes{display:none!i
 <!-- ==== 01-cover.html ==== -->
 <section class="slide cx" data-archetype="cover" data-variant="bigstat" id="cover-bigstat" style="padding:0;gap:0;background:var(--paper);color:var(--ink)">
   <div style="flex:1;width:100%;height:100%;display:grid;grid-template-columns:1200px 720px">
-    <div style="padding:108px 96px 88px 128px;display:flex;flex-direction:column;justify-content:space-between">
-      <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:24px;border-bottom:1px solid color-mix(in srgb,var(--ink) 12%,transparent)">
-        <p class="cx-eyebrow" style="font-size:24px;font-weight:800;letter-spacing:.10em;color:var(--accent-text)">중1 과학 단원 퀴즈</p>
-        <span style="font-size:21px;font-weight:700;color:var(--soft)">자습·인쇄 지원</span>
+    <div style="padding:96px 96px 84px 124px;display:flex;flex-direction:column;justify-content:space-between">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;padding-bottom:22px;border-bottom:1px solid color-mix(in srgb,var(--ink) 14%,transparent)">
+        <p class="cx-eyebrow" style="font-size:23px;font-weight:700;letter-spacing:.08em;color:var(--accent-text)">중1 과학 단원 퀴즈</p>
+        <span style="font-size:21px;font-weight:600;color:var(--soft)">자습·인쇄 지원</span>
       </div>
 
-      <div style="display:flex;flex-direction:column;gap:30px;margin:auto 0">
-        <div aria-hidden="true" style="width:68px;height:6px;border-radius:999px;background:var(--accent)"></div>
+      <div style="display:flex;flex-direction:column;gap:28px;margin:auto 0">
         <h1 class="cx-title" style="font-size:108px;line-height:1.12;letter-spacing:-.035em;font-weight:800;color:var(--ink);min-height:132px"><span data-text="물질의 상태 변화" id="cx-typed"></span><span class="cx-caret" style="height:92px;background:var(--accent)"></span></h1>
-        <p class="cx-sub" style="font-size:34px;line-height:1.48;color:var(--soft);font-weight:500">보기를 눌러 답하는 단원 평가 · 틀리면 해설과 다시 보기가 이어집니다</p>
-        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:4px">
-          <span style="font-size:21px;font-weight:700;color:var(--accent-text);background:var(--accent-soft);border-radius:6px;padding:8px 16px">융해</span>
-          <span style="font-size:21px;font-weight:700;color:var(--blue-text);background:var(--blue-soft);border-radius:6px;padding:8px 16px">응고 · 기화</span>
-          <span style="font-size:21px;font-weight:700;color:var(--blue-text);background:var(--blue-soft);border-radius:6px;padding:8px 16px">액화</span>
-          <span style="font-size:21px;font-weight:700;color:var(--soft);background:var(--light);border-radius:6px;padding:8px 16px">승화</span>
-        </div>
+        <p class="cx-sub" style="font-size:33px;line-height:1.5;color:var(--soft);font-weight:500">보기를 눌러 답하는 단원 평가 · 틀리면 해설과 다시 보기가 이어집니다</p>
+        <p style="font-size:22px;font-weight:600;color:var(--ink);padding-top:20px;border-top:1px solid color-mix(in srgb,var(--ink) 14%,transparent)">융해 <span aria-hidden="true" style="color:var(--soft);margin:0 10px">·</span> 응고 <span aria-hidden="true" style="color:var(--soft);margin:0 10px">·</span> 기화 <span aria-hidden="true" style="color:var(--soft);margin:0 10px">·</span> 액화 <span aria-hidden="true" style="color:var(--soft);margin:0 10px">·</span> 승화</p>
       </div>
 
-      <div style="display:flex;justify-content:space-between;align-items:center;padding-top:24px;border-top:1px solid color-mix(in srgb,var(--ink) 12%,transparent);font-size:22px;color:var(--soft)">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding-top:24px;border-top:1px solid color-mix(in srgb,var(--ink) 14%,transparent);font-size:22px;color:var(--soft)">
         <b style="color:var(--ink);font-weight:700">중학교 1학년 과학 · 단원 정리</b>
         <span>2026. 11. 05</span>
       </div>
     </div>
 
-    <div aria-hidden="true" style="position:relative;background:var(--ink);color:var(--paper);padding:96px 72px;display:flex;flex-direction:column;justify-content:space-between;border-left:8px solid var(--accent)">
-      <div style="display:flex;justify-content:space-between;align-items:center;font-size:19px;font-weight:700;letter-spacing:.12em;color:var(--muted)">
-        <span>UNIT OVERVIEW</span>
-        <span>01 / 06</span>
+    <div aria-hidden="true" style="position:relative;background:var(--ink);color:var(--paper);padding:96px 76px 84px;display:flex;flex-direction:column;justify-content:space-between;border-left:6px solid var(--accent)">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;padding-bottom:20px;border-bottom:1px solid color-mix(in srgb,var(--paper) 16%,transparent);font-size:20px;font-weight:600;color:var(--muted)">
+        <span style="color:var(--accent-light)">단원 구성 요약</span>
+        <span style="font-variant-numeric:tabular-nums">01 / 06</span>
       </div>
-      <div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:24px;margin:auto 0">
-        <p style="font-size:192px;font-weight:800;color:var(--paper);line-height:1;letter-spacing:-6px;margin:0;font-variant-numeric:tabular-nums">6갈래</p>
-        <div style="width:120px;height:6px;border-radius:999px;background:var(--accent-light)"></div>
-        <p style="font-size:26px;font-weight:700;color:var(--accent-light);letter-spacing:.18em;margin:0">SIX PHASE CHANGES</p>
-        <p style="font-size:23px;line-height:1.5;color:var(--muted);max-width:420px;margin-top:8px">고체 · 액체 · 기체 사이를 오가는<br>여섯 가지 상태 변화와 열에너지 출입</p>
+      <div style="display:flex;flex-direction:column;align-items:flex-start;gap:22px;margin:auto 0">
+        <p style="font-size:184px;font-weight:800;color:var(--paper);line-height:1;letter-spacing:-6px;margin:0;font-variant-numeric:tabular-nums">6갈래</p>
+        <div style="width:100%;height:1px;background:color-mix(in srgb,var(--paper) 20%,transparent)"></div>
+        <p style="font-size:26px;font-weight:700;color:var(--accent-light);margin:0">여섯 가지 상태 변화</p>
+        <p style="font-size:23px;line-height:1.56;color:var(--muted);max-width:460px">고체 · 액체 · 기체 사이를 오가는<br>여섯 가지 상태 변화와 열에너지 출입</p>
       </div>
-      <div style="display:flex;justify-content:space-between;padding-top:20px;border-top:1px solid color-mix(in srgb,var(--paper) 16%,transparent);font-size:20px;color:var(--muted)">
+      <div style="display:flex;justify-content:space-between;padding-top:20px;border-top:1px solid color-mix(in srgb,var(--paper) 16%,transparent);font-size:21px;color:var(--muted)">
         <span>손풀기 4 · 개념 3 · 퀴즈 7</span>
         <span style="color:var(--accent-light);font-weight:700">S 자습 · P 인쇄</span>
       </div>

@@ -66,8 +66,8 @@ body{
 .head{display:flex;flex-direction:column;gap:12px}
 .slide:not(.cx):not(.center):not(.pack)>.head{padding-bottom:18px;border-bottom:1px solid color-mix(in srgb,var(--ink) 9%,transparent)}
 .slide.dark:not(.cx):not(.center):not(.pack)>.head{border-bottom-color:color-mix(in srgb,var(--paper) 12%,transparent)}
-.eyebrow{font-size:22px;font-weight:700;color:var(--part-tone,var(--accent-text));letter-spacing:.08em;display:inline-flex;align-items:center}
-.eyebrow::before{content:"";display:inline-block;flex:none;width:16px;height:2.5px;border-radius:999px;background:var(--part-tone,currentColor);margin-right:12px}
+.eyebrow{font-size:21px;font-weight:700;color:var(--part-tone,var(--soft));letter-spacing:.08em;display:inline-flex;align-items:center}
+.eyebrow::before{content:"";display:inline-block;flex:none;width:12px;height:1.5px;border-radius:0;background:var(--part-tone,currentColor);margin-right:10px}
 .dark .eyebrow,.dark .num{color:var(--accent-light)}
 .dark.center{--accent:var(--accent-light)}
 .orange .eyebrow{color:var(--ink)}
@@ -82,10 +82,10 @@ body{
 .f1{flex:1}.f2{flex:2}.f3{flex:3}
 .card{
   color:var(--ink);background:var(--paper);
-  border:1px solid color-mix(in srgb,var(--ink) 11%,transparent);
-  border-radius:12px;padding:36px;
+  border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);
+  border-radius:4px;padding:36px;
   display:flex;flex-direction:column;gap:14px;
-  box-shadow:0 2px 10px color-mix(in srgb,var(--ink) 4%,transparent);
+  box-shadow:none;
 }
 .card h3{font-size:40px;font-weight:700;line-height:1.22;letter-spacing:-.02em}
 /* 강도 분리(glm-vs-ours §4-1): 시끄러운 것은 장에 하나. 조용한 상자는 헤어라인 하나로. */
@@ -100,7 +100,7 @@ body{
 .label{font-size:26px;font-weight:700;color:var(--accent-text);letter-spacing:.04em}
 ul.list{font-size:32px;line-height:1.65;padding-left:1.2em}
 ul.list li::marker{color:var(--accent)}
-.bar{width:220px;height:6px;border-radius:999px;background:linear-gradient(90deg,var(--accent) 0 62%,color-mix(in srgb,var(--line) 42%,transparent) 62% 100%)}
+.bar{width:180px;height:3px;border-radius:0;background:var(--accent)}
 .notes{display:none}
 .num{font-size:96px;font-weight:800;color:var(--accent);line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.04em}
 .flow{display:flex;align-items:center;gap:24px}
@@ -109,16 +109,18 @@ ul.list li::marker{color:var(--accent)}
 /* ── 인용 블록·알약·아이콘 ───────────────────────────────── */
 .callout{
   background:var(--light);color:var(--ink);
-  border:1px solid color-mix(in srgb,var(--ink) 10%,transparent);
-  border-left:4px solid var(--accent);border-radius:var(--r1);
-  padding:20px 30px;font-size:28px;font-weight:700;line-height:1.45;letter-spacing:-.015em;
+  border:none;border-top:1px solid color-mix(in srgb,var(--ink) 10%,transparent);
+  border-bottom:1px solid color-mix(in srgb,var(--ink) 10%,transparent);
+  border-left:3px solid var(--accent);border-radius:0;
+  padding:18px 28px;font-size:28px;font-weight:700;line-height:1.45;letter-spacing:-.015em;
   box-shadow:none;
 }
 .callout b{color:var(--accent-text)}
 .dark .callout{
-  background:color-mix(in srgb,var(--paper) 8%,var(--ink));color:var(--light);
-  border:1px solid color-mix(in srgb,var(--paper) 14%,transparent);
-  border-left:4px solid var(--accent-light);
+  background:color-mix(in srgb,var(--paper) 7%,var(--ink));color:var(--light);
+  border:none;border-top:1px solid color-mix(in srgb,var(--paper) 14%,transparent);
+  border-bottom:1px solid color-mix(in srgb,var(--paper) 14%,transparent);
+  border-left:3px solid var(--accent-light);border-radius:0;
 }
 .dark .callout b{color:var(--accent-light)}
 /* 결론 띠를 카드 밖 한 줄로 내리는 조용한 변형 — 인라인 텍스트, 면·띠 없음 */
@@ -195,10 +197,10 @@ ul.list li::marker{color:var(--accent)}
 }
 .add.new{background:var(--blue-soft);color:var(--ink);border-radius:var(--r1);box-shadow:var(--shadow-1)}
 .add.new b{color:var(--accent-text)}
-.qtag{display:inline-block;font-size:24px;font-weight:700;color:var(--blue-text);background:var(--blue-soft);border:1px solid color-mix(in srgb,var(--blue) 22%,transparent);border-radius:999px;padding:7px 20px}
-.badge{align-self:flex-start;font-size:24px;font-weight:700;color:var(--blue-text);background:var(--blue-soft);border:1px solid color-mix(in srgb,var(--blue) 22%,transparent);border-radius:999px;padding:7px 20px}
+.qtag{display:inline-block;font-size:22px;font-weight:700;color:var(--blue-text);background:var(--blue-soft);border:1px solid color-mix(in srgb,var(--blue) 22%,transparent);border-radius:3px;padding:6px 16px}
+.badge{align-self:flex-start;font-size:22px;font-weight:700;color:var(--blue-text);background:var(--blue-soft);border:1px solid color-mix(in srgb,var(--blue) 22%,transparent);border-radius:3px;padding:6px 16px}
 .en{display:inline;font-size:24px;font-weight:500;vertical-align:4px;margin-left:6px;color:var(--soft)}
-.ex{font-size:26px;line-height:1.5;color:var(--ink);background:var(--light);border-left:4px solid color-mix(in srgb,var(--ink) 18%,transparent);border-radius:0 var(--r1) var(--r1) 0;padding:16px 20px}
+.ex{font-size:26px;line-height:1.5;color:var(--ink);background:var(--light);border-left:3px solid color-mix(in srgb,var(--ink) 22%,transparent);border-radius:0;padding:16px 22px}
 
 /* ── 인라인 SVG 그림 문자 ────────────────────────────────── */
 .dg{width:100%;height:auto;display:block;overflow:visible}
@@ -231,7 +233,7 @@ ul.list li::marker{color:var(--accent)}
 .cx-spin{transform-box:view-box;transform-origin:1440px 520px}
 .cx-text{position:absolute;left:128px;top:248px;width:980px;display:flex;flex-direction:column;gap:28px;z-index:3}
 .cx-eyebrow{font-size:26px;font-weight:700;color:var(--accent-light);letter-spacing:.12em;display:inline-flex;align-items:center}
-.cx-eyebrow::before{content:"";display:inline-block;flex:none;width:24px;height:3px;border-radius:999px;background:currentColor;margin-right:14px}
+.cx-eyebrow::before{content:"";display:inline-block;flex:none;width:22px;height:2px;border-radius:0;background:currentColor;margin-right:14px}
 .cx-title{font-size:128px;font-weight:800;line-height:1.08;letter-spacing:-.04em;min-height:142px;color:var(--paper);text-wrap:pretty}
 .cx-caret{display:inline-block;width:8px;height:108px;margin-left:8px;background:var(--accent-light);vertical-align:-4px}
 .cx-tokens{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
@@ -245,15 +247,15 @@ ul.list li::marker{color:var(--accent)}
 .cx.play .cx-badge{}
 
 /* ── 사실 칩·체크 행 ────────────────────────────────────── */
-.fact{font-size:23px;font-weight:700;color:var(--blue-text);background:var(--blue-soft);border:1px solid color-mix(in srgb,var(--blue) 18%,transparent);border-radius:999px;padding:8px 18px;align-self:flex-start;margin-top:8px}
+.fact{font-size:22px;font-weight:700;color:var(--blue-text);background:var(--blue-soft);border:1px solid color-mix(in srgb,var(--blue) 18%,transparent);border-radius:3px;padding:7px 16px;align-self:flex-start;margin-top:8px}
 /* 출처를 본문과 경쟁시키지 않는 조용한 행 — 면·띠 없이 작은 글자만 남긴다 */
 .fact--quiet{font-size:23px;font-weight:400;color:var(--soft);background:none;border:none;
   border-radius:0;padding:0;align-self:flex-start;margin-top:auto}
 .dark .fact--quiet{color:var(--light)}
-.todo{display:flex;align-items:center;gap:28px;background:var(--paper);border:1px solid transparent;border-radius:var(--r2);padding:24px 32px;cursor:pointer;box-shadow:var(--shadow-surface);transition-property:background-color,border-color,box-shadow;transition-duration:150ms;transition-timing-function:ease-out}
+.todo{display:flex;align-items:center;gap:28px;background:var(--paper);border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);border-radius:4px;padding:24px 32px;cursor:pointer;box-shadow:none;transition-property:background-color,border-color;transition-duration:150ms;transition-timing-function:ease-out}
 .todo h4{font-size:36px;font-weight:800;letter-spacing:-.015em}
 .todo p{font-size:28px;color:var(--soft)}
-.tbox{width:48px;height:48px;flex:none;border:1.5px solid color-mix(in srgb,var(--soft) 55%,transparent);border-radius:12px;display:flex;align-items:center;justify-content:center;transition-property:background-color,border-color;transition-duration:150ms;transition-timing-function:ease-out}
+.tbox{width:44px;height:44px;flex:none;border:1.5px solid color-mix(in srgb,var(--soft) 55%,transparent);border-radius:3px;display:flex;align-items:center;justify-content:center;transition-property:background-color,border-color;transition-duration:150ms;transition-timing-function:ease-out}
 .todo.done{border-color:color-mix(in srgb,var(--accent) 40%,transparent);border-left:4px solid var(--accent);background:var(--accent-soft)}
 .todo.done .tbox{background:var(--accent);border-color:var(--accent)}
 .todo.done .tbox::after{content:"✓";color:var(--paper);font-size:34px;font-weight:800}
@@ -2790,7 +2792,7 @@ body.st-presenter #edThemes,html.ed-deck:not(.ed-ready) #edThemes{display:none!i
 .ox.x{background:var(--danger)}
 
 /* [Major-1] s02 책상 대조 장 — 위험/안전 배지와 상황 미니 칩 */
-.pt-badge{align-self:flex-start;font-size:24px;font-weight:800;border-radius:999px;padding:6px 22px}
+.pt-badge{align-self:flex-start;font-size:23px;font-weight:800;border-radius:3px;padding:6px 18px}
 .pt-badge.risk{color:var(--danger);border:2.5px solid var(--danger);background:color-mix(in srgb,var(--danger) 8%,var(--paper))}
 .pt-badge.safe{color:var(--success);border:2.5px solid var(--success);background:color-mix(in srgb,var(--success) 8%,var(--paper))}
 .pt-scene{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;background:var(--light);border-radius:var(--r1);padding:12px 10px;font-size:21px;font-weight:700;color:var(--soft)}
@@ -2803,10 +2805,10 @@ body.st-presenter #edThemes,html.ed-deck:not(.ed-ready) #edThemes{display:none!i
 .chk-o .opt-eg{display:block;margin-top:12px;font-size:22px;line-height:1.4;color:var(--soft);background:var(--light);border-radius:var(--r1);padding:10px 16px}
 
 /* [Major-3] s6 주의 태그 — 고유식별정보 포함 항목 표시 */
-.pt-warn-tag{display:inline-block;margin-top:8px;font-size:21px;font-weight:800;color:var(--danger);border:2px solid var(--danger);border-radius:999px;padding:2px 14px}
+.pt-warn-tag{display:inline-block;margin-top:8px;font-size:21px;font-weight:800;color:var(--danger);border:1.5px solid var(--danger);border-radius:3px;padding:2px 12px}
 
 /* [Blocker-1] s11 단체방 — 마스킹 명단 미리보기 카드 */
-.pt-mask{display:flex;flex-direction:column;gap:2px;background:var(--paper);border:1.5px solid var(--line);border-radius:10px;padding:8px 16px;margin-top:6px;min-width:340px}
+.pt-mask{display:flex;flex-direction:column;gap:2px;background:var(--paper);border:1.5px solid var(--line);border-radius:4px;padding:8px 16px;margin-top:6px;min-width:340px}
 .pt-mrow{display:flex;justify-content:space-between;gap:16px;font-size:21px;color:var(--ink);line-height:1.55}
 
 /* [Major-4] s12 유출 대응 — 3단계 시간축 행동 도식 */
@@ -2818,7 +2820,7 @@ body.st-presenter #edThemes,html.ed-deck:not(.ed-ready) #edThemes{display:none!i
 .pt-what b{display:block;font-size:26px;color:var(--ink)}
 
 /* [Major-4][Major-5] 대형 강조 수치 블록 — 수치는 같은 장 사실 칩과 대조된 값만 쓴다 */
-.pt-kpi{display:flex;flex-direction:column;gap:6px;border-radius:var(--r2);padding:16px 24px}
+.pt-kpi{display:flex;flex-direction:column;gap:6px;border-radius:4px;padding:16px 24px}
 .pt-kpi b{font-size:46px;font-weight:800;line-height:1.15}
 .pt-kpi p{font-size:23px;font-weight:600;color:var(--soft);line-height:1.35}
 .pt-kpi.info{background:var(--blue-soft);border:2px solid var(--blue)}
@@ -2827,7 +2829,7 @@ body.st-presenter #edThemes,html.ed-deck:not(.ed-ready) #edThemes{display:none!i
 .pt-kpi.warn b{color:var(--danger)}
 
 /* [Minor-3][Blocker-3] s16 내 자리 점검표 — 3열 카드형 실천 항목 */
-.pt-when-tag{display:inline-block;font-size:21px;font-weight:700;color:var(--blue-text);background:var(--blue-soft);border-radius:999px;padding:4px 16px}
+.pt-when-tag{display:inline-block;font-size:21px;font-weight:700;color:var(--blue-text);background:var(--blue-soft);border-radius:3px;padding:4px 14px}
 
 </style>
 <meta name="edu-deck-arc" content="contrast">
@@ -2967,61 +2969,58 @@ body.st-presenter #edThemes,html.ed-deck:not(.ed-ready) #edThemes{display:none!i
 <symbol id="i-si-cdn" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="50" r="32"/><ellipse cx="50" cy="50" rx="14" ry="32"/><path d="M18 50H82"/></g><g fill="currentColor"><circle cx="24" cy="30" r="5"/><circle cx="76" cy="30" r="5"/><circle cx="76" cy="70" r="5"/><circle cx="24" cy="70" r="5"/></g></symbol>
 </defs></svg>
 <!-- ==== 01-cover.html ==== -->
-<section class="slide cx" data-archetype="cover" data-variant="diagram" id="cover" data-sec="30" style="padding:104px 128px 88px;background:var(--paper);color:var(--ink);justify-content:space-between">
-  <div aria-hidden="true" style="position:absolute;left:0;top:0;bottom:0;width:14px;background:var(--accent)"></div>
-  <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:24px;border-bottom:1px solid color-mix(in srgb,var(--ink) 12%,transparent)">
-    <p class="cx-eyebrow" style="font-size:24px;font-weight:800;letter-spacing:.10em;color:var(--accent-text)">전 직원 기본 교육</p>
-    <p style="font-size:21px;font-weight:700;color:var(--soft);letter-spacing:.04em">20분 발표 과정 · 발표자 노트 포함</p>
+<section class="slide cx" data-archetype="cover" data-variant="diagram" id="cover" data-sec="30" style="padding:96px 124px 82px;background:var(--paper);color:var(--ink);justify-content:space-between">
+  <div aria-hidden="true" style="position:absolute;left:0;top:0;bottom:0;width:10px;background:var(--accent)"></div>
+  <div style="display:flex;justify-content:space-between;align-items:baseline;padding-bottom:22px;border-bottom:1px solid color-mix(in srgb,var(--ink) 14%,transparent)">
+    <p class="cx-eyebrow" style="font-size:23px;font-weight:700;letter-spacing:.08em;color:var(--accent-text)">전 직원 기본 교육</p>
+    <p style="font-size:21px;font-weight:600;color:var(--soft);letter-spacing:.02em">20분 발표 과정 · 발표자 노트 포함</p>
   </div>
 
-  <div style="display:grid;grid-template-columns:1.1fr .9fr;gap:72px;align-items:center;margin:auto 0">
-    <div style="display:flex;flex-direction:column;gap:30px">
-      <div aria-hidden="true" style="width:68px;height:6px;border-radius:999px;background:var(--accent)"></div>
-      <h1 class="cx-title" style="font-size:100px;line-height:1.14;letter-spacing:-.035em;font-weight:800;color:var(--ink);min-height:122px"><span data-text="개인정보 보호 기본" id="cx-typed"></span><span class="cx-caret" style="height:86px;background:var(--accent)"></span></h1>
-      <p class="cx-sub" style="font-size:34px;line-height:1.48;color:var(--soft);font-weight:500">모으고, 쓰고, 버리는 매일의 습관을 바꿉니다</p>
-      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:6px">
-        <span style="font-size:21px;font-weight:700;color:var(--accent-text);background:var(--accent-soft);border-radius:6px;padding:8px 16px">개인정보</span>
-        <span style="font-size:21px;font-weight:700;color:var(--blue-text);background:var(--blue-soft);border-radius:6px;padding:8px 16px">고유식별</span>
-        <span style="font-size:21px;font-weight:700;color:var(--blue-text);background:var(--blue-soft);border-radius:6px;padding:8px 16px">보관 습관</span>
-        <span style="font-size:21px;font-weight:700;color:var(--soft);background:var(--light);border-radius:6px;padding:8px 16px">72시간 대응</span>
-      </div>
+  <div style="display:grid;grid-template-columns:1.12fr .88fr;gap:76px;align-items:center;margin:auto 0">
+    <div style="display:flex;flex-direction:column;gap:28px">
+      <h1 class="cx-title" style="font-size:104px;line-height:1.12;letter-spacing:-.035em;font-weight:800;color:var(--ink);min-height:122px"><span data-text="개인정보 보호 기본" id="cx-typed"></span><span class="cx-caret" style="height:86px;background:var(--accent)"></span></h1>
+      <p class="cx-sub" style="font-size:33px;line-height:1.5;color:var(--soft);font-weight:500">모으고, 쓰고, 버리는 매일의 습관을 바꿉니다</p>
+      <p style="font-size:22px;font-weight:600;color:var(--ink);padding-top:20px;border-top:1px solid color-mix(in srgb,var(--ink) 14%,transparent);letter-spacing:-.01em">개인정보 정의 <span aria-hidden="true" style="color:var(--soft);margin:0 10px">·</span> 고유식별정보 <span aria-hidden="true" style="color:var(--soft);margin:0 10px">·</span> 보관 습관 <span aria-hidden="true" style="color:var(--soft);margin:0 10px">·</span> 72시간 대응</p>
     </div>
 
-    <div aria-hidden="true" style="background:var(--light);border:1px solid color-mix(in srgb,var(--ink) 10%,transparent);border-radius:16px;padding:40px 44px;display:flex;flex-direction:column;gap:24px">
-      <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:16px;border-bottom:1px solid color-mix(in srgb,var(--ink) 10%,transparent)">
-        <span style="font-size:19px;font-weight:800;letter-spacing:.10em;color:var(--soft)">PROTECTION CYCLE</span>
-        <span style="font-size:19px;font-weight:700;color:var(--accent-text)">3 CORE HABITS</span>
+    <div aria-hidden="true" style="background:var(--light);border:1px solid color-mix(in srgb,var(--ink) 16%,transparent);border-radius:0;padding:36px 40px;display:flex;flex-direction:column;gap:22px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;padding-bottom:14px;border-bottom:1px solid color-mix(in srgb,var(--ink) 16%,transparent)">
+        <span style="font-size:20px;font-weight:700;color:var(--ink)">보호 순환 구조</span>
+        <span style="font-size:20px;font-weight:700;color:var(--accent-text)">핵심 습관 3단계</span>
       </div>
-      <svg aria-hidden="true" width="600" height="440" viewBox="0 0 600 440" style="width:100%;height:auto">
-        <rect x="190" y="16" width="220" height="104" rx="14" fill="var(--ink)"/>
-        <rect x="210" y="30" width="52" height="5" rx="2.5" fill="var(--accent-light)"/>
-        <text x="300" y="68" text-anchor="middle" style="font-size:30px;font-weight:800;fill:var(--paper)">보호</text>
-        <text x="300" y="100" text-anchor="middle" style="font-size:20px;font-weight:500;fill:var(--muted)">매일의 습관</text>
+      <svg aria-hidden="true" width="600" height="432" viewBox="0 0 600 432" style="width:100%;height:auto">
+        <rect x="180" y="12" width="240" height="102" rx="0" fill="var(--ink)"/>
+        <rect x="180" y="12" width="6" height="102" fill="var(--accent-light)"/>
+        <text x="300" y="62" text-anchor="middle" style="font-size:30px;font-weight:800;fill:var(--paper)">개인정보 보호</text>
+        <text x="300" y="94" text-anchor="middle" style="font-size:20px;font-weight:500;fill:var(--muted)">매일의 업무 습관</text>
 
-        <path d="M240 120 V168 H126 V206" fill="none" stroke="var(--blue)" stroke-width="2.5"/>
-        <path d="M360 120 V168 H474 V206" fill="none" stroke="var(--blue)" stroke-width="2.5"/>
-        <path d="M126 306 V356 H204" fill="none" stroke="var(--line)" stroke-width="2.2" stroke-dasharray="6 6"/>
-        <path d="M474 306 V356 H396" fill="none" stroke="var(--line)" stroke-width="2.2" stroke-dasharray="6 6"/>
+        <path d="M240 114 V162 H126 V200" fill="none" stroke="var(--ink)" stroke-opacity=".45" stroke-width="1.8"/>
+        <path d="M360 114 V162 H474 V200" fill="none" stroke="var(--ink)" stroke-opacity=".45" stroke-width="1.8"/>
+        <path d="M126 300 V356 H198" fill="none" stroke="var(--line)" stroke-width="1.6" stroke-dasharray="5 5"/>
+        <path d="M474 300 V356 H402" fill="none" stroke="var(--line)" stroke-width="1.6" stroke-dasharray="5 5"/>
 
-        <rect x="24" y="206" width="204" height="100" rx="12" fill="var(--paper)" stroke="color-mix(in srgb,var(--ink) 14%,transparent)" stroke-width="1.5"/>
-        <text x="126" y="248" text-anchor="middle" style="font-size:25px;font-weight:800;fill:var(--ink)">01. 최소한만</text>
-        <text x="126" y="280" text-anchor="middle" style="font-size:20px;fill:var(--soft)">필요한 항목만 수집</text>
+        <rect x="20" y="200" width="212" height="100" rx="0" fill="var(--paper)" stroke="var(--ink)" stroke-opacity=".35" stroke-width="1.4"/>
+        <rect x="20" y="200" width="212" height="3" fill="var(--ink)"/>
+        <text x="126" y="244" text-anchor="middle" style="font-size:24px;font-weight:800;fill:var(--ink)">01. 최소한만</text>
+        <text x="126" y="276" text-anchor="middle" style="font-size:20px;fill:var(--soft)">필요한 항목만 수집</text>
 
-        <rect x="372" y="206" width="204" height="100" rx="12" fill="var(--paper)" stroke="color-mix(in srgb,var(--ink) 14%,transparent)" stroke-width="1.5"/>
-        <text x="474" y="248" text-anchor="middle" style="font-size:25px;font-weight:800;fill:var(--ink)">02. 잠가 두기</text>
-        <text x="474" y="280" text-anchor="middle" style="font-size:20px;fill:var(--soft)">권한 제한·암호 보관</text>
+        <rect x="368" y="200" width="212" height="100" rx="0" fill="var(--paper)" stroke="var(--ink)" stroke-opacity=".35" stroke-width="1.4"/>
+        <rect x="368" y="200" width="212" height="3" fill="var(--ink)"/>
+        <text x="474" y="244" text-anchor="middle" style="font-size:24px;font-weight:800;fill:var(--ink)">02. 잠가 두기</text>
+        <text x="474" y="276" text-anchor="middle" style="font-size:20px;fill:var(--soft)">권한 제한·암호 보관</text>
 
-        <rect x="204" y="318" width="192" height="96" rx="12" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
-        <text x="300" y="358" text-anchor="middle" style="font-size:25px;font-weight:800;fill:var(--accent-text)">03. 다 쓰면 지우기</text>
+        <rect x="198" y="314" width="204" height="100" rx="0" fill="var(--paper)" stroke="var(--accent)" stroke-width="1.8"/>
+        <rect x="198" y="314" width="204" height="4" fill="var(--accent)"/>
+        <text x="300" y="358" text-anchor="middle" style="font-size:24px;font-weight:800;fill:var(--accent-text)">03. 다 쓰면 지우기</text>
         <text x="300" y="390" text-anchor="middle" style="font-size:20px;fill:var(--ink)">지체 없는 완전 파기</text>
       </svg>
     </div>
   </div>
 
-  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:40px;padding-top:26px;border-top:1px solid color-mix(in srgb,var(--ink) 14%,transparent)">
-    <div style="display:flex;flex-direction:column;gap:4px"><span style="font-size:18px;font-weight:700;color:var(--soft)">주관 · 분류</span><b style="font-size:23px;font-weight:700;color:var(--ink)">정보보안·준법지원팀</b></div>
-    <div style="display:flex;flex-direction:column;gap:4px"><span style="font-size:18px;font-weight:700;color:var(--soft)">대상</span><b style="font-size:23px;font-weight:700;color:var(--ink)">전 임직원 (필수)</b></div>
-    <div style="display:flex;flex-direction:column;gap:4px"><span style="font-size:18px;font-weight:700;color:var(--soft)">일자</span><b style="font-size:23px;font-weight:700;color:var(--ink)">2026. 11. 05</b></div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:40px;padding-top:24px;border-top:1px solid color-mix(in srgb,var(--ink) 14%,transparent)">
+    <div style="display:flex;flex-direction:column;gap:4px"><span style="font-size:19px;font-weight:600;color:var(--soft)">주관 · 분류</span><b style="font-size:23px;font-weight:700;color:var(--ink)">정보보안·준법지원팀</b></div>
+    <div style="display:flex;flex-direction:column;gap:4px"><span style="font-size:19px;font-weight:600;color:var(--soft)">대상</span><b style="font-size:23px;font-weight:700;color:var(--ink)">전 임직원 (필수)</b></div>
+    <div style="display:flex;flex-direction:column;gap:4px"><span style="font-size:19px;font-weight:600;color:var(--soft)">일자</span><b style="font-size:23px;font-weight:700;color:var(--ink)">2026. 11. 05</b></div>
   </div>
   <aside class="notes">안녕하세요. 오늘 20분은 개인정보를 다루는 일상의 습관을 바로잡는 시간입니다. 표지 오른쪽 도식이 오늘의 전부입니다 — 최소한만 모으고, 잠가 두고, 다 쓰면 지우기. 이 세 습관이 개인정보 보호의 뼈대입니다. 키워드는 개인정보, 고유식별, 습관, 72시간 네 개. 어려운 법 이야기 대신 자리로 돌아가 바로 쓸 습관과 사고 대응만 다룹니다. 시작하겠습니다.</aside>
 </section>
@@ -3191,7 +3190,7 @@ body.st-presenter #edThemes,html.ed-deck:not(.ed-ready) #edThemes{display:none!i
       <p class="verdict" data-only="1">① 화면은 잠겼습니다</p>
       <p class="verdict" data-only="2">② 번호도 가려졌습니다</p>
       <p class="verdict" data-only="3">③ 전송도 안전합니다</p>
-      <p class="verdict" data-only="4" style="border:2.5px solid var(--success);color:var(--success);border-radius:999px;padding:8px 24px">✓ 네 습관 적용 완료</p>
+      <p class="verdict" data-only="4" style="border:2px solid var(--success);color:var(--success);border-radius:3px;padding:8px 22px">✓ 네 습관 적용 완료</p>
       <p class="fact" data-src="F09">법제처 「개인정보 보호법 시행령」(2026): 내부관리계획·접근권한·암호화</p>
     </div>
     <div class="win f1">
