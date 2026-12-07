@@ -105,8 +105,9 @@ class TestClassicUnchanged(unittest.TestCase):
             from playwright.sync_api import sync_playwright  # noqa: F401
         except ImportError:
             self.skipTest('playwright/PIL 없음 — 픽셀 샘플 생략')
-        baseline = pathlib.Path('/Users/kwak/Projects/skills/edu-deck-skills/outputs/'
-                                'dgate/20261123/design/baseline/base/s01.png')
+        baseline = pathlib.Path(
+            '~/Projects/skills/edu-deck-skills/outputs/dgate/20261123/design/baseline/base/s01.png'
+        ).expanduser()
         if not baseline.is_file():
             self.skipTest('기준선 PNG 없음 — 픽셀 샘플 생략')
         demo = ROOT / 'examples' / 'chart-edu-demo'
