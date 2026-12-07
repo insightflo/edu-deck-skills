@@ -22,39 +22,18 @@
 - 발표·인쇄 슬라이드는 1920×1080, 안쪽 여백 128px, 세로 flex입니다. 좁은 화면에는 [반응형 읽기 배치](responsive.md)를 적용합니다. 간격은 8px 배수나 `--s*` 토큰으로 조정합니다. 색·반경·시간은 [DESIGN_TOKENS.md](DESIGN_TOKENS.md)를 따릅니다.
 - 바탕: 기본(밝음) · `dark`(먹색) · `orange`(주황 전면). 가운데 정렬 `center`, 양끝 `between`.
 - **조각에는 `<script>` 를 넣지 않는다.** 움직임은 단계 속성으로만 만든다.
+- **덱 전용 CSS 클래스에는 `.ed-*` 접두사를 쓰지 않는다.** `.ed-toc`·`.ed-top`·`.ed-bot` 등은 뷰어 크롬 예약 이름이라 충돌한다(덱 약어 예: `.pd-*`, `.hr-*` 사용).
 - 각 슬라이드 끝에 `<aside class="notes">` 하나.
 
-## 원시 PPT 빌딩블록 조합 레시피 (Primitives-First)
+## 원시 PPT 빌딩블록 조합 레시피 (Primitives-First · Anti-AI-UI)
 
-스니펫 파일을 열지 않고도 아래 4가지 뼈대에 주제 맞춤 `svg.dg` 도식·`src/deck.css` 를 조합하면 정통 PPT 품질의 고유한 장을 더 적은 토큰과 더 빠른 턴으로 설계할 수 있다.
+스니펫 파일을 열지 않고도 아래 4가지 뼈대에 주제 맞춤 `svg.dg` 도식·`src/deck.css` 를 조합하면 둥근 웹 카드·알약 배지·가짜 영문 라벨이 없는 편집형 PPT 품질의 고유한 장을 설계할 수 있다(`design.md` 16절 준수).
 
-1. **무테두리 다단 설명(`.ppt-cols`)**: 2~3개 핵심 원칙·역할을 카드 테두리 남발 없이 얇은 세로 헤어라인으로 구획.
-   ```html
-   <section class="slide" data-archetype="traits-grid">
-     <div class="head"><p class="eyebrow">01 · 핵심 원칙</p><h2 class="title">한 문장 결론 제목</h2></div>
-     <div class="ppt-cols f1">
-       <div class="col" style="gap:16px" data-step="1"><span class="label">01</span><h3>원칙 이름</h3><p class="body">핵심 설명 1~2줄</p></div>
-       <div class="col" style="gap:16px" data-step="2"><span class="label">02</span><h3>원칙 이름</h3><p class="body">핵심 설명 1~2줄</p></div>
-       <div class="col" style="gap:16px" data-step="3"><span class="label">03</span><h3>원칙 이름</h3><p class="body">핵심 설명 1~2줄</p></div>
-     </div>
-     <div class="callout" data-step="4"><b>핵심 요약</b> 한 줄로 정리하는 실행 기준.</div>
-     <aside class="notes">…</aside>
-   </section>
-   ```
-2. **좌 결론 40% + 우 맞춤 도식 60%(`.row` + `.f2` + `.f3` + `svg.dg`)**: 프로세스·구조·메커니즘을 카드 나열 대신 주제 전용 도식으로 직관화.
-   ```html
-   <section class="slide" data-archetype="mechanism">
-     <div class="head"><p class="eyebrow">02 · 작동 원리</p><h2 class="title">흐름 한눈에 보기</h2></div>
-     <div class="row f1" style="align-items:center;gap:56px">
-       <div class="col f2" style="gap:24px" data-step="1"><p class="body">핵심 논리 설명</p><p class="fact" data-src="F01">출처: 기준값</p></div>
-       <div class="card card--quiet f3" data-step="2"><svg class="dg" role="img" aria-label="주제 도식" viewBox="0 0 880 480">…</svg></div>
-     </div>
-     <div class="ppt-foot"><span>과정명</span><span>출처·기준일</span></div>
-     <aside class="notes">…</aside>
-   </section>
-   ```
-3. **상단 핵심 수치 + 하단 대비/근거**: 숫자 1~3개를 `font-variant-numeric:tabular-nums` 큰 타이포로 세우고 아래에 짧은 해석·행동 기준 배치.
-4. **다크 강조 선언(`.slide.dark.center`)**: 파트 전환·핵심 선언 1~2장에만 배치해 전체 순백 PPT 리듬에 호흡을 준다.
+1. **비대칭 편집 분할 + 가로 헤어라인 표(34/66 · 62/38)**: 매번 동일한 3단 카드 대칭을 반복하지 않고, 왼쪽 1/3에 핵심 선언·오른쪽 2/3에 `1px` 가로 헤어라인 대조표나 실제 사례 문장을 배치한다.
+2. **실물 아티팩트 대비(문서 원문+첨삭 ↔ 재작성본)**: 추상적인 "나쁨/좋음" 4줄 상자 대신, 실제 보고서 발췌문·빨간펜 취소선·수치 표처럼 청중이 눈으로 판별할 구체적 자료를 `0~4px` 직각 프레임으로 대비한다.
+3. **비례 도식·치수선(`svg.dg`)**: 둥근 상자+베지어 S곡선 플로우차트를 피하고, 비례 막대·직교 헤어라인·압축 구조(`42 → 3 → 1`)·실측 수치 축으로 구조를 직관화한다.
+4. **극도로 절제한 다크 호흡 장(`.slide.dark.center`)**: 장식 막대·하단 유리 칩 없이 순수 흑색 면 위 명조/고딕·얇음/굵음 대비 한 문장만으로 호흡을 바꾼다.
+5. **무테두리 다단(`.ppt-cols`)·꼬리말(`.ppt-foot`)**: 2~3개 원칙을 나란히 놓을 때는 그림자 카드 대신 세로 헤어라인(`.ppt-cols`)을 쓰고, 필요 시 `deck.json` `"font": "gowun-batang"` 으로 제목 명조 + 본문 `Pretendard` 조합을 쓴다.
 
 ## 배치·글자
 
