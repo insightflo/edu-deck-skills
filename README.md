@@ -96,7 +96,7 @@ Set `"family"` in `deck.json` (`studio`, `vivid`, `drawing`, or omit for `classi
 <td width="50%" valign="top">
 <a href="https://insightflo.github.io/edu-deck-skills/examples/webgl-poc/index.html"><img src="assets/readme/screenshots/keynote-3d-webgl.png" width="100%" alt="Real-time 3D WebGL2 keynote stage with volumetric pendant lamp lighting and kinetic typography"></a>
 <b>Real-Time 3D WebGL2 Keynote</b> · Stage POC<br>
-<sub><code>keynote-3d</code> · Custom WebGL2 shaders, volumetric light, procedural audio &amp; hash deeplinks</sub><br>
+<sub><code>keynote-3d</code> · WebGL2 GGX PBR, HDR bloom, 10 GLSL transitions, procedural audio &amp; hash deeplinks</sub><br>
 <sub><a href="https://insightflo.github.io/edu-deck-skills/examples/webgl-poc/index.html">▶ Live</a> · <a href="examples/webgl-poc">Source</a></sub>
 </td>
 </tr>

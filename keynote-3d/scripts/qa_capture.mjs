@@ -4,15 +4,21 @@ import path from 'node:path';
 import fs from 'node:fs/promises';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const sample = path.resolve(here, '../examples/phase1-sample/index.html');
+const targetArg = process.argv[2];
+const sample = targetArg
+  ? path.resolve(targetArg)
+  : path.resolve(here, '../examples/phase1-sample/index.html');
 const outDir = process.env.K3D_SHOT_DIR || path.resolve(here, './shots');
+const prefix = process.env.K3D_PREFIX || 'k3d';
 await fs.mkdir(outDir, { recursive: true });
 
 const result = {
+  target: sample,
   pageerrors: [],
   consoleErrors: [],
   externalRequests: [],
   checks: {},
+  sceneProbes: {},
   shots: {}
 };
 
@@ -29,72 +35,110 @@ page.on('request', req => {
   if (/^https?:\/\//i.test(url)) result.externalRequests.push(url);
 });
 
+async function probeCanvas() {
+  return page.evaluate(() => {
+    const c = document.querySelector('#stage');
+    const probe = document.createElement('canvas');
+    probe.width = 64; probe.height = 64;
+    const g = probe.getContext('2d', { willReadFrequently: true });
+    g.drawImage(c, 0, 0, 64, 64);
+    const px = g.getImageData(0, 0, 64, 64).data;
+    let sum = 0, lit = 0, bright = 0;
+    for (let i = 0; i < px.length; i += 4) {
+      const v = (px[i] + px[i + 1] + px[i + 2]) / 3;
+      sum += v;
+      if (v > 12) lit++;
+      if (v > 90) bright++;
+    }
+    const n = px.length / 4;
+    return { mean: +(sum / n).toFixed(2), litRatio: +(lit / n).toFixed(3), brightRatio: +(bright / n).toFixed(3), width: c.width, height: c.height };
+  });
+}
+
 const started = Date.now();
 await page.goto(pathToFileURL(sample).href + '?headless=1', { waitUntil: 'load' });
 await page.waitForFunction(() => window.ready === true, null, { timeout: 10000 });
 result.checks.readyMs = Date.now() - started;
 result.checks.webgl2 = await page.evaluate(() => !!document.querySelector('#stage')?.getContext('webgl2'));
+result.checks.hasKn3d = await page.evaluate(() => typeof window.kn3d?.go === 'function');
+result.checks.hasWebglDeck = await page.evaluate(() => typeof window.webglDeck?.goto === 'function');
+result.checks.sceneCount = await page.evaluate(() => window.kn3d.scenes.length);
 result.checks.initialState = await page.evaluate(() => window.kn3d.state());
 
+// Interaction checks: click, wheel, hash, blackout, numeric transition, overview
 await page.mouse.click(1120, 360);
-await page.waitForTimeout(260);
+await page.waitForTimeout(240);
 result.checks.afterClick = await page.evaluate(() => window.kn3d.state());
 
 await page.mouse.wheel(0, 260);
-await page.waitForTimeout(520);
+await page.waitForTimeout(500);
 result.checks.afterWheel = await page.evaluate(() => window.kn3d.state());
 
 await page.evaluate(() => { location.hash = '#2-2'; });
-await page.waitForTimeout(700);
+await page.waitForTimeout(650);
 result.checks.afterHash = await page.evaluate(() => window.kn3d.state());
 result.checks.hash = await page.evaluate(() => location.hash);
 
-async function capture(scene, beat, name) {
-  await page.evaluate(([s, b]) => window.kn3d.go(s, b), [scene, beat]);
-  await page.waitForTimeout(1250);
-  const file = path.join(outDir, name);
-  await page.screenshot({ path: file, fullPage: false });
-  result.shots[name] = file;
-}
-await capture(1, 1, 'k3d-scene1.png');
-await capture(2, 2, 'k3d-scene2.png');
-await capture(3, 3, 'k3d-scene3.png');
+await page.keyboard.press('.');
+await page.waitForTimeout(120);
+result.checks.blackoutOn = await page.evaluate(() => document.body.classList.contains('blackout'));
+await page.keyboard.press('.');
+await page.waitForTimeout(120);
+result.checks.blackoutOff = await page.evaluate(() => !document.body.classList.contains('blackout'));
 
-result.checks.pixelProbe = await page.evaluate(() => {
-  const c = document.querySelector('#stage');
-  const probe = document.createElement('canvas');
-  probe.width = 64; probe.height = 64;
-  const g = probe.getContext('2d', { willReadFrequently: true });
-  g.drawImage(c, 0, 0, 64, 64);
-  const px = g.getImageData(0, 0, 64, 64).data;
-  let sum = 0, lit = 0;
-  for (let i = 0; i < px.length; i += 4) {
-    const v = (px[i] + px[i + 1] + px[i + 2]) / 3;
-    sum += v;
-    if (v > 12) lit++;
-  }
-  return { mean: sum / (px.length / 4), litRatio: lit / (px.length / 4), width: c.width, height: c.height };
-});
+// Numeric key transition test (key '5' = daybreak)
+await page.keyboard.press('5');
+await page.waitForTimeout(220);
+result.checks.afterTxKey = await page.evaluate(() => window.kn3d.state());
 
+// Capture every scene at settled hero framing (?quick&headless=1 for crisp screenshots)
 const quickStarted = Date.now();
 await page.goto(pathToFileURL(sample).href + '?quick&headless=1', { waitUntil: 'load' });
 await page.waitForFunction(() => window.ready === true, null, { timeout: 10000 });
 result.checks.quickReadyMs = Date.now() - quickStarted;
 
+const count = result.checks.sceneCount;
+for (let s = 1; s <= count; s++) {
+  const b = s === 1 ? 1 : 2;
+  await page.evaluate(([si, bi]) => window.kn3d.go(si, bi), [s, b]);
+  await page.waitForTimeout(360);
+  const name = `${prefix}-scene${s}.png`;
+  const file = path.join(outDir, name);
+  await page.screenshot({ path: file, fullPage: false });
+  result.shots[name] = file;
+  result.sceneProbes[`scene${s}`] = await probeCanvas();
+}
+
+// Also capture Overview panel ('o') to verify live 3D thumbnail capture
+await page.keyboard.press('o');
+await page.waitForTimeout(500);
+const ovFile = path.join(outDir, `${prefix}-overview.png`);
+await page.screenshot({ path: ovFile, fullPage: false });
+result.shots[`${prefix}-overview.png`] = ovFile;
+result.checks.overviewThumbCount = await page.evaluate(() =>
+  [...document.querySelectorAll('#ovGrid .ov-thumb')].filter(img => img.src && img.src.startsWith('data:image/jpeg')).length
+);
+
 await browser.close();
 
+const allProbesOk = Object.values(result.sceneProbes).every(p => p.mean > 5 && p.litRatio > 0.05);
 const pass = result.pageerrors.length === 0
   && result.consoleErrors.length === 0
   && result.externalRequests.length === 0
   && result.checks.webgl2 === true
+  && result.checks.hasKn3d === true
+  && result.checks.hasWebglDeck === true
   && result.checks.readyMs < 10000
   && result.checks.quickReadyMs < 5000
   && result.checks.afterClick.beat === 2
   && result.checks.afterWheel.beat === 3
   && result.checks.afterHash.scene === 2
   && result.checks.afterHash.beat === 2
-  && result.checks.pixelProbe.mean > 5
-  && result.checks.pixelProbe.litRatio > .05;
+  && result.checks.blackoutOn === true
+  && result.checks.blackoutOff === true
+  && result.checks.afterTxKey.tx === 'daybreak'
+  && result.checks.overviewThumbCount === count
+  && allProbesOk;
 
 console.log(JSON.stringify({ pass, ...result }, null, 2));
 process.exit(pass ? 0 : 1);
