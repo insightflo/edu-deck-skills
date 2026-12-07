@@ -2,8 +2,8 @@
 
 # 셸 클래스 사전
 
-조각은 `assets/snippets/*.html` 을 복사해 고치는 것이 기본이다. 이 문서는 고칠 때 쓰는 이름표다.
-아키타입 전용 클래스(rm-*, cmp, tok, cand, pb, tp, opt, qrow, ox, sk-*, ft …)는 조각 안의 예를 그대로 따른다.
+기본 저작은 아래 **원시 PPT 빌딩블록 6종**(`.head`·`.ppt-cols`·`.row/.f1/.f2`·`.card--quiet`·`.callout`·`svg.dg`)으로 직접 설계·조합하는 것이다. `assets/snippets/*.html` 은 복잡한 도식이나 기능 부품(`.chk`·`sources`)의 문법을 참고할 때만 여는 패턴 사전이며, 원형을 복사해 글자만 갈아 끼우지 않는다(authoring.md 3절).
+아키타입 전용 클래스(rm-*, cmp, tok, cand, pb, tp, opt, qrow, ox, sk-*, ft …)가 필요할 때만 해당 패턴의 구조를 참고해 변형한다.
 
 ## 슬라이드 뼈대
 
@@ -16,13 +16,45 @@
 </section>
 ```
 
-- `data-archetype` 필수(29종: references/layouts.md). 변형이 있으면 `data-variant`. 표지는 `cover` 아키타입에 `data-variant` 를 둔다 — 직접 설계한 표지(기본)는 `custom` 또는 `custom-<짧은이름>`, 카탈로그 폴백이면 split·center·bigstat·diagram·stripes·mosaic·시안 10종(editorial-lab·bold-poster·blueprint·monograph·learning-path·paper-collage·workbook-notes·future-portal·bauhaus·modular-cards) 중 하나다(계약: layouts.md "표지 직접 설계 계약"). `.cover-art` = 표지 그림 자리(«그림: …» 자리표시 → 주제에 맞게 다시 그림, layouts.md "표지 그림 자리").
+- `data-archetype` 은 **선택**이다(생략하면 엔진이 자동 배정). 지정할 때는 검사기가 아는 계열 이름만 쓴다(모르는 이름은 ERROR). 변형이 있으면 `data-variant`. 표지는 `cover` 아키타입에 `data-variant` 를 둔다 — 직접 설계한 표지(기본)는 `custom` 또는 `custom-<짧은이름>`, 카탈로그 출발점은 정통 PPT 4종(`executive`·`keynote`·`photo-split`·`band`) 포함 21종이다(계약: layouts.md "표지 직접 설계 계약"). `.cover-art` = 표지 그림 자리(«그림: …» 자리표시 → 주제에 맞게 다시 그림, layouts.md "표지 그림 자리").
 - `deck.json` 의 `"theme"` 이 `classic` 이외면 `<html data-theme="id">` 를, `"arc"` 를 쓰면 `<meta name="edu-deck-arc" content="id">` 를 빌드가 심는다(`scripts/tone_router.py` 의 목록). 조각이 직접 쓰는 속성이 아니다. 완성 덱에서 테마를 돌려 보는 저작 도구 미리보기: `?themes=1`·T 키로 패널, `?theme=<id>` 로 바로 적용, classic 은 속성 제거. 행은 `id · 한글명`+4점 스와치(지면·먹·주색·보조)로 표시하고, 미리보기는 `localStorage("edu-theme-preview-<파일이름>")` 에 남는 세션 오버라이드다 — 빌드 테마를 바꾸지 않고, 되돌리면 키를 삭제한다. 팩 덱·시리즈 포털은 자체 스타일 계층이라 비활성.
 - 복습 대상이 되는 장은 `data-key="영문키"` 를 붙일 수 있다(확인 문제 `.chk` 의 `data-review` 와 짝 맺기).
 - 발표·인쇄 슬라이드는 1920×1080, 안쪽 여백 128px, 세로 flex입니다. 좁은 화면에는 [반응형 읽기 배치](responsive.md)를 적용합니다. 간격은 8px 배수나 `--s*` 토큰으로 조정합니다. 색·반경·시간은 [DESIGN_TOKENS.md](DESIGN_TOKENS.md)를 따릅니다.
 - 바탕: 기본(밝음) · `dark`(먹색) · `orange`(주황 전면). 가운데 정렬 `center`, 양끝 `between`.
 - **조각에는 `<script>` 를 넣지 않는다.** 움직임은 단계 속성으로만 만든다.
 - 각 슬라이드 끝에 `<aside class="notes">` 하나.
+
+## 원시 PPT 빌딩블록 조합 레시피 (Primitives-First)
+
+스니펫 파일을 열지 않고도 아래 4가지 뼈대에 주제 맞춤 `svg.dg` 도식·`src/deck.css` 를 조합하면 정통 PPT 품질의 고유한 장을 더 적은 토큰과 더 빠른 턴으로 설계할 수 있다.
+
+1. **무테두리 다단 설명(`.ppt-cols`)**: 2~3개 핵심 원칙·역할을 카드 테두리 남발 없이 얇은 세로 헤어라인으로 구획.
+   ```html
+   <section class="slide" data-archetype="traits-grid">
+     <div class="head"><p class="eyebrow">01 · 핵심 원칙</p><h2 class="title">한 문장 결론 제목</h2></div>
+     <div class="ppt-cols f1">
+       <div class="col" style="gap:16px" data-step="1"><span class="label">01</span><h3>원칙 이름</h3><p class="body">핵심 설명 1~2줄</p></div>
+       <div class="col" style="gap:16px" data-step="2"><span class="label">02</span><h3>원칙 이름</h3><p class="body">핵심 설명 1~2줄</p></div>
+       <div class="col" style="gap:16px" data-step="3"><span class="label">03</span><h3>원칙 이름</h3><p class="body">핵심 설명 1~2줄</p></div>
+     </div>
+     <div class="callout" data-step="4"><b>핵심 요약</b> 한 줄로 정리하는 실행 기준.</div>
+     <aside class="notes">…</aside>
+   </section>
+   ```
+2. **좌 결론 40% + 우 맞춤 도식 60%(`.row` + `.f2` + `.f3` + `svg.dg`)**: 프로세스·구조·메커니즘을 카드 나열 대신 주제 전용 도식으로 직관화.
+   ```html
+   <section class="slide" data-archetype="mechanism">
+     <div class="head"><p class="eyebrow">02 · 작동 원리</p><h2 class="title">흐름 한눈에 보기</h2></div>
+     <div class="row f1" style="align-items:center;gap:56px">
+       <div class="col f2" style="gap:24px" data-step="1"><p class="body">핵심 논리 설명</p><p class="fact" data-src="F01">출처: 기준값</p></div>
+       <div class="card card--quiet f3" data-step="2"><svg class="dg" role="img" aria-label="주제 도식" viewBox="0 0 880 480">…</svg></div>
+     </div>
+     <div class="ppt-foot"><span>과정명</span><span>출처·기준일</span></div>
+     <aside class="notes">…</aside>
+   </section>
+   ```
+3. **상단 핵심 수치 + 하단 대비/근거**: 숫자 1~3개를 `font-variant-numeric:tabular-nums` 큰 타이포로 세우고 아래에 짧은 해석·행동 기준 배치.
+4. **다크 강조 선언(`.slide.dark.center`)**: 파트 전환·핵심 선언 1~2장에만 배치해 전체 순백 PPT 리듬에 호흡을 준다.
 
 ## 배치·글자
 

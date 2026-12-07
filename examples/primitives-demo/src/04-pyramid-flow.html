@@ -1,0 +1,107 @@
+<section class="slide" data-archetype="mechanism" data-key="synthesis">
+  <div class="head">
+    <p class="eyebrow">03 · 구조화 절차</p>
+    <h2 class="title">원천 사실에서 결론까지 세 단계 압축을 거칩니다</h2>
+  </div>
+
+  <div class="row f1" style="gap:52px;align-items:center;min-height:0">
+    <div class="col f2 pm-step-list">
+      <div class="pm-step-item" data-step="1">
+        <span class="pm-step-no">1</span>
+        <div>
+          <h4>사실 수집과 선별</h4>
+          <p>추측을 걷어내고 확인된 수치·현장 관찰만 남깁니다. 결론과 무관한 자료는 과감히 부록으로 내립니다.</p>
+        </div>
+      </div>
+      <div class="pm-step-item" data-step="2">
+        <span class="pm-step-no">2</span>
+        <div>
+          <h4>공통 원인으로 묶기</h4>
+          <p>비슷한 사실 2~3개를 하나의 원인 축으로 묶어, 의사결정자가 한눈에 비교할 세 가지 기준을 세웁니다.</p>
+        </div>
+      </div>
+      <div class="pm-step-item hot" data-step="3">
+        <span class="pm-step-no">3</span>
+        <div>
+          <h4>실행 권고 한 줄 도출</h4>
+          <p>세 축이 공통으로 가리키는 단일 권고안과 요청 기한을 도출해 보고서 1장의 결론으로 올립니다.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card card--quiet f3" style="padding:36px 38px;align-self:stretch;justify-content:center" data-step="2">
+      <svg class="dg" role="img" aria-label="원천 사실 6건이 근거 3축을 거쳐 실행 권고 1줄로 압축되는 구조화 흐름도" viewBox="0 0 920 520">
+        <!-- Stage labels -->
+        <text x="115" y="34" text-anchor="middle" style="font-size:21px;font-weight:800;fill:var(--soft);letter-spacing:.06em">STEP 1 · 사실</text>
+        <text x="455" y="34" text-anchor="middle" style="font-size:21px;font-weight:800;fill:var(--blue-text);letter-spacing:.06em">STEP 2 · 3축 묶음</text>
+        <text x="790" y="34" text-anchor="middle" style="font-size:21px;font-weight:800;fill:var(--accent-text);letter-spacing:.06em">STEP 3 · 결론</text>
+
+        <!-- Connectors Stage 1 -> 2 -->
+        <g fill="none" stroke="var(--line)" stroke-width="2">
+          <path d="M210 92 C265 92 270 116 325 116"/>
+          <path d="M210 156 C265 156 270 132 325 132"/>
+          <path d="M210 240 C265 240 270 264 325 264"/>
+          <path d="M210 304 C265 304 270 280 325 280"/>
+          <path d="M210 388 C265 388 270 412 325 412"/>
+          <path d="M210 452 C265 452 270 428 325 428"/>
+        </g>
+
+        <!-- Connectors Stage 2 -> 3 -->
+        <g fill="none" stroke="var(--accent)" stroke-width="2.6" marker-end="url(#ah)">
+          <path d="M585 124 C638 124 638 232 674 232"/>
+          <path d="M585 272 H674"/>
+          <path d="M585 420 C638 420 638 312 674 312"/>
+        </g>
+
+        <!-- Stage 1: 6 Fact Cards -->
+        <g>
+          <rect x="20" y="66" width="190" height="52" rx="8" fill="var(--paper)" stroke="color-mix(in srgb,var(--ink) 14%,transparent)" stroke-width="1.4"/>
+          <text x="115" y="99" text-anchor="middle" style="font-size:21px;font-weight:600;fill:var(--ink)">고객 인터뷰 기록</text>
+          <rect x="20" y="130" width="190" height="52" rx="8" fill="var(--paper)" stroke="color-mix(in srgb,var(--ink) 14%,transparent)" stroke-width="1.4"/>
+          <text x="115" y="163" text-anchor="middle" style="font-size:21px;font-weight:600;fill:var(--ink)">이탈 시점 로그</text>
+
+          <rect x="20" y="214" width="190" height="52" rx="8" fill="var(--paper)" stroke="color-mix(in srgb,var(--ink) 14%,transparent)" stroke-width="1.4"/>
+          <text x="115" y="247" text-anchor="middle" style="font-size:21px;font-weight:600;fill:var(--ink)">대안별 소요 비용</text>
+          <rect x="20" y="278" width="190" height="52" rx="8" fill="var(--paper)" stroke="color-mix(in srgb,var(--ink) 14%,transparent)" stroke-width="1.4"/>
+          <text x="115" y="311" text-anchor="middle" style="font-size:21px;font-weight:600;fill:var(--ink)">파일럿 개선 수치</text>
+
+          <rect x="20" y="362" width="190" height="52" rx="8" fill="var(--paper)" stroke="color-mix(in srgb,var(--ink) 14%,transparent)" stroke-width="1.4"/>
+          <text x="115" y="395" text-anchor="middle" style="font-size:21px;font-weight:600;fill:var(--ink)">개발·운영 공수</text>
+          <rect x="20" y="426" width="190" height="52" rx="8" fill="var(--paper)" stroke="color-mix(in srgb,var(--ink) 14%,transparent)" stroke-width="1.4"/>
+          <text x="115" y="459" text-anchor="middle" style="font-size:21px;font-weight:600;fill:var(--ink)">보안·규정 점검</text>
+        </g>
+
+        <!-- Stage 2: 3 Grouped Pillars -->
+        <g>
+          <rect x="325" y="80" width="260" height="88" rx="10" fill="var(--blue-soft)" stroke="color-mix(in srgb,var(--blue) 36%,transparent)" stroke-width="1.6"/>
+          <text x="455" y="118" text-anchor="middle" style="font-size:24px;font-weight:800;fill:var(--blue-text)">① 핵심 원인</text>
+          <text x="455" y="148" text-anchor="middle" style="font-size:20px;fill:var(--soft)">문제 지점 특정</text>
+
+          <rect x="325" y="228" width="260" height="88" rx="10" fill="var(--blue-soft)" stroke="color-mix(in srgb,var(--blue) 36%,transparent)" stroke-width="1.6"/>
+          <text x="455" y="266" text-anchor="middle" style="font-size:24px;font-weight:800;fill:var(--blue-text)">② 기대 효과</text>
+          <text x="455" y="296" text-anchor="middle" style="font-size:20px;fill:var(--soft)">대안별 성과 비교</text>
+
+          <rect x="325" y="376" width="260" height="88" rx="10" fill="var(--blue-soft)" stroke="color-mix(in srgb,var(--blue) 36%,transparent)" stroke-width="1.6"/>
+          <text x="455" y="414" text-anchor="middle" style="font-size:24px;font-weight:800;fill:var(--blue-text)">③ 실행 가능성</text>
+          <text x="455" y="444" text-anchor="middle" style="font-size:20px;fill:var(--soft)">일정·위험 대응</text>
+        </g>
+
+        <!-- Stage 3: Single Decision Recommendation -->
+        <g data-step="3">
+          <rect x="684" y="168" width="216" height="208" rx="14" fill="var(--ink)"/>
+          <rect x="708" y="188" width="52" height="5" rx="2.5" fill="var(--accent-light)"/>
+          <text x="792" y="240" text-anchor="middle" style="font-size:26px;font-weight:800;fill:var(--paper)">실행 권고</text>
+          <text x="792" y="274" text-anchor="middle" style="font-size:26px;font-weight:800;fill:var(--accent-light)">1문장 확정</text>
+          <text x="792" y="324" text-anchor="middle" style="font-size:20px;fill:var(--muted)">1장 결론으로 승격</text>
+          <text x="792" y="352" text-anchor="middle" style="font-size:20px;fill:var(--muted)">요청 기한 명시</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <div class="ppt-foot">
+    <span>의사결정 보고서 설계 · 구조화 흐름</span>
+    <span>자료 6건 → 묶음 3축 → 실행 권고 1문장</span>
+  </div>
+  <aside class="notes">실무에서 가장 막히는 부분은 "자료를 다 모았는데 첫 문장을 어떻게 뽑느냐"입니다. 오른쪽 흐름도처럼 생각은 왼쪽에서 오른쪽(사실→묶음→결론)으로 압축하고, 문서는 그 반대로 오른쪽의 결론을 1장에 먼저 꺼내 씁니다. →를 누르며 6개의 개별 자료가 3개의 근거 축으로 모이고, 마지막에 단일 실행 권고로 수렴하는 과정을 짚어 주세요. 이제 잠시 호흡을 고르며 보고서의 본질 한 문장을 확인하겠습니다.</aside>
+</section>

@@ -34,7 +34,7 @@ description: "Use when the user wants a multi-episode education or training seri
 - `<series>/references/series.md` 1~2절(편 나누기 기준)으로 편 목록을 정한다: 편 제목·한 줄 소개·장 수(10~16장)·기초/심화 구분. 기초편은 전체 그림 1개, 심화편은 주제별 2~4개가 기본.
 - 시리즈 제작 전에 경로(팩/legacy)를 `edu-deck/SKILL.md` 의 "경로 결정"으로 시리즈 단위로 한 번 정한다(기본값 없음, 애매하면 사용자에게 한 번 묻고, 물을 수 없으면 추천으로 진행해 근거를 남긴다). 한 시리즈의 편들이 같은 경로를 쓰는 것을 원칙으로 하며, 편마다 경로를 바꾸려면 이유를 구성안에 적는다.
   - 팩이면: `python3 <base>/scripts/pack_router.py --title "<시리즈 제목>" --outcomes … --audience …` 로 후보 3종·추천·흐름을 계산하고 `<base>/references/resource-packs.md` 를 읽어 디자인 1종·주흐름 1종·필요시 다른 보조활동 최대 2종을 정한다. 기본은 에이전트가 청중·수행 행동 근거로 확정해 구성안에 남기고(authoring.md 5절), 시안 3종 비교는 사용자가 요청할 때 쓰는 선택적 절차다(물을 수 없으면 추천으로 진행하며 근거를 남긴다). 팩 선택은 시리즈 제작 전 1회만 하고 모든 편이 같은 선택을 공유한다(같은 시리즈 안에서 다양성을 만들려고 편마다 바꾸지 않는다. 시리즈끼리는 `--recent` 로 최근 쓴 디자인을 넘겨 반복을 줄인다).
-  - legacy 면: `<base>/references/composition.md` 의 유형표·줄거리, `layouts.md`·`snippets/` 로 편을 만들고 편마다 `theme`(시리즈 안에서는 같은 테마를 권장) 을 `tone_router.py` 추천으로 정한다.
+  - legacy 면: `<base>/references/classes.md` 원시 PPT 빌딩블록·`diagrams.md` 도식으로 직접 설계·변형·조합하고 `layouts.md`·`snippets/` 를 참고 패턴 사전으로 활용하며, 편마다 `theme`(시리즈 안에서는 같은 테마를 권장) 을 `tone_router.py` 추천으로 정한다.
   - 시리즈 계열(family)을 쓰려면: series.json 의 `family`(studio·vivid·drawing, 생략·`classic`=계열 없음)와 각 편 deck.json 의 `family` 를 같은 값으로 맞춘다 — **한 시리즈에는 한 계열만** 온다(조립기가 다른 편을 거부한다). `family` 는 `theme` 과 함께 쓸 수 없다. 계열을 쓰면 허브·편이 그 계열 스킨으로 바뀌고 check_series 의 화면 렌더 검증이 필수가 된다.
   - 편별 수행 행동·평가 증거와 선택 이유를 구성안에 적는다. 시리즈의 디자인 일관성을 우선하되 편의 학습 목적에 맞춰 흐름은 달리할 수 있다. 이유 없는 무작위 디자인 전환은 하지 않는다.
 - 허브 유형을 정한다(선택 규칙은 series.md 3절): ①경로형(map — 단계·흐름이 있는 과정) ②책장형(shelf — 편이 독립적·고르는 맛) ③목록형(list — 편이 많고 정보 위주). 애매하면 추천과 근거를 구성안에 적고 진행한다(허브 유형은 구성안 승인 1회에서 함께 본다).
@@ -47,7 +47,7 @@ description: "Use when the user wants a multi-episode education or training seri
 - 비유·예시에는 도식·일러스트·장면 모형을 짝짓고 인라인 SVG를 우선한다. 개념 SVG 도식의 설계 규칙·문법·함정은 `<base>/references/diagrams.md`를 따른다(기본·팩 경로 공통). 라스터는 편당 합계 1.5MB 이내 base64만 사용한다. 외부 로딩은 금지한다. 자습·인쇄·움직임 줄이기에서 현재 의미 단계의 정적 완결을 확인한다.
 각 편 폴더 `<작업 폴더>/<NN>-<편-이름>/` 에서 edu-deck-solo 의 3~6단계(구성 → 조각 → 말투 교정(4.5) → 조립 → 검사)를 그대로 밟는다:
 - 새 편의 `deck.json`에는 `title`·`output`을 넣는다. 팩 편일 때만 `resource_pack`을 명시한다: `{"design":"workbook","flow":"follow","activities":[]}` — 디자인·주흐름은 시리즈에서 한 번 고른 선택을 모든 편이 공유한다. 선택 키 `summary`·`glossary`는 series.md 5절대로 편별로 작성한다. 기본 경로 편은 `resource_pack`을 넣지 않는다.
-- 새 편은 solo 4단계를 따른다. 기본(legacy) 경로는 snippets·아이콘·개념 SVG 도식으로 직접 저작하고, 팩 경로는 `<base>/references/resource-packs.md`의 init→직접 저작 경로를 따른다(init은 비어 있는 폴더에만 실행). 생성된 안내·자동 노트를 조사된 교육 내용과 실제 110~450자 노트로 교체하고, 같은 디자인 안에서 여러 배치 변형을 만든다. 각 편을 고정 cover→why→how로 만들지 않는다.
+- 새 편은 solo 4단계를 따른다. 기본(legacy) 경로는 원시 PPT 빌딩블록·아이콘·개념 SVG 도식으로 직접 설계·변형·조합하고(`snippets/` 원형 복붙 ≤30%, authoring.md 3절), 팩 경로는 `<base>/references/resource-packs.md`의 init(스타터)→장별 상이한 배치 직접 저작 경로를 따른다(init은 비어 있는 폴더에만 실행). 생성된 안내·자동 노트를 조사된 교육 내용과 실제 110~450자 노트로 교체하고, 같은 디자인 안에서 여러 배치 변형을 만든다. 각 편을 고정 cover→why→how로 만들지 않는다.
 - 팩 편도 공통 아이콘 묶음(icons.svg의 `i-*`·화살촉)과 개념 SVG 도식(`diagrams.md`)은 쓸 수 있다. 다만 legacy snippets·배치 클래스·CSS는 팩 편에 섞지 않는다. 확인 문제 `.chk`·자습·단계 공개 계약은 유지한다. 크레파스 저작 속성은 공통 모션 엔진의 캔버스 크레파스 표시로 연결한다. 기본 경로 편은 layouts·expression·classes·icons의 배치 규칙을 쓴다. 조각에 id가 있어도 된다(조립기가 편마다 id 접두를 붙여 충돌을 막는다).
 - 기본 경로 편에는 부품 조각(`<base>/assets/snippets/patterns/` 의 code·tabs·faq·pin-shot)과 강조 효과 `data-fx`(`<base>/references/MOTION_LIBRARY.md` 의 "강조 효과 data-fx" 절)도 쓸 수 있다 — 슬라이드가 아니라 호스트 아키타입 본문 안에 넣는다. 손그림 아이콘(Koboyo, 선택 — 라이브러리는 스킬 밖)은 `<base>/references/icons.md` 마지막 절을 따른다.
 - 표현 규칙은 solo와 같다: 외국어 문장은 자연스러운 한국어로 옮겨 쓰고, 넘치면 글자를 줄이지 말고 장을 나누거나 노트로 옮긴다(`<base>/references/expression.md` 1·4절).
@@ -104,7 +104,7 @@ python3 <series>/scripts/check_series.py <작업 폴더>/<결과 파일> --sheet
 | `<base>/references/layouts.md` · `expression.md` · `classes.md` · `icons.md` | 기본(legacy) 경로 편의 배치·표현 — 새 편의 기본 재료; 공통 동작 계약은 resource-packs.md에서 안내 |
 | `<base>/references/diagrams.md` | 2단계 저작(기본·팩 공통): 개념 SVG 도식의 설계 규칙·문법·함정 |
 | `<base>/assets/packs/` | 팩 편의 catalog·flows·독립 CSS·템플릿 |
-| `<base>/assets/snippets/` | 기본(legacy) 경로 편의 조각 — 새 편의 기본 재료 |
+| `<base>/assets/snippets/` | 기본(legacy) 경로 편의 참고 패턴 사전 — 원형 복붙용 양식이 아니라 구조·도식 문법 참고 재료 |
 | `<base>/assets/snippets/patterns/` | 기본 경로 편의 부품 조각(code·tabs·faq·pin-shot·fx) — 호스트 아키타입 본문 안에 넣는 부분 |
 | `<series>/dev/portal_template.html` | 포털 뼈대(손으로 고칠 때만 — 다시 조립해야 반영) |
 | `<series>/scripts/build_series.py` · `check_series.py` | 조립 · 시리즈 검사 (`--help`) |
