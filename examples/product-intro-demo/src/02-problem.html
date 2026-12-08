@@ -1,0 +1,63 @@
+<section class="slide" data-part="1" data-archetype="compare-2" data-sec="40">
+  <div class="head">
+    <p class="eyebrow">I. 개요</p>
+    <h2 class="title" data-fit>연결은 늘어나는데 통제는 네 개의 도구로 흩어집니다</h2>
+  </div>
+  <div class="row" style="flex:1;min-height:0;gap:36px;align-items:stretch" data-stagger-enter="110">
+    <div class="col f1" style="gap:16px">
+      <p class="label" style="color:var(--soft)">기존 분산 운영 구조</p>
+      <svg class="dg" viewBox="0 0 760 460" style="width:100%;flex:1" role="img" aria-label="기존 분산된 4개 보안 도구와 단절된 로그 구조">
+        <rect x="20" y="24" width="160" height="410" rx="8" class="k-gray"/>
+        <text x="100" y="216" text-anchor="middle" class="k-t-tag" style="font-size:24px;fill:var(--ink)">사내 사용자</text>
+        <text x="100" y="250" text-anchor="middle" class="k-t-tag" style="font-size:20px">AI · 업무 API</text>
+        <g>
+          <rect x="250" y="26" width="230" height="82" rx="6" class="k-paper"/>
+          <text x="365" y="62" text-anchor="middle" style="font-size:22px;font-weight:800;fill:var(--ink)">리버스 프록시</text>
+          <text x="365" y="90" text-anchor="middle" style="font-size:18px;fill:var(--soft)">인증서·라우팅 별도 관리</text>
+          <rect x="250" y="132" width="230" height="82" rx="6" class="k-paper"/>
+          <text x="365" y="168" text-anchor="middle" style="font-size:22px;font-weight:800;fill:var(--ink)">웹 방화벽 (WAF)</text>
+          <text x="365" y="196" text-anchor="middle" style="font-size:18px;fill:var(--soft)">API 스키마·권한 미검증</text>
+          <rect x="250" y="238" width="230" height="82" rx="6" class="k-paper"/>
+          <text x="365" y="274" text-anchor="middle" style="font-size:22px;font-weight:800;fill:var(--ink)">네트워크 DLP</text>
+          <text x="365" y="302" text-anchor="middle" style="font-size:18px;fill:var(--soft)">AI 스트리밍 본문 공백</text>
+          <rect x="250" y="344" width="230" height="82" rx="6" class="k-paper"/>
+          <text x="365" y="380" text-anchor="middle" style="font-size:22px;font-weight:800;fill:var(--ink)">별도 로그 수집기</text>
+          <text x="365" y="408" text-anchor="middle" style="font-size:18px;fill:var(--soft)">사건 재현·증거 대조 지연</text>
+        </g>
+        <path d="M180 120 L250 67 M180 190 L250 173 M180 270 L250 279 M180 340 L250 385" class="k-ln-g"/>
+        <path d="M480 67 L555 67 M480 173 L555 173 M480 279 L555 279 M480 385 L555 385" stroke="#b91c1c" stroke-width="2" stroke-dasharray="6 5" fill="none"/>
+        <rect x="560" y="26" width="180" height="400" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.6"/>
+        <text x="650" y="198" text-anchor="middle" style="font-size:24px;font-weight:800;fill:#991b1b">정책·로그 단절</text>
+        <text x="650" y="234" text-anchor="middle" style="font-size:19px;fill:#7f1d1d">경로 변경마다</text>
+        <text x="650" y="262" text-anchor="middle" style="font-size:19px;fill:#7f1d1d">4곳 수동 동기화</text>
+      </svg>
+    </div>
+    <div class="col f1" style="gap:16px">
+      <p class="label">K-Gate 통합 제어면</p>
+      <svg class="dg" viewBox="0 0 760 460" style="width:100%;flex:1" role="img" aria-label="K-Gate 단일 게이트웨이 통합 제어 구조">
+        <rect x="20" y="24" width="160" height="410" rx="8" class="k-gray"/>
+        <text x="100" y="216" text-anchor="middle" style="font-size:24px;font-weight:800;fill:var(--ink)">사내 사용자</text>
+        <text x="100" y="250" text-anchor="middle" style="font-size:20px;fill:var(--soft)">AI · 업무 API</text>
+        <rect x="240" y="24" width="280" height="410" rx="8" class="k-blue"/>
+        <text x="380" y="68" text-anchor="middle" style="font-size:25px;font-weight:800;fill:var(--accent-text)">K-Gate 단일 제어면</text>
+        <rect x="266" y="96" width="228" height="68" rx="6" class="k-paper"/>
+        <text x="380" y="138" text-anchor="middle" style="font-size:21px;font-weight:700;fill:var(--ink)">TLS · 서비스 라우팅</text>
+        <rect x="266" y="180" width="228" height="68" rx="6" class="k-paper"/>
+        <text x="380" y="222" text-anchor="middle" style="font-size:21px;font-weight:700;fill:var(--ink)">WAF · API 스키마 검증</text>
+        <rect x="266" y="264" width="228" height="68" rx="6" class="k-paper"/>
+        <text x="380" y="306" text-anchor="middle" style="font-size:21px;font-weight:700;fill:var(--ink)">한국형 PII · 문서 DLP</text>
+        <rect x="266" y="348" width="228" height="68" rx="6" class="k-solid-b"/>
+        <text x="380" y="390" text-anchor="middle" style="font-size:21px;font-weight:800;fill:#ffffff">단일 시간축 감사·리포트</text>
+        <path d="M180 230 L240 230" class="k-ln-b"/>
+        <path d="M520 230 L580 230" class="k-ln-b"/>
+        <rect x="580" y="24" width="160" height="410" rx="8" class="k-paper"/>
+        <text x="660" y="198" text-anchor="middle" style="font-size:23px;font-weight:800;fill:var(--ink)">내부 업스트림</text>
+        <text x="660" y="232" text-anchor="middle" style="font-size:19px;fill:var(--soft)">LLM · ERP</text>
+        <text x="660" y="260" text-anchor="middle" style="font-size:19px;fill:var(--soft)">업무 API</text>
+      </svg>
+    </div>
+  </div>
+  <div class="kg-strip"><span class="kg-strip-k">핵심 문제</span><span>프록시·WAF·DLP·로그를 따로 운영하면 경로가 하나 추가될 때마다 정책 공백과 감사 단절이 함께 생깁니다.</span></div>
+  <div class="ppt-foot"><span>K-Gate 제품 소개서 · 2026</span><span>02</span></div>
+  <aside class="notes">기업 환경에서 생성형 AI와 사내 API가 급격히 늘어나며 프록시, 웹 방화벽, 데이터 유출 방지, 감사 로그가 네 개 이상의 장비로 흩어집니다. K-Gate는 이 네 계층을 하나의 자체 구축 제어면으로 묶어 정책과 감사 기록의 불일치를 없앱니다.</aside>
+</section>

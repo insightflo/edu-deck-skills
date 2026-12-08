@@ -10,6 +10,7 @@
   var mqNarrow=matchMedia('(max-width:1199px)'),
       mqFit=matchMedia('(orientation:landscape) and (min-width:960px) and (min-height:540px)'),
       VIEW=new URLSearchParams(location.search).get('view'),
+      manualScroll=null,
       driving=false, lastW=0;
   /* 세로 읽기는 모든 장이 축소된 1920×1080으로 이어진 한 줄 스크롤이다. 단계는 요소
      위쪽이 화면 높이의 85% 선을 넘어올 때 자동으로 열리고, 한 번 연 단계는 위로
@@ -18,11 +19,13 @@
   var LINE=0.85, GAP=8,
       ATTRS=['step','add','only','lit','until'], STEPKEYS=['step','add','only','lit'];
   function reading(){ /* 세로 읽기 모드인가 */
+    if(manualScroll!==null)return manualScroll;
     if(VIEW==='slide')return false;
     if(VIEW==='scroll')return true;
     return mqNarrow.matches&&!mqFit.matches;
   }
   function slideFit(){ /* 좁은 화면이지만 가로·충분한 크기라 무대를 맞춰 보여 주는가 */
+    if(manualScroll===true)return false;
     if(VIEW==='scroll')return false;
     return VIEW==='slide'?mqNarrow.matches:(mqNarrow.matches&&mqFit.matches);
   }
@@ -334,6 +337,7 @@
     var html=document.documentElement;
     var was=html.classList.contains('ed-compact');
     html.classList.toggle('ed-compact',r);
+    html.classList.toggle('ed-scroll-manual',manualScroll===true&&!mqNarrow.matches);
     html.classList.toggle('ed-slidefit',slideFit());
     if(zoomEl&&!r)closeZoom();
     applyScale();
@@ -341,8 +345,26 @@
     sync();updateHint();
     lastW=window.innerWidth;
     if(r){if(!was)anchorCur();scrub();}
+    else if(was){
+      /* 데스크톱 수동 스크롤에서 슬라이드 모드로 복귀할 때 모든 장의 인라인 축소 상태를 정리하고 무대를 다시 맞춘다 */
+      deckSlides().forEach(function(s){s._edPaint=null;});
+      window.scrollTo(0,0);
+      window.dispatchEvent(new Event('resize'));
+    }
     document.dispatchEvent(new Event('edmode'));
   }
+  window.eduView={
+    isScroll:reading,
+    setScroll:function(on){
+      manualScroll=on?true:(mqNarrow.matches&&!mqFit.matches?null:false);
+      fit();
+    },
+    toggleScroll:function(){
+      manualScroll=!reading();
+      fit();
+      return reading();
+    }
+  };
   document.addEventListener('deckstep',sync);
   /* 장이 바뀌면(탐색·검색·목차·해시·자습) 그 장의 머리로 스크롤한다.
      scrub 이 엔진을 맞출 때는 driving=true 라 스크롤을 건드리지 않는다. */

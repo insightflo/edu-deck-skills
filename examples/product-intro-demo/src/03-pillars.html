@@ -1,0 +1,29 @@
+<section class="slide" data-part="1" data-archetype="statement" data-sec="35">
+  <div class="head">
+    <p class="eyebrow">I. 개요</p>
+    <h2 class="title" data-fit>하나의 제어면에서 연결·데이터 보호·운영 근거를 함께 다룹니다</h2>
+  </div>
+  <div class="ppt-cols" style="flex:1;align-items:start;padding-top:16px" data-stagger-enter="100">
+    <div class="col" style="gap:18px">
+      <p class="label">01 · 서비스 연결 통합</p>
+      <h3 style="font-size:40px;font-weight:800;line-height:1.22">등록된 서비스 단위로<br>진입점을 일원화합니다</h3>
+      <p class="body">HTTPS·SSE 스트리밍·gRPC 업스트림과 인증서 발급·교체를 주소 단위가 아닌 서비스 단위로 관리합니다.</p>
+      <p class="small" style="color:var(--accent-text);font-weight:700">mTLS · ACME 자동 갱신 · 무중단 반영</p>
+    </div>
+    <div class="col" style="gap:18px">
+      <p class="label">02 · 한국형 데이터 보호</p>
+      <h3 style="font-size:40px;font-weight:800;line-height:1.22">정상 업무를 막지 않고<br>민감정보만 가립니다</h3>
+      <p class="body">주민번호·계좌번호·내부 문서 패턴을 실시간 탐지해 경로별로 감사(관찰)·마스킹·차단 수준을 단계 승격합니다.</p>
+      <p class="small" style="color:var(--accent-text);font-weight:700">원문 미저장 · 경로별 예외 · API 스키마 검증</p>
+    </div>
+    <div class="col" style="gap:18px">
+      <p class="label">03 · 검증 가능한 운영 근거</p>
+      <h3 style="font-size:40px;font-weight:800;line-height:1.22">모든 차단과 변경을<br>서명된 보고서로 남깁니다</h3>
+      <p class="body">요청 지연, 정책 판정, 관리자 변경 이력을 같은 시간축에 기록하고 읽기 전용 워커가 PDF 감사 리포트를 생성합니다.</p>
+      <p class="small" style="color:var(--accent-text);font-weight:700">SHA-256 스냅샷 · Dry-Run · 1클릭 롤백</p>
+    </div>
+  </div>
+  <div class="kg-strip"><span class="kg-strip-k">설계 원칙</span><span>외부 클라우드로 트래픽을 우회하지 않고 사내 인프라 안에서 연결·검사·증거 적재를 끝냅니다.</span></div>
+  <div class="ppt-foot"><span>K-Gate 제품 소개서 · 2026</span><span>03</span></div>
+  <aside class="notes">K-Gate는 세 기둥으로 구성됩니다. 첫째, 서비스 단위의 단일 진입점과 인증서 관리. 둘째, 한국 업무 환경의 개인정보와 문서를 가리는 경로별 DLP. 셋째, 모든 보안 판정과 설정 변경을 감사 증거로 남기는 리포트 체계입니다.</aside>
+</section>

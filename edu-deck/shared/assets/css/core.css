@@ -28,6 +28,19 @@ body{
 
 /* ── 제목·본문 규모 ─────────────────────────────────────── */
 .head{display:flex;flex-direction:column;gap:12px}
+.head:has(.ed-parts){position:relative}
+.head:has(.ed-parts)>.eyebrow{padding-right:380px}
+.ed-parts{
+  position:absolute;top:0;right:0;display:flex;align-items:center;gap:14px;
+  font-size:19px;font-weight:600;letter-spacing:.02em;color:var(--soft);
+  font-variant-numeric:tabular-nums;white-space:nowrap;
+}
+.ed-parts>span{padding-bottom:4px;border-bottom:2px solid transparent}
+.ed-parts>.is-past{color:var(--soft)}
+.ed-parts>.is-cur{color:var(--ink);font-weight:800;border-bottom-color:var(--accent)}
+.dark .ed-parts{color:var(--muted)}
+.dark .ed-parts>.is-past{color:var(--muted)}
+.dark .ed-parts>.is-cur{color:var(--light);border-bottom-color:var(--accent-light)}
 .slide:not(.cx):not(.center):not(.pack)>.head{padding-bottom:18px;border-bottom:1px solid color-mix(in srgb,var(--ink) 9%,transparent)}
 .slide.dark:not(.cx):not(.center):not(.pack)>.head{border-bottom-color:color-mix(in srgb,var(--paper) 12%,transparent)}
 .eyebrow{font-size:21px;font-weight:700;color:var(--part-tone,var(--soft));letter-spacing:.08em;display:inline-flex;align-items:center}

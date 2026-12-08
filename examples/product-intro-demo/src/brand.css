@@ -1,0 +1,82 @@
+/* K-Gate 제품 소개서 브랜드 팔레트 — 순백 지면 + 딥 코발트 + 딥 슬레이트 표지/마무리 */
+:root{
+  --paper:#ffffff;
+  --light:#f8fafc;
+  --ink:#0f172a;
+  --soft:#475569;
+  --muted:#94a3b8;
+  --line:#cbd5e1;
+  --chip:#e2e8f0;
+  --accent:#1d56d8;
+  --accent-text:#1e40af;
+  --accent-light:#60a5fa;
+  --accent-soft:#eff6ff;
+  --blue:#1d56d8;
+  --blue-text:#1e40af;
+  --blue-soft:#eff6ff;
+  --success:#15803d;
+  --danger:#b91c1c;
+}
+.slide{padding:88px 112px 72px;gap:28px}
+.slide.dark{background:#0b111b;color:#f1f5f9}
+.slide.dark .eyebrow{color:#93c5fd}
+.slide.dark .body,.slide.dark .small{color:#cbd5e1}
+
+/* 표지·마무리 레이아웃 */
+.kg-cover{padding:108px 112px 84px;justify-content:space-between}
+.kg-cover-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr 0.95fr;gap:48px;align-items:center;flex:1;min-height:0}
+.kg-cover-copy{display:flex;flex-direction:column;gap:22px}
+.kg-kicker{font-size:22px;font-weight:700;letter-spacing:.12em;color:var(--accent-light);text-transform:uppercase}
+.kg-cover .cx-title{font-size:84px;font-weight:900;line-height:1.08;letter-spacing:-.035em;color:#ffffff}
+.kg-cover .kg-sub{font-size:32px;line-height:1.45;color:#cbd5e1;max-width:680px}
+.kg-cover-tags{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.kg-tag{padding:8px 18px;border:1px solid color-mix(in srgb,#93c5fd 38%,transparent);border-radius:4px;font-size:20px;font-weight:700;color:#dbeafe;background:color-mix(in srgb,#1d56d8 18%,transparent)}
+.kg-cover-art{position:relative;border:1px solid color-mix(in srgb,#93c5fd 24%,transparent);border-radius:8px;overflow:hidden;background:#0b111b;aspect-ratio:4/3}
+.kg-cover-foot{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding-top:20px;border-top:1px solid color-mix(in srgb,#ffffff 14%,transparent);font-size:20px;color:#94a3b8}
+
+/* 하단 핵심 정리 띠 — 조용한 수평 배지 */
+.kg-strip{display:flex;align-items:baseline;gap:18px;padding:16px 24px;background:var(--accent-soft);border-left:3px solid var(--accent);border-radius:2px;font-size:24px;line-height:1.45;color:var(--ink)}
+.kg-strip-k{flex:none;font-size:20px;font-weight:800;color:var(--accent-text);letter-spacing:.04em}
+
+/* 헤어라인 비교·범위 표 */
+.kg-table{width:100%;border-collapse:collapse;font-size:24px;line-height:1.45}
+.kg-table th{text-align:left;padding:14px 18px;font-size:20px;font-weight:800;color:var(--ink);border-top:2px solid var(--ink);border-bottom:1.5px solid var(--ink);background:var(--light)}
+.kg-table td{padding:16px 18px;border-bottom:1px solid var(--line);color:var(--ink);vertical-align:top}
+.kg-table td.kg-em{font-weight:700;color:var(--accent-text)}
+.kg-table td.kg-muted{color:var(--soft)}
+
+/* 4단계 운영 파이프라인 */
+.kg-pipe{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;flex:1;align-items:stretch}
+.kg-step{display:flex;flex-direction:column;gap:14px;padding:28px;border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:4px;background:var(--paper)}
+.kg-step.kg-step-dark{background:var(--ink);color:#f8fafc;border-color:var(--ink)}
+.kg-step.kg-step-dark .kg-step-n{color:var(--accent-light)}
+.kg-step.kg-step-dark .small{color:#cbd5e1}
+.kg-step-n{font-size:20px;font-weight:800;color:var(--accent-text);letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.kg-step h3{font-size:34px;font-weight:800;line-height:1.2}
+.kg-step-badge{margin-top:auto;align-self:flex-start;padding:5px 12px;border-radius:4px;background:var(--light);border:1px solid var(--line);font-size:19px;font-weight:700;color:var(--soft)}
+.kg-step-dark .kg-step-badge{background:color-mix(in srgb,#ffffff 10%,transparent);border-color:color-mix(in srgb,#ffffff 22%,transparent);color:#e2e8f0}
+
+/* 화면 투어 우측 해설 정렬 보강 */
+.kg-shot-wrap{display:grid;grid-template-columns:1.58fr 1fr;gap:36px;flex:1;min-height:0;align-items:start}
+.kg-shot-wrap.kg-shot-rev{grid-template-columns:1fr 1.58fr}
+.kg-shot-cap{margin-top:10px;font-size:19px;color:var(--soft)}
+.pin-list>li{font-size:24px;line-height:1.45;padding:12px 16px}
+.pin-list>li strong{display:block;font-size:26px;font-weight:800;color:var(--ink);margin-bottom:4px}
+
+/* 정책 매트릭스 2열 그리드 */
+.kg-matrix{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;flex:1;align-items:stretch}
+.kg-mcol{display:flex;flex-direction:column;gap:14px;padding:28px;border:1px solid var(--line);border-radius:4px;background:var(--paper)}
+.kg-mcol-h{font-size:20px;font-weight:800;color:var(--accent-text);letter-spacing:.04em}
+.kg-mcol h3{font-size:32px;font-weight:800;color:var(--ink);line-height:1.22}
+.kg-mcol ul{padding-left:22px;display:flex;flex-direction:column;gap:10px;font-size:24px;line-height:1.48;color:var(--soft);margin-top:4px}
+
+/* 범위 분리 2열 */
+.kg-scope{display:grid;grid-template-columns:1fr 1fr;gap:48px;flex:1;min-height:0}
+.kg-scope-col{display:flex;flex-direction:column;gap:16px}
+.kg-scope-col+.kg-scope-col{padding-left:48px;border-left:1px solid var(--line)}
+.kg-scope-h{font-size:24px;font-weight:800;color:var(--ink);padding-bottom:12px;border-bottom:2px solid var(--accent)}
+.kg-scope-col+.kg-scope-col .kg-scope-h{border-bottom-color:var(--muted)}
+.kg-scope-list{list-style:none;display:flex;flex-direction:column;gap:14px}
+.kg-scope-list li{display:flex;gap:14px;align-items:flex-start;font-size:25px;line-height:1.45;color:var(--ink)}
+.kg-dot{flex:none;width:12px;height:12px;border-radius:50%;background:var(--accent);margin-top:11px}
+.kg-dot.kg-dot-o{background:transparent;border:2.5px solid var(--soft)}

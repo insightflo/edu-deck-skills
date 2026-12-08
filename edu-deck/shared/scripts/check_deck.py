@@ -95,6 +95,7 @@ STAT_NUM_CLASS = "stat-num"          # 숫자 증거 띠 큰 숫자(numbers() �
 STAT_BUDGETS = (12, 16)              # catalog.json 을 못 읽을 때의 폴백 예산(숫자, 라벨)
 CITE_IMG_BUDGET = 700 * 1024         # 실물 화면 이미지 1장 권장(지시문 P1-2) — catalog screen_image_kb 우선
 DECK_RASTER_BUDGET = 1536 * 1024     # 덱 라스터 합계 1.5MB(기존 규칙 — expression.md 6절) — catalog screen_total_mb 우선
+PRODUCT_INTRO_RASTER_BUDGET = 3072 * 1024  # 제품·서비스 소개서(kind=product-intro): 실물 UI 캡처 다수 허용(3MB)
 DECK_FILE_BUDGET = 8 * 1024 * 1024   # 덱 파일 총 크기 권장 8MB(TASK-tools G6 — 임베드 폰트 포함, INFO 수준)
 DATA_IMG = re.compile(r"data:image/[\w.+-]+;base64,([A-Za-z0-9+/=\s]+)")
 STEP_ATTRS = ("data-step", "data-add", "data-only", "data-lit", "data-until")
@@ -730,11 +731,16 @@ def static_checks(html_text, soup, rep, allow_placeholders):
                 f"본문 장이 텍스트 계열만 {len(run)}장 연속입니다(장 {run[0]}~{run[-1]}) — 시각 계열(도식·모형·채팅·구성도·fig 변형)을 섞으세요")
 
     # 덱 라스터 합계 예산(기존 규칙 — expression.md 6절, 지시문 P1-2 로 체커 이행): 모든 data: 이미지의
-    # 디코딩 크기를 합한다. 조각 안 SVG·폰트는 해당하지 않는다(임베드 폰트는 예산과 별개).
+    # 디코딩 크기를 합한다. 제품·서비스 소개서(kind=product-intro)는 실물 UI 캡처 다수를 전제로 3MB 상한.
+    kind_m = re.search(r'<meta\s+name="edu-deck-kind"\s+content="([^"]+)"', html_text)
+    deck_kind = kind_m.group(1) if kind_m else (soup.find("html").get("data-kind") if soup.find("html") else None)
     per_img, deck_raster = cite_budgets()
+    if deck_kind == "product-intro":
+        deck_raster = max(deck_raster, PRODUCT_INTRO_RASTER_BUDGET)
     total = sum(size for m in DATA_IMG.finditer(html_text) if (size := data_uri_bytes(m.group(1))) is not None)
     if total > deck_raster:
-        rep.add("ERROR", None, "라스터 예산", f"덱 안 data: 이미지 합계가 {total // 1024}KB 입니다 (기준 {deck_raster // 1024}KB = 1.5MB). 이미지를 줄이거나 장을 나누세요")
+        mb = f"{deck_raster / (1024 * 1024):g}MB"
+        rep.add("ERROR", None, "라스터 예산", f"덱 안 data: 이미지 합계가 {total // 1024}KB 입니다 (기준 {deck_raster // 1024}KB = {mb}). 이미지를 줄이거나 장을 나누세요")
 
     if (soup.select(".fact[data-src]") or soup.select(".stat-strip .stat[data-src]")
             or soup.select(".screen-cite .sc-src[data-src]")
@@ -759,8 +765,8 @@ def static_checks(html_text, soup, rep, allow_placeholders):
         return slides
     # legacy 줄거리(arc)·고전 흐름 규칙: deck.json arc → 조립기가 심은 meta. 지정 덱은 arc 의
     # opens 아키타입으로 시작해야 하고, 미지정 덱은 기존 agenda 규칙을 그대로 적용한다.
-    # 계열 덱(data-family)은 계열 지시서가 장 구성·순서를 정하므로 legacy 흐름 규칙을 건너뛴다.
-    if not family_attr:
+    # 계열 덱(data-family)과 제품·서비스 소개서(kind=product-intro)는 교육 전용 agenda·퀴즈 강제를 건너뛴다.
+    if not family_attr and deck_kind != "product-intro":
         arc_m = re.search(r'<meta\s+name="edu-deck-arc"\s+content="([^"]+)"', html_text)
         arc = arc_m.group(1) if arc_m else None
         body = [a for a in archs if a != "cover"]

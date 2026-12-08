@@ -25,8 +25,8 @@ function goTo(ent){if(!ent)return;if(ent.ep!=null&&SERIES())deckGo(ent.ep,ent.id
 
 /* ---------- 상·하단 크롬 ---------- */
 var bar=null,topEl=null,botEl=null,crumbEl=null,brandTxt='',pageInput=null,pageEcho=null,
-    searchBox=null,searchInput=null,searchList=null,tocBox=null,tocList=null,toastEl=null,toastT=null,
-    helpEl=null,helpBtn=null,helpModal=null,helpLastFocus=null,
+    searchBox=null,searchInput=null,searchList=null,tocBox=null,tocList=null,gridBox=null,gridBody=null,gridLastFocus=null,toastEl=null,toastT=null,
+    helpEl=null,helpBtn=null,helpModal=null,helpLastFocus=null,scrollBtn=null,
     prevBtn=null,nextBtn=null,moreBtn=null,morePop=null,pinBtn=null,
     segBox=null,chromePin=false,chromeT=null,chromeHover=false;
 function el(tag,cls,txt){var e=doc.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
@@ -37,6 +37,8 @@ function press(k){doc.dispatchEvent(new KeyboardEvent('keydown',{key:k,bubbles:t
 /* 24 viewBox 윤곽 아이콘(윤곽선: fill none·stroke currentColor·width 2·round). 라벨은 .ed-tl span. */
 var IC={
  toc:'<path d="M3 5h.01M3 12h.01M3 19h.01M8 5h13M8 12h13M8 19h13"/>',
+ grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+ scroll:'<rect x="4" y="3" width="16" height="7" rx="1.5"/><rect x="4" y="14" width="16" height="7" rx="1.5"/>',
  search:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
  notes:'<path d="M4 4h16v12H8l-4 4z"/><path d="M8 9h8M8 12h5"/>',
  terms:'<path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/>',
@@ -142,6 +144,54 @@ function tocKeys(e){
  else if(e.key==='Escape'){e.preventDefault();e.stopPropagation();closeToc();}
 }
 
+/* ---------- 한눈에(W): 전 장 썸네일 그리드 ---------- */
+function buildGrid(){
+ gridBody.innerHTML='';
+ var ents=currentEnts(),info=curInfo();
+ ents.forEach(function(ent){
+  var card=el('button','ed-grid-card');card.type='button';
+  var isCur=(!SERIES()&&ent.idx===info.slide)||(SERIES()&&ent.ep!=null&&String(ent.ep)===String(info.ep)&&ent.idx===info.slide);
+  if(isCur)card.classList.add('is-cur');
+  var th=el('div','ed-grid-thumb');
+  var cl=ent.el.cloneNode(true);
+  cl.classList.add('active');
+  cl.querySelectorAll('canvas,script,[id]').forEach(function(x){
+   if(x.tagName==='SCRIPT'||x.tagName==='CANVAS')x.remove();
+   else x.removeAttribute('id');
+  });
+  cl.querySelectorAll('.ko-cover-live').forEach(function(x){x.classList.remove('ko-cover-live');});
+  th.appendChild(cl);
+  var t=ent.el.querySelector('.title,.cx-title,.big,h2,h1');
+  var titleTxt=t?t.innerHTML.replace(/<br\s*\/?>/gi,' ').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim():('슬라이드 '+(ent.idx+1));
+  var meta=el('div','ed-grid-meta');
+  meta.appendChild(el('span','n',String(ent.idx+1).padStart(2,'0')));
+  meta.appendChild(el('span','t',titleTxt));
+  card.appendChild(th);card.appendChild(meta);
+  card.setAttribute('aria-label',(ent.idx+1)+'장 '+titleTxt);
+  card.addEventListener('click',function(){closeGrid();goTo(ent);});
+  gridBody.appendChild(card);
+ });
+}
+function openGrid(){
+ if(SERIES()&&body.classList.contains('in-hub'))return;
+ gridLastFocus=doc.activeElement;
+ buildGrid();gridBox.classList.add('on');
+ var cur=gridBody.querySelector('.is-cur')||gridBody.querySelector('.ed-grid-card');
+ if(cur){cur.scrollIntoView({block:'center'});cur.focus();}
+}
+function closeGrid(){
+ if(!gridBox||!gridBox.classList.contains('on'))return;
+ gridBox.classList.remove('on');gridBody.innerHTML='';
+ if(gridLastFocus&&gridLastFocus.focus){try{gridLastFocus.focus();}catch(e){}}
+ gridLastFocus=null;
+}
+function toggleGrid(){if(gridBox&&gridBox.classList.contains('on'))closeGrid();else openGrid();}
+function syncScrollBtn(){
+ if(!scrollBtn||!window.eduView)return;
+ var on=!!window.eduView.isScroll();
+ scrollBtn.setAttribute('aria-pressed',on?'true':'false');
+}
+
 /* ---------- 도움말 모달: #help 의 문구를 2열 단축키 시트로 시각화한다 ---------- */
 function buildHelp(){
  if(helpModal)return;
@@ -191,7 +241,7 @@ function toggleHelpModal(on){
 }
 
 /* ---------- 크롬 자동 숨김(핀 고정 시 상시) ---------- */
-var HIDING_LAYER='.ed-sch.on,.ed-toc.on,.ed-help-modal.on,.st-modal.st-show,.st-print.st-show';
+var HIDING_LAYER='.ed-sch.on,.ed-toc.on,.ed-grid.on,.ed-lightbox.on,.ed-help-modal.on,.st-modal.st-show,.st-print.st-show';
 function focusInBars(){var a=doc.activeElement;return a&&((topEl&&topEl.contains(a))||(botEl&&botEl.contains(a)));}
 function reveal(){body.classList.add('ed-chrome-on');[topEl,botEl].forEach(function(b){if(b)b.inert=false;});}
 function arm(){clearTimeout(chromeT);if(chromePin)return;chromeT=setTimeout(hide,2500);}
@@ -283,7 +333,7 @@ function refitChrome(){
  /* 전부 도구 띠로 되돌린 뒤 넘치는 만큼 뒤에서부터 팝오버로 옮긴다 */
  while(morePop.firstChild)bar.appendChild(morePop.firstChild);
  toolOrder.forEach(function(node){bar.appendChild(node);});
- var compact=root.classList.contains('ed-compact');
+ var compact=root.classList.contains('ed-compact')&&!root.classList.contains('ed-scroll-manual');
  if(compact){toolOrder.forEach(function(n){morePop.appendChild(n);});return;}
  var guard=60;
  while(guard-->0&&bar.scrollWidth>bar.clientWidth&&bar.children.length){
@@ -311,6 +361,7 @@ function buildChrome(){
 
  g=[];
  g.push(toolBtn('toc','목차','O',openToc));
+ g.push(toolBtn('grid','한눈에','W',toggleGrid));
  g.push(toolBtn('search','검색','Ctrl+K',openSearch,'/'));
  groups.push(g);
 
@@ -353,6 +404,12 @@ function buildChrome(){
  }
 
  g=[];
+ if(window.eduView){
+  scrollBtn=toolBtn('scroll','풀어','L',function(){window.eduView.toggleScroll();syncScrollBtn();});
+  scrollBtn.setAttribute('aria-pressed',window.eduView.isScroll()?'true':'false');
+  scrollBtn.title='세로 스크롤 문서로 펼쳐 보기 (L)';
+  g.push(scrollBtn);
+ }
  g.push(toolBtn('print','인쇄','P',function(){press('p');}));
  g.push(toolBtn('full','전체','F',function(){press('f');}));
  if(!PACK&&helpEl){
@@ -489,11 +546,12 @@ window.addEventListener('keydown',function(e){
  var k=e.key;
  if(e.isComposing)return;
  var schOn=searchBox&&searchBox.classList.contains('on'),tocOn=tocBox&&tocBox.classList.contains('on'),
-     hmOn=helpModal&&helpModal.classList.contains('on');
- if(schOn||tocOn||hmOn){
-  if(k==='Escape'){e.preventDefault();e.stopImmediatePropagation();(schOn?closeSearch:(tocOn?closeToc:function(){toggleHelpModal(false);}))();return;}
+     gridOn=gridBox&&gridBox.classList.contains('on'),hmOn=helpModal&&helpModal.classList.contains('on');
+ if(schOn||tocOn||gridOn||hmOn){
+  if(k==='Escape'){e.preventDefault();e.stopImmediatePropagation();(schOn?closeSearch:(tocOn?closeToc:(gridOn?closeGrid:function(){toggleHelpModal(false);})) )();return;}
   if(hmOn&&(k==='h'||k==='H'||k==='ㅗ')){e.preventDefault();e.stopImmediatePropagation();toggleHelpModal(false);return;}
-  var inside=e.target&&e.target.closest&&(e.target.closest('.ed-sch')||e.target.closest('.ed-toc')||e.target.closest('.ed-help-modal'));
+  if(gridOn&&(k==='w'||k==='W'||k==='ㅈ')){e.preventDefault();e.stopImmediatePropagation();closeGrid();return;}
+  var inside=e.target&&e.target.closest&&(e.target.closest('.ed-sch')||e.target.closest('.ed-toc')||e.target.closest('.ed-grid')||e.target.closest('.ed-help-modal'));
   if(!inside)e.stopImmediatePropagation(); /* 대화상자 밖의 키가 엔진에 새지 않게 막는다 */
   return;
  }
@@ -502,6 +560,8 @@ window.addEventListener('keydown',function(e){
  if(typing(e.target))return;
  if(k==='/'){e.preventDefault();openSearch();return;}
  if(k==='o'||k==='O'||k==='ㅐ'){openToc();return;}
+ if(k==='w'||k==='W'||k==='ㅈ'){e.preventDefault();toggleGrid();return;}
+ if(k==='l'||k==='L'||k==='ㅣ'){if(window.eduView){e.preventDefault();window.eduView.toggleScroll();syncScrollBtn();}return;}
  /* F6 = 막대로 포커스 이동(숨겨진 포커스 방지 — 막대는 숨김 상태에서 inert) */
  if(k==='F6'){e.preventDefault();reveal();arm();var f=bar&&bar.querySelector('button');if(f)f.focus();return;}
  /* H/ㅗ/? = 도움말 모달 토글. 팩 덱의 #help 는 4초 뒤 사라지는 부트 힌트라 대상 아님 */
@@ -534,12 +594,19 @@ function init(){
  tocBox.addEventListener('keydown',tocKeys);
  tocBox.addEventListener('click',function(e){if(e.target===tocBox)closeToc();});
 
+ gridBox=el('div','ed-grid');gridBox.setAttribute('role','dialog');gridBox.setAttribute('aria-modal','true');gridBox.setAttribute('aria-label','한눈에 보기');
+ var gh=el('div','ed-grid-h');gh.appendChild(el('span',null,'한눈에 보기'));
+ var gx=el('button','ed-toc-x','닫기 (Esc)');gx.type='button';gx.addEventListener('click',closeGrid);gh.appendChild(gx);
+ gridBody=el('div','ed-grid-body');
+ gridBox.appendChild(gh);gridBox.appendChild(gridBody);body.appendChild(gridBox);
+ gridBox.addEventListener('click',function(e){if(e.target===gridBox)closeGrid();});
+
  var help=doc.getElementById('help');
- if(help)help.textContent=help.textContent.replace('F 전체화면','O 목차 · / 검색 · F 전체화면');
+ if(help)help.textContent=help.textContent.replace('F 전체화면','O 목차 · W 한눈에 · / 검색 · L 풀어 보기 · F 전체화면');
  fitTitles();
  var rT=null;window.addEventListener('resize',function(){clearTimeout(rT);rT=setTimeout(fitTitles,120);});
  if(doc.fonts&&doc.fonts.ready)doc.fonts.ready.then(function(){fitTitles();});
- doc.addEventListener('edmode',fitTitles);
+ doc.addEventListener('edmode',function(){fitTitles();syncScrollBtn();refitChrome();});
  doc.addEventListener('deckslide',fitTitles); /* 새로 켜진 장만 높이가 있다 — 동기로 재야 검사기가 곧바로 잰다 */
 }
 if(doc.readyState==='loading')doc.addEventListener('DOMContentLoaded',init);else init();

@@ -24,6 +24,7 @@
   표준 라이브러리만 쓴다(추가 설치 없이 어디서나 실행되도록).
 """
 import argparse
+import base64
 import html
 import json
 import re
@@ -162,6 +163,117 @@ def collect_slides(files):
 SEC_TAG = re.compile(r'<section\b[^>]*\bclass="slide[\s"][^>]*>')
 TONE_RE = re.compile(r'\bdata-tone="([1-7])"')
 DIVIDER_RE = re.compile(r'\bdata-(?:archetype|variant)="part-divider"')
+KINDS = ("edu", "product-intro")
+ROMAN = ("I", "II", "III", "IV", "V", "VI", "VII")
+IMG_SRC_RE = re.compile(r'(<img\b[^>]*?\bsrc=")([^"]+)(")', re.I)
+IMAGE_MIMES = {
+    ".png": "image/png",
+    ".webp": "image/webp",
+    ".jpg": "image/jpeg",
+    ".jpeg": "image/jpeg",
+    ".gif": "image/gif",
+    ".svg": "image/svg+xml",
+}
+
+
+def inline_local_images(slides_html: str, deck_dir: Path | None) -> str:
+    """
+    [목적] 슬라이드 조각 안의 로컬 상대 이미지(<img src="assets/shot.png">)를
+      base64 data: URI 로 자동 인라인해 단일 HTML 계약을 유지한다.
+    [입력] slides_html: 이어 붙인 슬라이드 HTML, deck_dir: 덱 루트 폴더(None 이면 건너뜀)
+    [출력] 로컬 이미지가 인라인된 HTML. data:/http(s):/«…» 자리표시는 그대로 둔다.
+    [주의] 경로 탈출(.. 으로 덱 폴더 밖 접근)과 없는 파일은 BuildError 로 차단한다.
+    """
+    if deck_dir is None:
+        return slides_html
+    root = deck_dir.resolve()
+    src_dir = (root / "src").resolve()
+    parts_out = []
+    pos = 0
+    # 주석 안의 <img src="…"> 예시 문구는 건드리지 않는다
+    for cm in re.finditer(r"<!--.*?-->", slides_html, re.S):
+        parts_out.append(_inline_img_chunk(slides_html[pos:cm.start()], root, src_dir))
+        parts_out.append(cm.group(0))
+        pos = cm.end()
+    parts_out.append(_inline_img_chunk(slides_html[pos:], root, src_dir))
+    return "".join(parts_out)
+
+
+def _inline_img_chunk(chunk: str, root: Path, src_dir: Path) -> str:
+    def repl(m):
+        prefix, raw_src, suffix = m.group(1), m.group(2).strip(), m.group(3)
+        low = raw_src.lower()
+        if (not raw_src or low.startswith(("data:", "http://", "https://", "//", "blob:"))
+                or PLACEHOLDER in raw_src):
+            return m.group(0)
+        rel = raw_src.split("?", 1)[0].split("#", 1)[0]
+        ext = Path(rel).suffix.lower()
+        mime = IMAGE_MIMES.get(ext)
+        if not mime:
+            return m.group(0)
+        # src/ 기준 먼저 찾고, 없으면 덱 루트 기준으로 찾는다(둘 다 덱 폴더 안으로 제한)
+        found = None
+        for base in (src_dir, root):
+            cand = (base / rel).resolve()
+            try:
+                cand.relative_to(root)
+            except ValueError:
+                raise BuildError(f"이미지 경로가 덱 폴더 밖을 가리킵니다: {raw_src}")
+            if cand.is_file():
+                found = cand
+                break
+        if found is None:
+            raise BuildError(f"슬라이드의 로컬 이미지를 찾을 수 없습니다: {raw_src}")
+        b64 = base64.b64encode(found.read_bytes()).decode("ascii")
+        return f"{prefix}data:{mime};base64,{b64}{suffix}"
+    return IMG_SRC_RE.sub(repl, chunk)
+
+
+def inject_part_breadcrumbs(slides_html: str, parts) -> str:
+    """
+    [목적] deck.json 'parts' 목록이 있을 때 data-part="1..N" 을 단 슬라이드의 .head 안에
+      우상단 파트 진행 표시줄(.ed-parts)을 자동으로 넣는다.
+    [입력] slides_html: 슬라이드 HTML, parts: 파트 이름 문자열 리스트(2~7개)
+    [출력] .ed-parts 가 채워진 HTML (parts 미지정·data-part="0"·이미 .ed-parts 있음 = 무조작)
+    """
+    if not parts:
+        return slides_html
+    out, pos = [], 0
+    for m in SEC_TAG.finditer(slides_html):
+        open_tag = m.group(0)
+        pm = re.search(r'\bdata-part="(\d+)"', open_tag)
+        if not pm:
+            continue
+        pnum = int(pm.group(1))
+        if pnum < 1 or pnum > len(parts):
+            continue
+        close_idx = slides_html.find("</section>", m.end())
+        if close_idx < 0:
+            continue
+        seg = slides_html[m.end():close_idx]
+        if 'class="ed-parts"' in seg or "ed-parts" in seg:
+            continue
+        hm = re.search(r'<div\b[^>]*\bclass="[^"]*\bhead\b[^"]*"[^>]*>', seg)
+        if not hm:
+            continue
+        spans = []
+        for idx, label in enumerate(parts, 1):
+            rom = ROMAN[idx - 1]
+            if idx < pnum:
+                spans.append(f'<span class="is-past">{rom}</span>')
+            elif idx == pnum:
+                spans.append(f'<span class="is-cur">{rom} {html.escape(label)}</span>')
+            else:
+                spans.append(f'<span>{rom}</span>')
+        crumb = '<div class="ed-parts" aria-hidden="true">' + "".join(spans) + '</div>'
+        insert_at = m.end() + hm.end()
+        out.append(slides_html[pos:insert_at])
+        out.append(crumb)
+        pos = insert_at
+    if pos == 0:
+        return slides_html
+    out.append(slides_html[pos:])
+    return "".join(out)
 
 
 def propagate_part_tones(slides_html):
@@ -202,7 +314,7 @@ def propagate_part_tones(slides_html):
 
 
 def build(title, slide_files, css_dirs, icon_dirs, out_path, study=None, resource_pack=None,
-          theme=None, arc=None, font=None, family=None):
+          theme=None, arc=None, font=None, family=None, kind=None, parts=None, deck_dir=None):
     """
     [목적] 셸에 제목·CSS·아이콘·슬라이드를 채워 단일 HTML 파일을 쓴다.
     [입력] 제목, 슬라이드 조각 목록, CSS 폴더 목록, 아이콘 폴더 목록, 출력 경로,
@@ -230,6 +342,13 @@ def build(title, slide_files, css_dirs, icon_dirs, out_path, study=None, resourc
         raise BuildError(f"deck.json 'family' 는 다음 중 하나입니다: {', '.join(FAMILIES)}")
     if family is not None and theme is not None:
         raise BuildError("deck.json 'theme' 은 classic 경로 전용입니다 (family 와 함께 쓸 수 없습니다)")
+    if kind is not None and (not isinstance(kind, str) or kind not in KINDS):
+        raise BuildError(f"deck.json 'kind' 는 다음 중 하나입니다: {', '.join(KINDS)}")
+    if parts is not None:
+        if (not isinstance(parts, list) or not (2 <= len(parts) <= len(ROMAN))
+                or not all(isinstance(p, str) and p.strip() for p in parts)):
+            raise BuildError(f"deck.json 'parts' 는 2~{len(ROMAN)}개의 비어 있지 않은 문자열 배열이어야 합니다")
+        parts = [p.strip() for p in parts]
     if resource_pack is not None:
         if theme is not None or arc is not None:
             raise BuildError("deck.json 'theme'·'arc' 는 legacy 경로 전용입니다 (resource_pack 과 함께 쓸 수 없습니다)")
@@ -265,6 +384,8 @@ def build(title, slide_files, css_dirs, icon_dirs, out_path, study=None, resourc
     except ValueError as exc:
         raise BuildError(str(exc)) from exc
     slides_html, count = collect_slides(slide_files)
+    slides_html = inline_local_images(slides_html, deck_dir)
+    slides_html = inject_part_breadcrumbs(slides_html, parts)
     slides_html = propagate_part_tones(slides_html)
     stack_on = 'data-c="stack"' in strip_comments(slides_html)
     # 표지 아키텍트(ko-cover): 조각이 .ko-cover figure 나 data-cover 속성을 쓸 때만 엔진을 싣는다.
@@ -331,6 +452,12 @@ def build(title, slide_files, css_dirs, icon_dirs, out_path, study=None, resourc
         out, n = re.subn(r'<html\b([^>]*)>', rf'<html\1 data-family="{html.escape(family, quote=True)}">', out, count=1)
         if n != 1:
             raise BuildError("셸의 <html> 태그에 data-family 를 심지 못했습니다")
+    if kind is not None and kind != "edu":
+        # product-intro 등 비교육 장르 표식 — 셸·검사기가 장르별 기본값(자동 완주·3MB 라스터 예산)을 읽는다.
+        out = out.replace('</head>', f'<meta name="edu-deck-kind" content="{html.escape(kind, quote=True)}">\n</head>', 1)
+        out, n = re.subn(r'<html\b([^>]*)>', rf'<html\1 data-kind="{html.escape(kind, quote=True)}">', out, count=1)
+        if n != 1:
+            raise BuildError("셸의 <html> 태그에 data-kind 를 심지 못했습니다")
     # 조각 머리 주석 안의 설명 글자는 세지 않는다(화면에 나오지 않으므로)
     holders = len(re.findall(r"«[^»]*»", strip_comments(slides_html)))
     holder_files = [f.name for f in slide_files if PLACEHOLDER in strip_comments(read_utf8(f))]
@@ -431,9 +558,14 @@ def load_deck(deck_dir: Path):
         study["talk"] = cfg["talk"]
     # legacy 다양성 키: theme(팔레트)·arc(줄거리 인지). 조립 단계에서 구체값을 다시 검증하지만
     # 여기서도 검사해 잘못된 키가 조각 작성 뒤에야 드러나지 않게 한다.
-    for key, table in (("theme", THEMES), ("arc", ARCS), ("font", FONTS), ("family", FAMILIES)):
+    for key, table in (("theme", THEMES), ("arc", ARCS), ("font", FONTS), ("family", FAMILIES), ("kind", KINDS)):
         if cfg.get(key) is not None and (not isinstance(cfg[key], str) or cfg[key] not in table):
             raise BuildError(f"deck.json '{key}' 은 다음 중 하나입니다: {', '.join(table)}")
+    if cfg.get("parts") is not None:
+        pts = cfg["parts"]
+        if (not isinstance(pts, list) or not (2 <= len(pts) <= len(ROMAN))
+                or not all(isinstance(p, str) and p.strip() for p in pts)):
+            raise BuildError(f"deck.json 'parts' 는 2~{len(ROMAN)}개의 비어 있지 않은 문자열 배열이어야 합니다")
     if "resource_pack" in cfg and (cfg.get("theme") or cfg.get("arc")):
         raise BuildError("deck.json 'theme'·'arc' 는 legacy 경로 전용입니다 (resource_pack 과 함께 쓸 수 없습니다)")
     if cfg.get("family") is not None and cfg.get("theme") is not None:
@@ -481,7 +613,9 @@ def main(argv=None):
             result = build(title, files, css_dirs, icon_dirs, out_path,
                            study=study, resource_pack=pack,
                            theme=cfg.get("theme"), arc=cfg.get("arc"),
-                           font=cfg.get("font"), family=cfg.get("family"))
+                           font=cfg.get("font"), family=cfg.get("family"),
+                           kind=cfg.get("kind"), parts=cfg.get("parts"),
+                           deck_dir=deck_dir)
             if args.notes:
                 write_notes(files, args.notes, cfg.get("talk") or study.get("talk"))
     except (BuildError, OSError) as e:

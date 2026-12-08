@@ -1,0 +1,41 @@
+<section class="slide" data-part="2" data-archetype="traits-grid" data-sec="40">
+  <div class="head">
+    <p class="eyebrow">II. 핵심 보호</p>
+    <h2 class="title" data-fit>한국 업무 데이터는 정확히 가리고, API는 확인된 범위만 집행합니다</h2>
+  </div>
+  <div class="kg-matrix" data-stagger-enter="100">
+    <div class="kg-mcol">
+      <p class="kg-mcol-h">한국형 PII · 문서 DLP</p>
+      <h3>식별정보와 사내 문서를<br>실시간 마스킹합니다</h3>
+      <ul>
+        <li>주민번호·외국인등록번호 체크섬 검증으로 오탐 최소화</li>
+        <li>국내 은행 계좌·법인카드·휴대전화·사업자번호 탐지</li>
+        <li>HWPX·PDF·DOCX 첨부 텍스트 추출 후 본문 마스킹</li>
+        <li>민감 원문은 저장하지 않고 탐지 건수·해시만 기록</li>
+      </ul>
+    </div>
+    <div class="kg-mcol">
+      <p class="kg-mcol-h">API 2단계 승격</p>
+      <h3>감사로 관찰한 뒤<br>확인된 경로만 차단합니다</h3>
+      <ul>
+        <li>신규 API는 감사(Audit) 모드로 실트래픽 패턴 수집</li>
+        <li>OpenAPI 스키마 대비 누락·과잉 파라미터 자동 식별</li>
+        <li>역할·리소스 ID 불일치(BOLA) 시뮬레이션 후 집행 전환</li>
+        <li>정상 업무 차단을 막기 위해 경로별 단계적 적용</li>
+      </ul>
+    </div>
+    <div class="kg-mcol">
+      <p class="kg-mcol-h">경로별 예외 · 거버넌스</p>
+      <h3>만료일 없는 예외를<br>허용하지 않습니다</h3>
+      <ul>
+        <li>예외 규칙마다 승인자·사유·만료 일시를 필수 기록</li>
+        <li>만료 7일 전 자동 알림 및 만료 시 기본 정책 자동 복귀</li>
+        <li>부서·서비스 단위 차등 정책(개발망 감사 · 운영망 집행)</li>
+        <li>예외 적용 트래픽은 별도 대시보드에서 상시 추적</li>
+      </ul>
+    </div>
+  </div>
+  <div class="kg-strip"><span class="kg-strip-k">도입 원칙</span><span>처음부터 전체 차단을 강요하지 않고 감사→마스킹→차단 순으로 승격해 현장 반발 없이 정착시킵니다.</span></div>
+  <div class="ppt-foot"><span>K-Gate 제품 소개서 · 2026</span><span>05</span></div>
+  <aside class="notes">현장에서 보안 솔루션이 실패하는 가장 큰 원인은 과도한 오탐 차단입니다. K-Gate는 한국형 식별정보 체크섬 검증과 API 감사-집행 2단계 승격, 그리고 만료일이 강제되는 예외 규칙으로 업무 연속성과 보안을 함께 맞춥니다.</aside>
+</section>

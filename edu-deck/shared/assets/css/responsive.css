@@ -23,6 +23,9 @@
  html.ed-compact .ed-reader-nav{position:fixed;inset:auto 0 0;z-index:20;display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:8px;padding:8px max(8px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));background:var(--ink);color:var(--paper);border-top:2px solid var(--accent)}
  html.ed-compact .ed-reader-nav button{padding:8px 4px;border:1px solid var(--soft);border-radius:var(--r1);background:var(--ink);color:var(--paper);font-family:inherit;line-height:1.2}
  html.ed-compact .ed-reader-status{grid-column:1/-1;font-size:16px;line-height:1.3;text-align:center}
+/* 데스크톱 수동 스크롤(L / '풀어')은 상단 .ed-topbar 가 이미 보이므로 하단 모바일 탐색줄을 중복 표시하지 않는다 */
+ html.ed-compact.ed-scroll-manual .ed-reader-nav{display:none!important}
+ html.ed-compact.ed-scroll-manual body{padding-bottom:48px}
  html.ed-compact body.in-hub .ed-reader-nav{display:none}
  html.ed-compact body.in-hub{padding-bottom:24px;background:var(--ink)}
  html.ed-compact #notes{bottom:200px;max-height:45svh;padding:16px;font-size:18px;z-index:21}

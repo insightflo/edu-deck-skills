@@ -297,7 +297,7 @@ try{
     else if(k==='g'||k==='G'||k==='ㅎ'){ e.preventDefault(); motionFinishKey(); }
     else if(k==='m'||k==='M'||k==='ㅡ'){ e.preventDefault(); motionModeSet(!motionAuto); }
   });
-  var CLICK_GUARD='a,button,.todo,.chk,.code,.tabs,.faq,.pin-shot,.pin-list,.st-panel,.st-modal,.st-print,.expl,.dsheet';
+  var CLICK_GUARD='a,button,.todo,.chk,.code,.tabs,.faq,.pin-shot,.pin-list,[data-zoom],.ed-lightbox,.ed-grid,.st-panel,.st-modal,.st-print,.expl,.dsheet';
   document.addEventListener('click',function(e){
     if(rootEl.classList.contains('ed-compact')) return;
     if(memoBox.contains(e.target)) return;
@@ -352,8 +352,11 @@ try{
      방식은 localStorage 'edeck-motion-auto' 에 남겨 다음 열람에서도 유지한다.
      자동 완주는 instant 아님(사용자 넘김·첫 로드)에서만 — deckGo·검사기는 영향 없다. */
   var MODE_KEY='edeck-motion-auto';
-  var motionAuto=false;
-  try{ motionAuto=localStorage.getItem(MODE_KEY)==='1'; }catch(eM){}
+  var motionAuto=rootEl.dataset.kind==='product-intro';
+  try{
+    var savedMode=localStorage.getItem(MODE_KEY);
+    if(savedMode!==null) motionAuto=savedMode==='1';
+  }catch(eM){}
   function motionGuard(){
     return !rootEl.classList.contains('ed-compact')&&!document.body.classList.contains('in-hub');
   }

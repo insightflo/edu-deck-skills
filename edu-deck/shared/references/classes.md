@@ -392,7 +392,9 @@ legacy와 팩 모두 `assets/css/visual-motion.css`의 아래 공통 어휘를 �
 | `.code` | `.code > .code-head`(`span` 이름표 + `button.code-copy`) + `pre` | 복사 단추가 명령을 클립보드에 옮긴다. `pre` 안의 `.p`(프롬프트)·`.out`(출력)·`.c`(주석) span 은 복사에서 빠진다 — 명령만 복사된다. `.ph` 는 바꿔 넣을 자리 표시. 단추는 1.5초 "복사됨". `pre` 는 들여쓰지 않는다 |
 | `.tabs` | `.tabs > .tab-bar > button` ↔ `.tab-pane` 1:1 | 첫 탭이 기본. 클릭·←/→·Home/End 로 전환하고 role·aria 는 셸이 채운다. 인쇄·자습·움직임 줄이기(정적 모드)에서는 모든 패널이 탭 이름(`.tab-pane-label`)과 함께 펼쳐 보인다 |
 | `.faq` | `.faq > details > summary`(질문) + `p`(답) | 네이티브 details 토글. 정적 모드에서는 전부 펼쳐진다. 첫 항목을 미리 열어 두려면 `<details open>` |
-| `.pin-shot` + `.pin-list` | `.pin-shot > .pin-frame > img` + `button.pin[data-k]`(left·top 은 이미지 기준 %) ↔ 같은 장 `.pin-list li[data-k]` | 같은 `data-k` 짝이 마우스·포커스·클릭 때 함께 `.on` 이 된다. 핀에 `data-step` 을 붙이면 그 단계에 나타난다. 이미지는 사용자 제공 base64 `data:` URI 만 — 없거나 외부 주소면 check_deck ERROR |
+| `.pin-shot` + `.pin-list` | `.pin-shot > .pin-frame[data-zoom] > img` + `button.pin[data-k]`(원형 번호) 또는 `button.pin.pin--tag[.pin--brand][data-k]`(텍스트 라벨, left·top 은 이미지 기준 %) ↔ 같은 장 `.pin-list li[data-k]` | 같은 `data-k` 짝이 마우스·포커스·클릭 때 함께 `.on` 이 된다. `[data-zoom]` 은 데스크톱 클릭 시 핀을 유지한 확대 라이트박스(`.ed-lightbox`)를 연다. 로컬 이미지 경로는 `build_deck.py` 가 자동 base64 인라인(외부 주소는 check_deck ERROR) |
+| `.ed-parts` | `deck.json` `"parts": [...]` + `<section data-part="1..N">` 의 `.head` | `build_deck.py` 가 `.head` 우상단에 로마 숫자 파트 진행바(`I · II · III 현재 · IV`)를 자동 주입한다(`data-part="0"` 생략). |
+| `[data-stagger-enter]` | 카드·목록·열 컨테이너(`.row`·`.col`·`.pin-list` 등)에 `data-stagger-enter="90"` | 클릭 단계 없이 장 진입 시 직속 자식을 순차 등장시킨다(인쇄·reduced-motion 정적 완결). |
 | `figure.ko-cover` | `.ko-cover > .ko-cover-img` + `.ko-cover-canvas`(+ `data-cover` 약칭 JSON `{"preset":"…","keepLines":0\|1}`, 전면 배경은 `ko-cover-bleed`) | 생성형 제도 표지(표지 아키텍트). 엔진이 장 노출 시 소재를 실측해 제도 드로잉→실물 리빌을 순환 재생한다(자가 기동 — data-fx 불필요). 인쇄·자습·시트·발표자·무JS·엔진 실패에서는 캔버스가 접히고 소재 이미지로 완결. 팔레트 8종·계약은 layouts.md "표지 그림 자리", 시연 `examples/cover-art-demo/` |
 | `.go` | `button.go[data-go="N"][data-tab="M"]` | N번 장으로 가서 M번 탭을 열어 준다 |
 
@@ -423,6 +425,9 @@ legacy와 팩 모두 `assets/css/visual-motion.css`의 아래 공통 어휘를 �
 | D · G · M | 용어집 · 끝까지 재생 · 자동 완주(장 진입 시·확인 문제 장 멈춤) |
 | Esc | 검색·목차·도움말·인쇄·자습 창 닫기(시리즈 허브 복귀) |
 | Ctrl+K · Cmd+K · / | 슬라이드 검색 |
+| O | 목차 목록 열기 |
+| W | 한눈에 썸네일 그리드 모달 토글 |
+| L | 세로 스크롤 문서(풀어 보기) 토글 |
 | O · ㅐ | 목차 |
 | T · ㅅ | 테마 미리보기 패널(`?themes=1` 과 같음; 팩 덱·시리즈 제외) |
 | H · ㅗ · ? | 도움말 모달 토글(도구 띠의 도움말 버튼과 같음; Esc 닫기) |

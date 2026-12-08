@@ -1,0 +1,74 @@
+<section class="slide" data-part="2" data-archetype="arch-flow" data-sec="45">
+  <div class="head">
+    <p class="eyebrow">II. 핵심 보호</p>
+    <h2 class="title" data-fit>제어·전달·검사·저장의 역할을 분리한 3계층 구조입니다</h2>
+  </div>
+  <svg class="dg" viewBox="0 0 1680 540" style="width:100%;flex:1" role="img" aria-label="K-Gate 제어면·데이터면·관측 저장소 3계층 시스템 아키텍처">
+    <!-- Zone 1: Edge / Ingress -->
+    <rect x="20" y="20" width="380" height="490" rx="8" class="k-gray"/>
+    <rect x="20" y="20" width="380" height="48" rx="8" class="k-zbar-n"/>
+    <text x="44" y="52" class="k-t-zh">1. 진입 · 식별 계층</text>
+    <rect x="48" y="96" width="324" height="106" rx="6" class="k-paper"/>
+    <text x="72" y="136" style="font-size:23px;font-weight:800;fill:var(--ink)">사내 AI 클라이언트</text>
+    <text x="72" y="170" style="font-size:19px;fill:var(--soft)">채팅 UI · IDE 코파일럿 · 배치</text>
+    <rect x="48" y="226" width="324" height="106" rx="6" class="k-paper"/>
+    <text x="72" y="266" style="font-size:23px;font-weight:800;fill:var(--ink)">업무 웹 · 내부 API</text>
+    <text x="72" y="300" style="font-size:19px;fill:var(--soft)">REST · gRPC · 파트너 게이트웨이</text>
+    <rect x="48" y="356" width="324" height="120" rx="6" class="k-blue"/>
+    <text x="72" y="396" style="font-size:22px;font-weight:800;fill:var(--accent-text)">인증 · 세션 컨텍스트</text>
+    <text x="72" y="430" style="font-size:19px;fill:var(--soft)">OIDC · mTLS · 부서·역할 태그</text>
+
+    <!-- Zone 2: Core Data & Inspection Plane -->
+    <rect x="460" y="20" width="760" height="490" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.8"/>
+    <rect x="460" y="20" width="760" height="48" rx="8" class="k-zbar-b"/>
+    <text x="484" y="52" class="k-t-zh">2. K-Gate 데이터면 · 실시간 검사 파이프라인 (Rust 엔진)</text>
+    <rect x="492" y="96" width="212" height="170" rx="6" class="k-paper"/>
+    <text x="514" y="136" style="font-size:22px;font-weight:800;fill:var(--ink)">TLS · 라우터</text>
+    <text x="514" y="172" style="font-size:18px;fill:var(--soft)">ACME 자동 갱신</text>
+    <text x="514" y="200" style="font-size:18px;fill:var(--soft)">호스트·경로 매칭</text>
+    <text x="514" y="228" style="font-size:18px;fill:var(--accent-text);font-weight:700">p95 0.6ms</text>
+
+    <rect x="734" y="96" width="212" height="170" rx="6" class="k-paper"/>
+    <text x="756" y="136" style="font-size:22px;font-weight:800;fill:var(--ink)">WAF · API 검사</text>
+    <text x="756" y="172" style="font-size:18px;fill:var(--soft)">OpenAPI 스키마</text>
+    <text x="756" y="200" style="font-size:18px;fill:var(--soft)">BOLA · 인젝션 차단</text>
+    <text x="756" y="228" style="font-size:18px;fill:var(--accent-text);font-weight:700">감사→집행 승격</text>
+
+    <rect x="976" y="96" width="212" height="170" rx="6" class="k-paper"/>
+    <text x="998" y="136" style="font-size:22px;font-weight:800;fill:var(--ink)">DLP · PII 마스킹</text>
+    <text x="998" y="172" style="font-size:18px;fill:var(--soft)">주민번호·계좌·카드</text>
+    <text x="998" y="200" style="font-size:18px;fill:var(--soft)">HWPX·PDF 문서 탐지</text>
+    <text x="998" y="228" style="font-size:18px;fill:var(--accent-text);font-weight:700">SSE 스트림 지원</text>
+
+    <rect x="492" y="302" width="696" height="174" rx="6" class="k-solid-n"/>
+    <text x="524" y="346" style="font-size:23px;font-weight:800;fill:#ffffff">제어면 · 정책 배포 엔진 (Control Plane)</text>
+    <text x="524" y="388" style="font-size:18px;fill:#cbd5e1">Draft(초안) → Validate(시뮬레이션) → Apply(체크섬 배포) → Rollback(즉시 복구)</text>
+    <text x="524" y="426" style="font-size:18px;fill:#93c5fd">데이터면과 프로세스를 분리해 콘솔 점검 중에도 기존 트래픽이 끊기지 않습니다.</text>
+
+    <!-- Zone 3: Upstream & Audit Store -->
+    <rect x="1280" y="20" width="380" height="490" rx="8" class="k-gray"/>
+    <rect x="1280" y="20" width="380" height="48" rx="8" class="k-zbar-n"/>
+    <text x="1304" y="52" class="k-t-zh">3. 업스트림 · 감사 저장소</text>
+    <rect x="1308" y="96" width="324" height="168" rx="6" class="k-paper"/>
+    <text x="1332" y="136" style="font-size:23px;font-weight:800;fill:var(--ink)">보호 대상 업스트림</text>
+    <text x="1332" y="174" style="font-size:19px;fill:var(--soft)">• 사내 호스팅 LLM 서버</text>
+    <text x="1332" y="206" style="font-size:19px;fill:var(--soft)">• 승인된 외부 AI API</text>
+    <text x="1332" y="238" style="font-size:19px;fill:var(--soft)">• ERP · 결제 · 인사 API</text>
+
+    <rect x="1308" y="302" width="324" height="174" rx="6" class="k-paper"/>
+    <text x="1332" y="344" style="font-size:23px;font-weight:800;fill:var(--ink)">감사·리포트 저장소</text>
+    <text x="1332" y="382" style="font-size:19px;fill:var(--soft)">• 원문 미저장 메타·해시</text>
+    <text x="1332" y="414" style="font-size:19px;fill:var(--soft)">• 읽기 전용 PDF 리포트 워커</text>
+    <text x="1332" y="446" style="font-size:19px;fill:var(--soft)">• SIEM · Slack 웹훅 연계</text>
+
+    <!-- Orthogonal Connectors -->
+    <path d="M400 180 L492 180" class="k-ln-b"/>
+    <path d="M704 180 L734 180" class="k-ln-b"/>
+    <path d="M946 180 L976 180" class="k-ln-b"/>
+    <path d="M1188 180 L1308 180" class="k-ln-b"/>
+    <path d="M1082 266 L1082 284 L1250 284 L1250 388 L1308 388" class="k-ln-n" stroke-dasharray="6 5"/>
+  </svg>
+  <div class="kg-strip"><span class="kg-strip-k">장애 격리</span><span>데이터면(Rust)과 제어면·리포트 워커를 분리해 대량 리포트 생성이나 콘솔 재시작이 실트래픽에 영향을 주지 않습니다.</span></div>
+  <div class="ppt-foot"><span>K-Gate 제품 소개서 · 2026</span><span>04</span></div>
+  <aside class="notes">전체 아키텍처는 진입·식별, Rust 기반 실시간 데이터면, 업스트림·감사 저장소의 3계층으로 나뉩니다. 특히 제어면과 읽기 전용 리포트 워커가 데이터면과 분리돼 있어 관리 작업 중에도 트래픽 전달이 중단되지 않습니다.</aside>
+</section>

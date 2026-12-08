@@ -1,7 +1,8 @@
 <!--
-  화면 핀 짚어 보기 (patterns 부분 조각 · .pin-shot + .pin-list) — 실제 화면 이미지 위의 번호 핀
-  언제: 사용자가 제공한 화면 이미지의 특정 위치를 번호로 짚어 설명할 때.
-  이미지 규칙: base64 data: URI 만 쓴다(.screen-cite 와 같은 규칙 — 없거나 외부 주소면 check_deck ERROR).
+  화면 핀 짚어 보기 (patterns 부분 조각 · .pin-shot + .pin-list) — 실제 화면 이미지 위의 번호·라벨 핀
+  언제: 사용자가 제공한 화면 이미지의 특정 위치를 번호 또는 짧은 라벨(.pin--tag / .pin--brand)로 짚어 설명할 때.
+  이미지 규칙: 로컬 상대 경로(build_deck.py 자동 base64 인라인) 또는 base64 data: URI 만 쓴다(외부 주소는 check_deck ERROR).
+  확대: .pin-frame 에 data-zoom 을 달면 데스크톱에서 스크린샷 클릭 시 확대 라이트박스(.ed-lightbox)가 열린다.
   규칙: 핀 button 의 data-k 와 설명 li 의 data-k 를 맞춘다. left/top 은 이미지 기준 %.
     핀에 data-step 을 붙이면 그 단계에 나타난다(엔진이 가시성을 소유).
   동작: 핀이나 설명 줄에 마우스·포커스·클릭 → 같은 번호 짝에 .on 이 붙는다.

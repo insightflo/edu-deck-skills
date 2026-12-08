@@ -168,11 +168,74 @@
     });
   }
 
+  /* ---------- 실물 화면 클릭 확대 라이트박스 ([data-zoom]) ---------- */
+  let lbEl=null,lbLastFocus=null;
+  function closeLightbox(){
+    if(!lbEl)return;
+    lbEl.classList.remove('on');
+    lbEl.innerHTML='';
+    if(lbLastFocus&&lbLastFocus.focus){try{lbLastFocus.focus();}catch(e){}}
+    lbLastFocus=null;
+  }
+  function openLightbox(trigger){
+    const img=trigger.tagName==='IMG'?trigger:trigger.querySelector('img');
+    if(!img||!img.getAttribute('src'))return;
+    if(!lbEl){
+      lbEl=document.createElement('div');
+      lbEl.className='ed-lightbox';
+      lbEl.setAttribute('role','dialog');
+      lbEl.setAttribute('aria-modal','true');
+      lbEl.setAttribute('aria-label','화면 크게 보기');
+      lbEl.addEventListener('click',ev=>{if(ev.target===lbEl)closeLightbox();});
+      document.body.appendChild(lbEl);
+    }
+    lbLastFocus=document.activeElement;
+    lbEl.innerHTML='';
+    const closeBtn=document.createElement('button');
+    closeBtn.type='button';closeBtn.className='ed-lb-x';closeBtn.textContent='닫기 (Esc)';
+    closeBtn.addEventListener('click',ev=>{ev.stopPropagation();closeLightbox();});
+    const frame=document.createElement('div');frame.className='ed-lb-frame';
+    const big=document.createElement('img');
+    big.src=img.currentSrc||img.src;big.alt=img.alt||'';
+    frame.appendChild(big);
+    // 원본 프레임 안의 핀을 같은 % 위치로 복제해 확대 화면에서도 해설 지점을 그대로 읽게 한다
+    all('.pin',trigger).forEach(p=>{
+      const c=p.cloneNode(true);
+      c.removeAttribute('id');c.classList.remove('on');c.setAttribute('tabindex','-1');
+      frame.appendChild(c);
+    });
+    lbEl.appendChild(closeBtn);
+    lbEl.appendChild(frame);
+    const fig=trigger.closest('figure');
+    const capTxt=(fig&&fig.querySelector('figcaption')&&fig.querySelector('figcaption').textContent.trim())||img.alt||'';
+    if(capTxt){
+      const cap=document.createElement('p');cap.className='ed-lb-cap';cap.textContent=capTxt;
+      lbEl.appendChild(cap);
+    }
+    lbEl.classList.add('on');
+    closeBtn.focus();
+  }
+  document.addEventListener('click',e=>{
+    if(document.documentElement.classList.contains('ed-compact'))return;
+    if(mediaPrint.matches||document.body.classList.contains('st-printing'))return;
+    const t=e.target;if(!t||!t.closest)return;
+    if(t.closest('.pin,button,a'))return;
+    const z=t.closest('[data-zoom]');
+    if(!z||!stage.contains(z))return;
+    e.stopPropagation();
+    openLightbox(z);
+  });
+  window.addEventListener('keydown',e=>{
+    if(!lbEl||!lbEl.classList.contains('on'))return;
+    if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();closeLightbox();}
+  },true);
+
   function applyStatic(){
     const on=staticMode();
     tabsStatic(on);faqStatic(on);
+    if(mediaPrint.matches||document.body.classList.contains('st-printing'))closeLightbox();
   }
-  window.addEventListener('beforeprint',()=>{tabsStatic(true);faqStatic(true);});
+  window.addEventListener('beforeprint',()=>{tabsStatic(true);faqStatic(true);closeLightbox();});
   window.addEventListener('afterprint',applyStatic);
   reduce.addEventListener('change',applyStatic);
   mediaPrint.addEventListener('change',applyStatic);
@@ -180,5 +243,5 @@
   tabsInit();
   pinsInit();
   applyStatic();
-  window.eduPatterns={};
+  window.eduPatterns={openLightbox,closeLightbox};
 })();

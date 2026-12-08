@@ -1115,6 +1115,17 @@
     const arch=adapt(s),r=recipes[arch];if(!r)return null;
     if(back){still=true;try{marks(s);fxSweep(s,step,true);}finally{still=false;}return null;}
     marks(s);const fxNames=fxSweep(s,step,false);if(staticMode())return null;
+    // 선언적 진입 시차([data-stagger-enter]): 클릭 단계 없이 장이 열릴 때 직속 자식을 순차 등장시킨다.
+    if(entry){
+      for(const box of all('[data-stagger-enter]',s)){
+        if(!shown(box))continue;
+        const raw=parseInt(box.getAttribute('data-stagger-enter'),10);
+        const gap=Math.max(40,Math.min(220,isFinite(raw)?raw:90));
+        const kids=Array.from(box.children).filter(k=>shown(k)&&revealStep(k,s)<=step&&!k.hasAttribute('data-fx')).slice(0,12);
+        const stepGap=kids.length>1?Math.min(gap,Math.floor(720/(kids.length-1))):gap;
+        kids.forEach((k,i)=>animate(k,[{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],'m3','e-out',60+i*stepGap));
+      }
+    }
     // A signature "fired" only when its choreography actually scheduled an
     // animation; crayon marks alone are not the layout signature. Multiple
     // signatures can fire on one slide (host archetype + embedded stat band).
